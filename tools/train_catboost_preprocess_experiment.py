@@ -227,9 +227,13 @@ class Preprocessor:
         numeric_cols = [col for col in Xt.columns if col not in categorical_cols]
 
         assert self.indicator_cols_ is not None
-        for col in self.indicator_cols_:
-            if col in Xt.columns:
-                Xt[f"{col}__missing"] = Xt[col].isna().astype(int)
+        indicator_data = {
+            f"{col}__missing": Xt[col].isna().astype(int)
+            for col in self.indicator_cols_
+            if col in Xt.columns
+        }
+        if indicator_data:
+            Xt = pd.concat([Xt, pd.DataFrame(indicator_data, index=Xt.index)], axis=1)
 
         assert self.clip_bounds_ is not None
         for col, (low, high) in self.clip_bounds_.items():
