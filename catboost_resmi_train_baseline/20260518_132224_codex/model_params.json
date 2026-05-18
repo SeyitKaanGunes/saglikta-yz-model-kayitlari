@@ -1,0 +1,175 @@
+{
+  "model_name": "catboost_resmi_train_baseline",
+  "run_id": "20260518_132224_codex",
+  "created_at_local": "2026-05-18T13:27:55",
+  "created_by": "codex",
+  "source_zip": "EĞİTİM (TRAIN) SETLERİ.zip",
+  "base_params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "eval_metric": "F1",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "thread_count": -1
+  },
+  "datasets": [
+    {
+      "dataset": "master",
+      "rows": 2931,
+      "columns": 353,
+      "label_counts": {
+        "0": 782,
+        "1": 2149
+      },
+      "feature_count": 351,
+      "numeric_feature_count": 343,
+      "categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "CAT_6",
+        "AA_1",
+        "AA_2"
+      ],
+      "categorical_feature_indices": [
+        26,
+        96,
+        100,
+        101,
+        192,
+        230,
+        349,
+        350
+      ],
+      "missing_cells": 568464,
+      "missing_rate": 0.5494300932785512,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/master.cbm"
+    },
+    {
+      "dataset": "cftr",
+      "rows": 111,
+      "columns": 353,
+      "label_counts": {
+        "0": 21,
+        "1": 90
+      },
+      "feature_count": 351,
+      "numeric_feature_count": 343,
+      "categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "CAT_6",
+        "AA_1",
+        "AA_2"
+      ],
+      "categorical_feature_indices": [
+        26,
+        96,
+        100,
+        101,
+        192,
+        230,
+        349,
+        350
+      ],
+      "missing_cells": 11864,
+      "missing_rate": 0.3027843707730393,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/cftr.cbm"
+    },
+    {
+      "dataset": "pah",
+      "rows": 372,
+      "columns": 353,
+      "label_counts": {
+        "0": 62,
+        "1": 310
+      },
+      "feature_count": 351,
+      "numeric_feature_count": 344,
+      "categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "categorical_feature_indices": [
+        26,
+        96,
+        100,
+        101,
+        192,
+        349,
+        350
+      ],
+      "missing_cells": 71301,
+      "missing_rate": 0.5429726765969113,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/pah.cbm"
+    },
+    {
+      "dataset": "kanser",
+      "rows": 388,
+      "columns": 353,
+      "label_counts": {
+        "0": 120,
+        "1": 268
+      },
+      "feature_count": 351,
+      "numeric_feature_count": 343,
+      "categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "CAT_6",
+        "AA_1",
+        "AA_2"
+      ],
+      "categorical_feature_indices": [
+        26,
+        96,
+        100,
+        101,
+        192,
+        230,
+        349,
+        350
+      ],
+      "missing_cells": 78309,
+      "missing_rate": 0.5717487807014981,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/kanser.cbm"
+    }
+  ],
+  "validation": {
+    "type": "StratifiedKFold",
+    "n_splits": "min(5, minority_class_count)",
+    "shuffle": true,
+    "random_state": 42,
+    "threshold_policy": "Report default 0.5 and per-fold F1-maximizing threshold."
+  },
+  "excluded_columns": [
+    "Variant_ID",
+    "Label"
+  ],
+  "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder."
+}

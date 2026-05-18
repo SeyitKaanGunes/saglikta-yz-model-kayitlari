@@ -1,0 +1,27 @@
+# Raw / competition data
+*.zip
+datasets/
+literature/
+
+# Local reports and source PDFs
+*.pdf
+*.docx
+*.extracted.txt
+output/
+
+# Python / tooling noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment
+.env
+.venv/
+venv/
+
+# OS metadata
+__MACOSX/
+.DS_Store
+Thumbs.db
