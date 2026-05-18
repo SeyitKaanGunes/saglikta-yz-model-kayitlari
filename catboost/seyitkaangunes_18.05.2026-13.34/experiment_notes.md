@@ -1,9 +1,9 @@
-# CatBoost - codex_20260518_132224
+# CatBoost - seyitkaangunes_18.05.2026-13.34
 
 ## Amaç
 Bu koşu, resmi eğitim zip dosyasındaki dört CSV için son PSR raporuyla uyumlu CatBoost tabular baseline kaydıdır. Ham yarışma verisi repoya kopyalanmamıştır; kayıt yalnız deney notları, parametreler, model dosyaları ve sonuç çıktılarından oluşur.
 
-Kayıt konumu: `catboost/codex_20260518_132224/`
+Kayıt konumu: `catboost/seyitkaangunes_18.05.2026-13.34/`
 
 ## Kullanılan Veri
 Kaynak: `EĞİTİM (TRAIN) SETLERİ.zip`

@@ -4,13 +4,13 @@ Bu repo, yarışma modeli deneylerini standart klasör yapısıyla kaydetmek iç
 
 Klasör standardı:
 
-`<model_adi>/<yapan_kisi>_<yyyyMMdd_HHmmss>/`
+`<model_adi>/<github_hesabi>_<dd.MM.yyyy-HH.mm>/`
 
 Örnekler:
 
-- `catboost/codex_20260518_132224/`
-- `xgboost/seyit_20260518_153000/`
-- `ensemble/ekip_20260519_101500/`
+- `catboost/seyitkaangunes_18.05.2026-13.34/`
+- `xgboost/seyitkaangunes_18.05.2026-15.30/`
+- `ensemble/seyitkaangunes_19.05.2026-10.15/`
 
 Her koşu klasöründe beklenen dosyalar:
 
