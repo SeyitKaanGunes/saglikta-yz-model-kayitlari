@@ -1,7 +1,9 @@
-# CatBoost Resmi Train Baseline - 20260518_132224_codex
+# CatBoost - codex_20260518_132224
 
 ## Amaç
 Bu koşu, resmi eğitim zip dosyasındaki dört CSV için son PSR raporuyla uyumlu CatBoost tabular baseline kaydıdır. Ham yarışma verisi repoya kopyalanmamıştır; kayıt yalnız deney notları, parametreler, model dosyaları ve sonuç çıktılarından oluşur.
+
+Kayıt konumu: `catboost/codex_20260518_132224/`
 
 ## Kullanılan Veri
 Kaynak: `EĞİTİM (TRAIN) SETLERİ.zip`
