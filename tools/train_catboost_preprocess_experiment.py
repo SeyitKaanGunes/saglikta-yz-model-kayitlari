@@ -48,9 +48,11 @@ VARIANT_DESCRIPTIONS: dict[str, str] = {
     "mean_impute_indicators": "Numeric mean imputation plus binary missing indicators for numeric columns missing in the training fold.",
     "median_impute_indicators": "Numeric median imputation plus binary missing indicators for numeric columns missing in the training fold.",
     "drop_high_missing_native": "Drop columns with at least 90% missingness in the training fold, then use native CatBoost NaN handling.",
+    "drop_high_missing_row_missing_stats_native": "Drop columns with at least 90% missingness, add row-level missingness/numeric-summary features, then use native CatBoost NaN handling.",
     "row_missing_stats_native": "Add row-level missingness and numeric-summary features, keep native CatBoost NaN handling.",
     "row_missing_stats_median_indicators": "Add row-level missingness/numeric-summary features, median-impute numeric values, and add missing indicators.",
     "row_missing_stats_clip_median_indicators": "Add row-level features, clip numeric values to train-fold 0.5%-99.5% quantiles, median-impute, and add missing indicators.",
+    "rare_cat_drop_high_missing_row_missing_stats_native": "Group rare categorical levels, drop columns with at least 90% missingness, add row-level features, then use native CatBoost NaN handling.",
     "rare_cat_row_missing_stats_native": "Group rare categorical levels inside each training fold, add row-level features, and keep native CatBoost NaN handling.",
 }
 
