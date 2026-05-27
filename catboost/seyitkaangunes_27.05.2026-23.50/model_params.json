@@ -1,0 +1,163 @@
+{
+  "model_name": "catboost",
+  "run_id": "seyitkaangunes_27.05.2026-23.50",
+  "created_at_local": "2026-05-28T00:29:57",
+  "created_by_github_login": "seyitkaangunes",
+  "source_zip": "EĞİTİM (TRAIN) SETLERİ.zip",
+  "preprocessing_variant": "drop_high_missing_mean_impute",
+  "preprocessing_description": "Drop columns at the configured missingness threshold, then mean-impute numeric values; no indicators.",
+  "validation_missing_policy": "mean_mode",
+  "validation_missing_policy_description": "Before preprocessing validation folds, fill numeric NaNs with train-fold means and categorical NaNs with train-fold modes.",
+  "drop_missing_threshold": 0.9,
+  "catboost_preset": "conservative",
+  "baseline_results": "catboost\\seyitkaangunes_27.05.2026-23.14\\results_summary.csv",
+  "base_params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "eval_metric": "F1",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "thread_count": -1
+  },
+  "catboost_preset_overrides": {
+    "iterations": 800,
+    "depth": 5,
+    "learning_rate": 0.025,
+    "l2_leaf_reg": 10,
+    "random_strength": 1,
+    "bagging_temperature": 1.0
+  },
+  "model_params": {
+    "iterations": 800,
+    "depth": 5,
+    "learning_rate": 0.025,
+    "loss_function": "Logloss",
+    "eval_metric": "F1",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "thread_count": -1,
+    "l2_leaf_reg": 10,
+    "random_strength": 1,
+    "bagging_temperature": 1.0
+  },
+  "datasets": [
+    {
+      "dataset": "master",
+      "rows": 2931,
+      "columns": 353,
+      "label_counts": {
+        "0": 782,
+        "1": 2149
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 338,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "missing_cells": 568464,
+      "missing_rate": 0.5494300932785512,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/master.cbm"
+    },
+    {
+      "dataset": "cftr",
+      "rows": 111,
+      "columns": 353,
+      "label_counts": {
+        "0": 21,
+        "1": 90
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 350,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "missing_cells": 11864,
+      "missing_rate": 0.3027843707730393,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/cftr.cbm"
+    },
+    {
+      "dataset": "pah",
+      "rows": 372,
+      "columns": 353,
+      "label_counts": {
+        "0": 62,
+        "1": 310
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 332,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "missing_cells": 71301,
+      "missing_rate": 0.5429726765969113,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/pah.cbm"
+    },
+    {
+      "dataset": "kanser",
+      "rows": 388,
+      "columns": 353,
+      "label_counts": {
+        "0": 120,
+        "1": 268
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 350,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "missing_cells": 78309,
+      "missing_rate": 0.5717487807014981,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_file": "models/kanser.cbm"
+    }
+  ],
+  "validation": {
+    "type": "StratifiedKFold",
+    "n_splits": "min(5, minority_class_count)",
+    "shuffle": true,
+    "random_state": 42,
+    "threshold_policy": "Report default 0.5 and per-fold F1-maximizing threshold."
+  },
+  "excluded_columns": [
+    "Variant_ID",
+    "Label"
+  ],
+  "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder."
+}
