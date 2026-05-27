@@ -41,6 +41,43 @@ BASE_PARAMS: dict[str, Any] = {
     "thread_count": -1,
 }
 
+CATBOOST_PARAM_PRESETS: dict[str, dict[str, Any]] = {
+    "baseline": {},
+    "shallow_regularized": {
+        "iterations": 600,
+        "depth": 4,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 7,
+        "random_strength": 2,
+        "bagging_temperature": 1.0,
+    },
+    "conservative": {
+        "iterations": 800,
+        "depth": 5,
+        "learning_rate": 0.025,
+        "l2_leaf_reg": 10,
+        "random_strength": 1,
+        "bagging_temperature": 1.0,
+    },
+    "deeper_regularized": {
+        "iterations": 600,
+        "depth": 7,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 7,
+        "random_strength": 1,
+        "bagging_temperature": 0.5,
+    },
+    "sqrt_balanced": {
+        "iterations": 600,
+        "depth": 6,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 5,
+        "random_strength": 1,
+        "bagging_temperature": 1.0,
+        "auto_class_weights": "SqrtBalanced",
+    },
+}
+
 VALIDATION_MISSING_POLICIES: dict[str, str] = {
     "observed": "Use validation folds exactly as observed in the train CSVs.",
     "median_mode": "Before preprocessing validation folds, fill numeric NaNs with train-fold medians and categorical NaNs with train-fold modes.",
@@ -52,19 +89,19 @@ VARIANT_DESCRIPTIONS: dict[str, str] = {
     "mean_impute": "Numeric mean imputation fitted inside each training fold; no numeric missing indicators.",
     "median_impute": "Numeric median imputation fitted inside each training fold; no numeric missing indicators.",
     "clip_median_impute": "Clip numeric values to train-fold 0.5%-99.5% quantiles, then median-impute numeric values; no indicators.",
-    "drop_high_missing_mean_impute": "Drop columns with at least 90% missingness, then mean-impute numeric values; no indicators.",
-    "drop_high_missing_median_impute": "Drop columns with at least 90% missingness, then median-impute numeric values; no indicators.",
-    "drop_high_missing_clip_mean_impute": "Drop columns with at least 90% missingness, clip numeric values, then mean-impute numeric values; no indicators.",
-    "drop_high_missing_clip_median_impute": "Drop columns with at least 90% missingness, clip numeric values, then median-impute numeric values; no indicators.",
-    "rare_cat_drop_high_missing_clip_median_impute": "Group rare categorical levels, drop columns with at least 90% missingness, clip numeric values, then median-impute numeric values; no indicators.",
+    "drop_high_missing_mean_impute": "Drop columns at the configured missingness threshold, then mean-impute numeric values; no indicators.",
+    "drop_high_missing_median_impute": "Drop columns at the configured missingness threshold, then median-impute numeric values; no indicators.",
+    "drop_high_missing_clip_mean_impute": "Drop columns at the configured missingness threshold, clip numeric values, then mean-impute numeric values; no indicators.",
+    "drop_high_missing_clip_median_impute": "Drop columns at the configured missingness threshold, clip numeric values, then median-impute numeric values; no indicators.",
+    "rare_cat_drop_high_missing_clip_median_impute": "Group rare categorical levels, drop columns at the configured missingness threshold, clip numeric values, then median-impute numeric values; no indicators.",
     "mean_impute_indicators": "Numeric mean imputation plus binary missing indicators for numeric columns missing in the training fold.",
     "median_impute_indicators": "Numeric median imputation plus binary missing indicators for numeric columns missing in the training fold.",
-    "drop_high_missing_native": "Drop columns with at least 90% missingness in the training fold, then use native CatBoost NaN handling.",
-    "drop_high_missing_row_missing_stats_native": "Drop columns with at least 90% missingness, add row-level missingness/numeric-summary features, then use native CatBoost NaN handling.",
+    "drop_high_missing_native": "Drop columns at the configured missingness threshold, then use native CatBoost NaN handling.",
+    "drop_high_missing_row_missing_stats_native": "Drop columns at the configured missingness threshold, add row-level missingness/numeric-summary features, then use native CatBoost NaN handling.",
     "row_missing_stats_native": "Add row-level missingness and numeric-summary features, keep native CatBoost NaN handling.",
     "row_missing_stats_median_indicators": "Add row-level missingness/numeric-summary features, median-impute numeric values, and add missing indicators.",
     "row_missing_stats_clip_median_indicators": "Add row-level features, clip numeric values to train-fold 0.5%-99.5% quantiles, median-impute, and add missing indicators.",
-    "rare_cat_drop_high_missing_row_missing_stats_native": "Group rare categorical levels, drop columns with at least 90% missingness, add row-level features, then use native CatBoost NaN handling.",
+    "rare_cat_drop_high_missing_row_missing_stats_native": "Group rare categorical levels, drop columns at the configured missingness threshold, add row-level features, then use native CatBoost NaN handling.",
     "rare_cat_row_missing_stats_native": "Group rare categorical levels inside each training fold, add row-level features, and keep native CatBoost NaN handling.",
 }
 
@@ -97,6 +134,18 @@ def parse_args() -> argparse.Namespace:
         "--baseline-results",
         default=str(BASELINE_RESULTS),
         help="Path to a results_summary.csv file used for delta comparison.",
+    )
+    parser.add_argument(
+        "--drop-missing-threshold",
+        type=float,
+        default=0.90,
+        help="Training-fold missingness threshold for drop_high_missing variants.",
+    )
+    parser.add_argument(
+        "--catboost-preset",
+        default="baseline",
+        choices=sorted(CATBOOST_PARAM_PRESETS),
+        help="CatBoost parameter preset layered on top of the base params.",
     )
     return parser.parse_args()
 
@@ -147,6 +196,7 @@ def metric_row(y_true: np.ndarray, y_prob: np.ndarray, threshold: float) -> dict
 @dataclass
 class Preprocessor:
     variant: str
+    drop_missing_threshold: float = 0.90
     numeric_cols_: list[str] | None = None
     categorical_cols_: list[str] | None = None
     drop_cols_: list[str] | None = None
@@ -196,7 +246,7 @@ class Preprocessor:
             self.drop_cols_ = [
                 col
                 for col in X_fit.columns
-                if float(X_fit[col].isna().mean()) >= 0.90
+                if float(X_fit[col].isna().mean()) >= self.drop_missing_threshold
             ]
 
         kept_numeric = [col for col in self.numeric_cols_ if col not in self.drop_cols_]
@@ -359,6 +409,8 @@ def train_dataset(
     variant: str,
     models_dir: Path,
     validation_missing_policy: str,
+    drop_missing_threshold: float,
+    model_params: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     X_raw, y = make_features(df)
     n_min = int(pd.Series(y).value_counts().min())
@@ -372,12 +424,12 @@ def train_dataset(
     for fold, (train_idx, valid_idx) in enumerate(skf.split(X_raw, y), start=1):
         X_train_raw = X_raw.iloc[train_idx]
         X_valid_raw = fill_validation_missing(X_raw.iloc[valid_idx], X_train_raw, validation_missing_policy)
-        preprocessor = Preprocessor(variant).fit(X_train_raw)
+        preprocessor = Preprocessor(variant=variant, drop_missing_threshold=drop_missing_threshold).fit(X_train_raw)
         X_train, cat_cols = preprocessor.transform(X_train_raw)
         X_valid, _ = preprocessor.transform(X_valid_raw)
         cat_idx = [X_train.columns.get_loc(col) for col in cat_cols]
 
-        params = dict(BASE_PARAMS)
+        params = dict(model_params)
         params["random_seed"] = 42 + fold
         model = CatBoostClassifier(**params)
         model.fit(X_train, y[train_idx], cat_features=cat_idx)
@@ -424,10 +476,10 @@ def train_dataset(
         )
         importances.append(pd.Series(model.get_feature_importance(), index=X_train.columns, name=f"fold_{fold}"))
 
-    final_preprocessor = Preprocessor(variant).fit(X_raw)
+    final_preprocessor = Preprocessor(variant=variant, drop_missing_threshold=drop_missing_threshold).fit(X_raw)
     X_final, final_cat_cols = final_preprocessor.transform(X_raw)
     final_cat_idx = [X_final.columns.get_loc(col) for col in final_cat_cols]
-    final_model = CatBoostClassifier(**BASE_PARAMS)
+    final_model = CatBoostClassifier(**model_params)
     final_model.fit(X_final, y, cat_features=final_cat_idx)
     final_model.save_model(str(models_dir / f"{name}.cbm"))
     final_model.save_model(str(models_dir / f"{name}.json"), format="json")
@@ -501,6 +553,9 @@ def write_notes(
     run_id: str,
     variant: str,
     validation_missing_policy: str,
+    drop_missing_threshold: float,
+    catboost_preset: str,
+    model_params: dict[str, Any],
     baseline_results: Path,
     schemas: list[dict[str, Any]],
     summary_df: pd.DataFrame,
@@ -520,6 +575,13 @@ Kayıt konumu: `catboost/{run_id}/`
 `{validation_missing_policy}`: {VALIDATION_MISSING_POLICIES[validation_missing_policy]}
 
 Baseline karşılaştırma dosyası: `{baseline_results}`
+
+## Model Ayarı
+CatBoost preset: `{catboost_preset}`
+
+```json
+{json.dumps(model_params, ensure_ascii=False, indent=2)}
+```
 
 ## Araştırma Notu
 - CatBoost sayısal NaN değerleri native olarak işleyebilir ve varsayılan `nan_mode=Min` ile missing değerleri ayıran splitleri değerlendirebilir.
@@ -551,7 +613,7 @@ Baseline karşılaştırma dosyası: `{baseline_results}`
     if "indicators" in variant:
         notes += "- Train fold içinde eksik değer içeren sayısal kolonlar için binary missing indicator feature'ları eklendi.\n"
     if "drop_high_missing" in variant:
-        notes += "- Train fold içinde eksik oranı %90 ve üzeri olan kolonlar düşürüldü.\n"
+        notes += f"- Train fold içinde eksik oranı %{drop_missing_threshold * 100:.0f} ve üzeri olan kolonlar düşürüldü.\n"
     if "row_missing_stats" in variant or "rare_cat_row_missing_stats" in variant:
         notes += "- Satır bazlı eksik değer sayısı/oranı, numeric özet feature'ları, AA substitution ve CAT_3/4/5 tutarlılık feature'ları eklendi.\n"
     if "clip" in variant:
@@ -604,9 +666,13 @@ Baseline karşılaştırma dosyası: `{baseline_results}`
 
 def main() -> None:
     args = parse_args()
+    if not 0.0 < args.drop_missing_threshold <= 1.0:
+        raise ValueError("--drop-missing-threshold must be in (0, 1].")
     baseline_results = Path(args.baseline_results)
     if not baseline_results.is_absolute():
         baseline_results = ROOT / baseline_results
+    model_params = dict(BASE_PARAMS)
+    model_params.update(CATBOOST_PARAM_PRESETS[args.catboost_preset])
     timestamp = args.timestamp or datetime.now().strftime("%d.%m.%Y-%H.%M")
     login = safe_slug(args.github_login)
     run_id = f"{login}_{timestamp}"
@@ -629,6 +695,8 @@ def main() -> None:
             args.variant,
             models_dir,
             args.validation_missing_policy,
+            args.drop_missing_threshold,
+            model_params,
         )
         all_fold_rows.extend(fold_rows)
         all_predictions.append(predictions)
@@ -656,8 +724,12 @@ def main() -> None:
         "preprocessing_description": VARIANT_DESCRIPTIONS[args.variant],
         "validation_missing_policy": args.validation_missing_policy,
         "validation_missing_policy_description": VALIDATION_MISSING_POLICIES[args.validation_missing_policy],
+        "drop_missing_threshold": args.drop_missing_threshold,
+        "catboost_preset": args.catboost_preset,
         "baseline_results": str(baseline_results.relative_to(ROOT) if baseline_results.is_relative_to(ROOT) else baseline_results),
         "base_params": BASE_PARAMS,
+        "catboost_preset_overrides": CATBOOST_PARAM_PRESETS[args.catboost_preset],
+        "model_params": model_params,
         "datasets": schemas,
         "validation": {
             "type": "StratifiedKFold",
@@ -670,7 +742,19 @@ def main() -> None:
         "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder.",
     }
     (run_dir / "model_params.json").write_text(json.dumps(params_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_notes(run_dir, run_id, args.variant, args.validation_missing_policy, baseline_results, schemas, summary_df, comparison_df)
+    write_notes(
+        run_dir,
+        run_id,
+        args.variant,
+        args.validation_missing_policy,
+        args.drop_missing_threshold,
+        args.catboost_preset,
+        model_params,
+        baseline_results,
+        schemas,
+        summary_df,
+        comparison_df,
+    )
 
     print(run_dir)
     print(summary_df.to_string(index=False))
