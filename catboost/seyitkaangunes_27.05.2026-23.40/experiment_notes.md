@@ -1,9 +1,9 @@
-# CatBoost - seyitkaangunes_28.05.2026-00.01
+# CatBoost - seyitkaangunes_27.05.2026-23.40
 
 ## Amaç
 Bu koşu, resmi eğitim verileri üzerinde CatBoost modelini aynı temel parametrelerle çalıştırıp yalnız preprocessing etkisini ölçmek için oluşturuldu.
 
-Kayıt konumu: `catboost/seyitkaangunes_28.05.2026-00.01/`
+Kayıt konumu: `catboost/seyitkaangunes_27.05.2026-23.40/`
 
 ## Preprocessing Varyantı
 `drop_high_missing_mean_impute`: Drop columns at the configured missingness threshold, then mean-impute numeric values; no indicators.
