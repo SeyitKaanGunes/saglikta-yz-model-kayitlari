@@ -41,10 +41,20 @@ BASE_PARAMS: dict[str, Any] = {
     "thread_count": -1,
 }
 
+VALIDATION_MISSING_POLICIES: dict[str, str] = {
+    "observed": "Use validation folds exactly as observed in the train CSVs.",
+    "median_mode": "Before preprocessing validation folds, fill numeric NaNs with train-fold medians and categorical NaNs with train-fold modes.",
+    "mean_mode": "Before preprocessing validation folds, fill numeric NaNs with train-fold means and categorical NaNs with train-fold modes.",
+}
+
 VARIANT_DESCRIPTIONS: dict[str, str] = {
     "native": "CatBoost native NaN handling; categorical NA token only.",
     "mean_impute": "Numeric mean imputation fitted inside each training fold; no numeric missing indicators.",
     "median_impute": "Numeric median imputation fitted inside each training fold; no numeric missing indicators.",
+    "clip_median_impute": "Clip numeric values to train-fold 0.5%-99.5% quantiles, then median-impute numeric values; no indicators.",
+    "drop_high_missing_median_impute": "Drop columns with at least 90% missingness, then median-impute numeric values; no indicators.",
+    "drop_high_missing_clip_median_impute": "Drop columns with at least 90% missingness, clip numeric values, then median-impute numeric values; no indicators.",
+    "rare_cat_drop_high_missing_clip_median_impute": "Group rare categorical levels, drop columns with at least 90% missingness, clip numeric values, then median-impute numeric values; no indicators.",
     "mean_impute_indicators": "Numeric mean imputation plus binary missing indicators for numeric columns missing in the training fold.",
     "median_impute_indicators": "Numeric median imputation plus binary missing indicators for numeric columns missing in the training fold.",
     "drop_high_missing_native": "Drop columns with at least 90% missingness in the training fold, then use native CatBoost NaN handling.",
@@ -74,6 +84,17 @@ def parse_args() -> argparse.Namespace:
         "--timestamp",
         default=None,
         help="Run timestamp in dd.MM.yyyy-HH.mm format. Defaults to local current minute.",
+    )
+    parser.add_argument(
+        "--validation-missing-policy",
+        default="observed",
+        choices=sorted(VALIDATION_MISSING_POLICIES),
+        help="How to handle missing values in validation folds before preprocessing.",
+    )
+    parser.add_argument(
+        "--baseline-results",
+        default=str(BASELINE_RESULTS),
+        help="Path to a results_summary.csv file used for delta comparison.",
     )
     return parser.parse_args()
 
@@ -303,7 +324,40 @@ def make_features(df: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
     return X, y
 
 
-def train_dataset(name: str, df: pd.DataFrame, variant: str, models_dir: Path) -> tuple[list[dict[str, Any]], pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+def fill_validation_missing(X_valid: pd.DataFrame, X_train: pd.DataFrame, policy: str) -> pd.DataFrame:
+    if policy == "observed":
+        return X_valid
+
+    X_filled = X_valid.copy()
+    categorical_cols = [col for col in X_train.columns if X_train[col].dtype == "object"]
+    numeric_cols = [col for col in X_train.columns if col not in categorical_cols]
+
+    for col in numeric_cols:
+        train_series = pd.to_numeric(X_train[col], errors="coerce")
+        if train_series.notna().sum() == 0:
+            value = 0.0
+        elif policy == "mean_mode":
+            value = float(train_series.mean())
+        else:
+            value = float(train_series.median())
+        X_filled[col] = pd.to_numeric(X_filled[col], errors="coerce").fillna(value)
+
+    for col in categorical_cols:
+        train_series = X_train[col].dropna().astype(str)
+        mode = train_series.mode(dropna=True)
+        value = str(mode.iloc[0]) if not mode.empty else "__NA__"
+        X_filled[col] = X_filled[col].astype("object").where(X_filled[col].notna(), value)
+
+    return X_filled
+
+
+def train_dataset(
+    name: str,
+    df: pd.DataFrame,
+    variant: str,
+    models_dir: Path,
+    validation_missing_policy: str,
+) -> tuple[list[dict[str, Any]], pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     X_raw, y = make_features(df)
     n_min = int(pd.Series(y).value_counts().min())
     n_splits = min(5, n_min)
@@ -314,9 +368,11 @@ def train_dataset(name: str, df: pd.DataFrame, variant: str, models_dir: Path) -
     importances: list[pd.Series] = []
 
     for fold, (train_idx, valid_idx) in enumerate(skf.split(X_raw, y), start=1):
-        preprocessor = Preprocessor(variant).fit(X_raw.iloc[train_idx])
-        X_train, cat_cols = preprocessor.transform(X_raw.iloc[train_idx])
-        X_valid, _ = preprocessor.transform(X_raw.iloc[valid_idx])
+        X_train_raw = X_raw.iloc[train_idx]
+        X_valid_raw = fill_validation_missing(X_raw.iloc[valid_idx], X_train_raw, validation_missing_policy)
+        preprocessor = Preprocessor(variant).fit(X_train_raw)
+        X_train, cat_cols = preprocessor.transform(X_train_raw)
+        X_valid, _ = preprocessor.transform(X_valid_raw)
         cat_idx = [X_train.columns.get_loc(col) for col in cat_cols]
 
         params = dict(BASE_PARAMS)
@@ -334,6 +390,7 @@ def train_dataset(name: str, df: pd.DataFrame, variant: str, models_dir: Path) -
                 "fold": fold,
                 "n_train": int(len(train_idx)),
                 "n_valid": int(len(valid_idx)),
+                "validation_missing_policy": validation_missing_policy,
                 "n_features_after_preprocessing": int(X_train.shape[1]),
                 "n_categorical_after_preprocessing": int(len(cat_cols)),
                 "f1_05": row_05["f1"],
@@ -416,10 +473,10 @@ def summarize_results(results_df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("dataset")
 
 
-def compare_to_baseline(summary_df: pd.DataFrame) -> pd.DataFrame:
-    if not BASELINE_RESULTS.exists():
+def compare_to_baseline(summary_df: pd.DataFrame, baseline_results: Path) -> pd.DataFrame:
+    if not baseline_results.exists():
         return pd.DataFrame()
-    baseline = pd.read_csv(BASELINE_RESULTS)
+    baseline = pd.read_csv(baseline_results)
     cols = [
         "f1_05_mean",
         "balanced_accuracy_05_mean",
@@ -437,7 +494,16 @@ def compare_to_baseline(summary_df: pd.DataFrame) -> pd.DataFrame:
     return merged
 
 
-def write_notes(run_dir: Path, run_id: str, variant: str, schemas: list[dict[str, Any]], summary_df: pd.DataFrame, comparison_df: pd.DataFrame) -> None:
+def write_notes(
+    run_dir: Path,
+    run_id: str,
+    variant: str,
+    validation_missing_policy: str,
+    baseline_results: Path,
+    schemas: list[dict[str, Any]],
+    summary_df: pd.DataFrame,
+    comparison_df: pd.DataFrame,
+) -> None:
     notes = f"""# CatBoost - {run_id}
 
 ## Amaç
@@ -448,10 +514,16 @@ Kayıt konumu: `catboost/{run_id}/`
 ## Preprocessing Varyantı
 `{variant}`: {VARIANT_DESCRIPTIONS[variant]}
 
+## Validation Missing Senaryosu
+`{validation_missing_policy}`: {VALIDATION_MISSING_POLICIES[validation_missing_policy]}
+
+Baseline karşılaştırma dosyası: `{baseline_results}`
+
 ## Araştırma Notu
 - CatBoost sayısal NaN değerleri native olarak işleyebilir ve varsayılan `nan_mode=Min` ile missing değerleri ayıran splitleri değerlendirebilir.
 - CatBoost kategorik özelliklerde kendi categorical mekanizmasını kullanır; bu nedenle kategorikleri one-hot encode etmek yerine native categorical olarak vermek tercih edildi.
 - Mean/median imputation ve missing indicator denemeleri fold içinde fit edildi; böylece validasyon fold'undan preprocessing istatistiği sızmadı.
+- Testte missing değerlerin train ile aynı oranda gelmeyebileceği varsayımı için validation fold'u train fold istatistikleriyle missing'siz hale getiren ayrı senaryo eklendi.
 
 ## Veri Özeti
 | Veri seti | Satır | Sütun | Label 0 | Label 1 | Eksik oranı | Final feature |
@@ -530,6 +602,9 @@ Kayıt konumu: `catboost/{run_id}/`
 
 def main() -> None:
     args = parse_args()
+    baseline_results = Path(args.baseline_results)
+    if not baseline_results.is_absolute():
+        baseline_results = ROOT / baseline_results
     timestamp = args.timestamp or datetime.now().strftime("%d.%m.%Y-%H.%M")
     login = safe_slug(args.github_login)
     run_id = f"{login}_{timestamp}"
@@ -546,7 +621,13 @@ def main() -> None:
     schemas: list[dict[str, Any]] = []
 
     for name in ["master", "cftr", "pah", "kanser"]:
-        fold_rows, predictions, importance_df, schema = train_dataset(name, frames[name], args.variant, models_dir)
+        fold_rows, predictions, importance_df, schema = train_dataset(
+            name,
+            frames[name],
+            args.variant,
+            models_dir,
+            args.validation_missing_policy,
+        )
         all_fold_rows.extend(fold_rows)
         all_predictions.append(predictions)
         all_importances.append(importance_df)
@@ -554,7 +635,7 @@ def main() -> None:
 
     results_df = pd.DataFrame(all_fold_rows)
     summary_df = summarize_results(results_df)
-    comparison_df = compare_to_baseline(summary_df)
+    comparison_df = compare_to_baseline(summary_df, baseline_results)
 
     results_df.to_csv(run_dir / "cv_results_by_fold.csv", index=False)
     pd.concat(all_predictions, ignore_index=True).to_csv(run_dir / "cv_predictions.csv", index=False)
@@ -571,6 +652,9 @@ def main() -> None:
         "source_zip": DATA_ZIP.name,
         "preprocessing_variant": args.variant,
         "preprocessing_description": VARIANT_DESCRIPTIONS[args.variant],
+        "validation_missing_policy": args.validation_missing_policy,
+        "validation_missing_policy_description": VALIDATION_MISSING_POLICIES[args.validation_missing_policy],
+        "baseline_results": str(baseline_results.relative_to(ROOT) if baseline_results.is_relative_to(ROOT) else baseline_results),
         "base_params": BASE_PARAMS,
         "datasets": schemas,
         "validation": {
@@ -584,7 +668,7 @@ def main() -> None:
         "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder.",
     }
     (run_dir / "model_params.json").write_text(json.dumps(params_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_notes(run_dir, run_id, args.variant, schemas, summary_df, comparison_df)
+    write_notes(run_dir, run_id, args.variant, args.validation_missing_policy, baseline_results, schemas, summary_df, comparison_df)
 
     print(run_dir)
     print(summary_df.to_string(index=False))
