@@ -1,0 +1,18 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-12.17",
+  "created_at_local": "2026-05-28T12:20:09",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "fine_grid_transformed_source_probability_blend_search",
+  "transform": "logit_z_sigmoid",
+  "selection_objective": "best_f1",
+  "simplex_step": 0.05,
+  "sources": [
+    "catboost_single_panel",
+    "catboost_seed_ensemble",
+    "xgboost",
+    "extratrees",
+    "randomforest"
+  ],
+  "candidate_count_per_panel": 10626
+}
