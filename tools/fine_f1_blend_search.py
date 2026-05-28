@@ -159,9 +159,11 @@ def exact_best_thresholds(y_true: np.ndarray, y_prob: np.ndarray) -> dict[str, A
     best_f1 = -1.0
     best_f1_threshold = 0.5
     best_f1_counts: dict[str, int] | None = None
+    best_f1_idx: int | None = None
     best_mcc = -2.0
     best_mcc_threshold = 0.5
     best_mcc_counts: dict[str, int] | None = None
+    best_mcc_idx: int | None = None
 
     for idx in group_end:
         threshold = float(sorted_prob[idx])
@@ -176,10 +178,12 @@ def exact_best_thresholds(y_true: np.ndarray, y_prob: np.ndarray) -> dict[str, A
             best_f1 = metrics["f1"]
             best_f1_threshold = threshold
             best_f1_counts = counts
+            best_f1_idx = int(idx)
         if metrics["mcc"] > best_mcc:
             best_mcc = metrics["mcc"]
             best_mcc_threshold = threshold
             best_mcc_counts = counts
+            best_mcc_idx = int(idx)
 
     counts_05 = counts_at_threshold(y_true, y_prob, 0.5)
     metrics_05 = metrics_from_counts(counts_05)
@@ -187,13 +191,31 @@ def exact_best_thresholds(y_true: np.ndarray, y_prob: np.ndarray) -> dict[str, A
         best_f1 = metrics_05["f1"]
         best_f1_threshold = 0.5
         best_f1_counts = counts_05
+        best_f1_idx = None
     if metrics_05["mcc"] > best_mcc:
         best_mcc = metrics_05["mcc"]
         best_mcc_threshold = 0.5
         best_mcc_counts = counts_05
+        best_mcc_idx = None
 
     assert best_f1_counts is not None
     assert best_mcc_counts is not None
+
+    def stable_threshold(idx: int | None, fallback: float) -> float:
+        if idx is None or idx + 1 >= len(sorted_prob):
+            return fallback
+        cutoff = float(sorted_prob[idx])
+        next_lower = float(sorted_prob[idx + 1])
+        if cutoff <= next_lower:
+            return fallback
+        midpoint = (cutoff + next_lower) / 2.0
+        if next_lower < midpoint <= cutoff:
+            return float(midpoint)
+        return float(np.nextafter(next_lower, cutoff))
+
+    best_f1_threshold = stable_threshold(best_f1_idx, best_f1_threshold)
+    best_mcc_threshold = stable_threshold(best_mcc_idx, best_mcc_threshold)
+
     return {
         "threshold_05": 0.5,
         "counts_05": counts_05,
