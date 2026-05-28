@@ -10,10 +10,14 @@
 
 `ensemble/seyitkaangunes_28.05.2026-18.34` pooled seçim moduyla aynı panel kombinasyonunu seçti; bu yüzden `18.33` ile aynı skor çizgisinde.
 
+`cftr` ve `kanser` 18.33'te kilitlenip `master/pah` için FP-aware hibrit seçim de denendi. Detaylı özet: `ensemble/master_pah_fp_aware_hybrid_summary.md`.
+
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | missing_meta_18.33 | 0.925397 | 0.640323 | 0.782087 | 0.904914 | 0.583165 | 0.751467 | 537 | 448 | 119 | 2698 |
+| pooled_fp_aware_19.37 | 0.924287 | 0.638990 | 0.794427 | 0.903433 | 0.582166 | 0.758350 | 560 | 425 | 146 | 2671 |
+| macro_fp_aware_19.35 | 0.924741 | 0.639818 | 0.784280 | 0.902996 | 0.580956 | 0.758655 | 562 | 423 | 150 | 2667 |
 | macro_mcc_17.51 | 0.924437 | 0.628062 | 0.771558 | 0.903226 | 0.580198 | 0.756344 | 555 | 430 | 143 | 2674 |
 | high_mcc_17.10 | 0.924225 | 0.621369 | 0.763399 | 0.903485 | 0.575844 | 0.747559 | 530 | 455 | 121 | 2696 |
 | high_mcc_17.05 | 0.924191 | 0.621444 | 0.763704 | 0.903388 | 0.576051 | 0.748549 | 533 | 452 | 124 | 2693 |
@@ -34,6 +38,7 @@
 - Rank-sqrt/rank-square ek transform havuzu macro MCC'yi `0.628062` seviyesine çıkardı; pooled F1 biraz düştüğü için bu agresif aday.
 - Missingness-aware meta layer, `17.51` üstüne macro F1'i `0.924437 -> 0.925397`, macro MCC'yi `0.628062 -> 0.640323`, pooled F1'i `0.903226 -> 0.904914`, pooled MCC'yi `0.580198 -> 0.583165` yaptı.
 - Bu kazanç FP azaltarak değil, FN'yi azaltarak geldi: `17.51`e göre FP `430 -> 448`, FN `143 -> 119`. Negatifleri daha sert yakalama hedefi varsa ayrıca FP-kısıtlı seçim denenmeli.
+- FP-aware hibritlerde `cftr/kanser` 18.33 olarak bırakıldı, `master/pah` değiştirildi. `19.37`, pooled F1'i `17.51` üstünde tutup FP'yi `430 -> 425` düşürüyor; `19.35`, macro F1'i `17.51` üstünde tutup FP'yi `430 -> 423` düşürüyor.
 - Stacking tek başına zayıf kaldı ve alpha blend testinde stacking ağırlığı tüm panellerde `0.00` seçildi.
 - Logit-z transform çalışıyor ama rank transformdan geride kaldı.
 - Eğer final sistem custom threshold ile label üretmeye izin veriyorsa ve resmi F1 pooled/global ise en mantıklı aday 17.10.
