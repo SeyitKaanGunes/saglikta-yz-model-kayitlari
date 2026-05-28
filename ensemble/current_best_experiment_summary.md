@@ -1,15 +1,18 @@
 # Current best experiment summary - 28.05.2026
 
 ## Kısa Sonuç
-Şu an en iyi genel aday `ensemble/seyitkaangunes_28.05.2026-17.10`.
+Şu an iki aday ayrımı var:
+- F1-güvenli genel aday: `ensemble/seyitkaangunes_28.05.2026-17.10`.
+- Macro/MCC odaklı agresif aday: `ensemble/seyitkaangunes_28.05.2026-17.51`.
 
 Bu koşu, raw ve rank-transform adaylarını panel bazında karıştırıyor; 16.33'ün F1 güvenliğini korurken MCC'yi yükseltiyor.
 
-`ensemble/seyitkaangunes_28.05.2026-17.14` ve `ensemble/seyitkaangunes_28.05.2026-17.16` mikro refinement denemeleri aynı skorda kaldı; yani 17.10 çevresinde local plateau görüldü.
+`ensemble/seyitkaangunes_28.05.2026-17.14` ve `ensemble/seyitkaangunes_28.05.2026-17.16` mikro refinement denemeleri 17.10 ile aynı skorda kaldı. `ensemble/seyitkaangunes_28.05.2026-18.06` ise 17.51 ile aynı skorda kaldı. İki çizgide de lokal plateau görüldü.
 
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| macro_mcc_17.51 | 0.924437 | 0.628062 | 0.771558 | 0.903226 | 0.580198 | 0.756344 | 555 | 430 | 143 | 2674 |
 | high_mcc_17.10 | 0.924225 | 0.621369 | 0.763399 | 0.903485 | 0.575844 | 0.747559 | 530 | 455 | 121 | 2696 |
 | high_mcc_17.05 | 0.924191 | 0.621444 | 0.763704 | 0.903388 | 0.576051 | 0.748549 | 533 | 452 | 124 | 2693 |
 | mixed_16.33 | 0.924200 | 0.620874 | 0.763007 | 0.903484 | 0.572609 | 0.741414 | 513 | 472 | 107 | 2710 |
@@ -26,7 +29,9 @@ Bu koşu, raw ve rank-transform adaylarını panel bazında karıştırıyor; 16
 ## Yorum
 - Rank-transform + local refinement, ham probability blend'e göre macro F1'i `0.923304 -> 0.924191`, pooled F1'i `0.903086 -> 0.903215` yaptı.
 - Raw/rank mixed MCC-constrained seçim, F1'i koruyarak pooled MCC'yi `0.570905 -> 0.575844` seviyesine çıkardı.
+- Rank-sqrt/rank-square ek transform havuzu macro MCC'yi `0.628062` seviyesine çıkardı; pooled F1 biraz düştüğü için bu agresif aday.
 - Stacking tek başına zayıf kaldı ve alpha blend testinde stacking ağırlığı tüm panellerde `0.00` seçildi.
 - Logit-z transform çalışıyor ama rank transformdan geride kaldı.
-- Eğer final sistem custom threshold ile label üretmeye izin veriyorsa en mantıklı aday 17.10.
+- Eğer final sistem custom threshold ile label üretmeye izin veriyorsa ve resmi F1 pooled/global ise en mantıklı aday 17.10.
+- Resmi F1 macro ise veya MCC/FP azaltma daha önemliyse 17.51 daha güçlü aday.
 - Eğer threshold kesin olarak 0.5 olmak zorundaysa rank-transform skorlarını kullanmak doğru değil; o durumda raw fixed-threshold çizgisi daha güvenli kalır.
