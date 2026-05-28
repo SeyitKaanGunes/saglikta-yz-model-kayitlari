@@ -1,0 +1,19 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-12.05",
+  "created_at_local": "2026-05-28T12:06:16",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "local_refine_fine_f1_probability_blend_search",
+  "source_run": "ensemble\\seyitkaangunes_28.05.2026-12.00",
+  "selection_objective": "best_f1",
+  "local_step": 0.005,
+  "local_radius": 0.02,
+  "candidate_counts_by_dataset": {
+    "cftr": 3951,
+    "kanser": 2220,
+    "master": 2220,
+    "pah": 3951
+  },
+  "total_candidate_count": 12342,
+  "max_candidates": 100000
+}
