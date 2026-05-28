@@ -1,0 +1,22 @@
+{
+  "model_name": "stacking",
+  "run_id": "seyitkaangunes_28.05.2026-12.12",
+  "created_at_local": "2026-05-28T12:12:45",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "cross_fitted_oof_stacking_over_base_model_probabilities",
+  "selection_objective": "best_f1",
+  "random_state": 42,
+  "base_sources": [
+    "catboost_single_panel",
+    "catboost_seed_ensemble",
+    "xgboost",
+    "extratrees",
+    "randomforest"
+  ],
+  "feature_sets": [
+    "prob",
+    "prob_logit_stats"
+  ],
+  "config_count_per_panel": 40,
+  "models_saved": "Fold-level meta-models for selected panel configs."
+}
