@@ -1,17 +1,19 @@
 # Current best experiment summary - 28.05.2026
 
 ## Kısa Sonuç
-Şu an iki aday ayrımı var:
+Şu an üç aday ayrımı var:
+- Yeni en güçlü macro/MCC adayı: `ensemble/seyitkaangunes_28.05.2026-18.33`.
 - F1-güvenli genel aday: `ensemble/seyitkaangunes_28.05.2026-17.10`.
-- Macro/MCC odaklı agresif aday: `ensemble/seyitkaangunes_28.05.2026-17.51`.
+- Önceki macro/MCC odaklı aday: `ensemble/seyitkaangunes_28.05.2026-17.51`.
 
-Bu koşu, raw ve rank-transform adaylarını panel bazında karıştırıyor; 16.33'ün F1 güvenliğini korurken MCC'yi yükseltiyor.
+`18.33`, `17.51` blend tahminlerinin üstüne missingness-aware ikinci katman koyuyor. Meta tahminler fold dışı üretildiği için validasyonda aynı fold'a label sızıntısı yok. Macro F1 ve macro MCC birlikte yükseldi.
 
-`ensemble/seyitkaangunes_28.05.2026-17.14` ve `ensemble/seyitkaangunes_28.05.2026-17.16` mikro refinement denemeleri 17.10 ile aynı skorda kaldı. `ensemble/seyitkaangunes_28.05.2026-18.06` ve `ensemble/seyitkaangunes_28.05.2026-18.12` ise 17.51 ile aynı skorda kaldı. İki çizgide de lokal plateau görüldü.
+`ensemble/seyitkaangunes_28.05.2026-18.34` pooled seçim moduyla aynı panel kombinasyonunu seçti; bu yüzden `18.33` ile aynı skor çizgisinde.
 
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| missing_meta_18.33 | 0.925397 | 0.640323 | 0.782087 | 0.904914 | 0.583165 | 0.751467 | 537 | 448 | 119 | 2698 |
 | macro_mcc_17.51 | 0.924437 | 0.628062 | 0.771558 | 0.903226 | 0.580198 | 0.756344 | 555 | 430 | 143 | 2674 |
 | high_mcc_17.10 | 0.924225 | 0.621369 | 0.763399 | 0.903485 | 0.575844 | 0.747559 | 530 | 455 | 121 | 2696 |
 | high_mcc_17.05 | 0.924191 | 0.621444 | 0.763704 | 0.903388 | 0.576051 | 0.748549 | 533 | 452 | 124 | 2693 |
@@ -30,8 +32,11 @@ Bu koşu, raw ve rank-transform adaylarını panel bazında karıştırıyor; 16
 - Rank-transform + local refinement, ham probability blend'e göre macro F1'i `0.923304 -> 0.924191`, pooled F1'i `0.903086 -> 0.903215` yaptı.
 - Raw/rank mixed MCC-constrained seçim, F1'i koruyarak pooled MCC'yi `0.570905 -> 0.575844` seviyesine çıkardı.
 - Rank-sqrt/rank-square ek transform havuzu macro MCC'yi `0.628062` seviyesine çıkardı; pooled F1 biraz düştüğü için bu agresif aday.
+- Missingness-aware meta layer, `17.51` üstüne macro F1'i `0.924437 -> 0.925397`, macro MCC'yi `0.628062 -> 0.640323`, pooled F1'i `0.903226 -> 0.904914`, pooled MCC'yi `0.580198 -> 0.583165` yaptı.
+- Bu kazanç FP azaltarak değil, FN'yi azaltarak geldi: `17.51`e göre FP `430 -> 448`, FN `143 -> 119`. Negatifleri daha sert yakalama hedefi varsa ayrıca FP-kısıtlı seçim denenmeli.
 - Stacking tek başına zayıf kaldı ve alpha blend testinde stacking ağırlığı tüm panellerde `0.00` seçildi.
 - Logit-z transform çalışıyor ama rank transformdan geride kaldı.
 - Eğer final sistem custom threshold ile label üretmeye izin veriyorsa ve resmi F1 pooled/global ise en mantıklı aday 17.10.
-- Resmi F1 macro ise veya MCC/FP azaltma daha önemliyse 17.51 daha güçlü aday.
+- Resmi F1 macro ise veya MCC ana ikincil hedefse `18.33` en güçlü aday.
+- FP azaltma özellikle ödüllendiriliyorsa `17.51` daha temkinli kalır; `18.33` daha çok pozitifleri kaçırmamaya yöneliyor.
 - Eğer threshold kesin olarak 0.5 olmak zorundaysa rank-transform skorlarını kullanmak doğru değil; o durumda raw fixed-threshold çizgisi daha güvenli kalır.
