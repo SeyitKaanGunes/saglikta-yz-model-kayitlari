@@ -23,7 +23,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from train_catboost_preprocess_experiment import ROOT, best_f1_threshold
+from train_catboost_preprocess_experiment import ROOT
 
 
 CATBOOST_SINGLE_RUNS = {
@@ -110,10 +110,26 @@ def candidate_weights() -> list[tuple[str, dict[str, float]]]:
     return candidates
 
 
-def best_mcc_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> tuple[float, float]:
-    thresholds = np.unique(np.quantile(y_prob, np.linspace(0.02, 0.98, 97)))
+def candidate_thresholds(y_prob: np.ndarray) -> np.ndarray:
+    return np.unique(np.concatenate([np.array([0.5]), np.quantile(y_prob, np.linspace(0.02, 0.98, 97))]))
+
+
+def best_f1_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> tuple[float, float]:
+    thresholds = candidate_thresholds(y_prob)
     best_threshold = 0.5
-    best_score = -2.0
+    best_score = float(f1_score(y_true, (y_prob >= 0.5).astype(int), zero_division=0))
+    for threshold in thresholds:
+        score = f1_score(y_true, (y_prob >= threshold).astype(int), zero_division=0)
+        if score > best_score:
+            best_threshold = float(threshold)
+            best_score = float(score)
+    return best_threshold, best_score
+
+
+def best_mcc_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> tuple[float, float]:
+    thresholds = candidate_thresholds(y_prob)
+    best_threshold = 0.5
+    best_score = float(matthews_corrcoef(y_true, (y_prob >= 0.5).astype(int)))
     for threshold in thresholds:
         score = matthews_corrcoef(y_true, (y_prob >= threshold).astype(int))
         if score > best_score:
