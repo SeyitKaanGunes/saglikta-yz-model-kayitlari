@@ -1,0 +1,20 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-19.38",
+  "created_at_local": "2026-05-28T19:38:32",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "fp_aware_hybrid_panel_selection",
+  "candidate_run": "ensemble\\seyitkaangunes_28.05.2026-18.33",
+  "lock_run": "ensemble\\seyitkaangunes_28.05.2026-18.33",
+  "constraint_run": "ensemble\\seyitkaangunes_28.05.2026-17.51",
+  "locked_datasets": [
+    "cftr",
+    "kanser"
+  ],
+  "variable_datasets": [
+    "master",
+    "pah"
+  ],
+  "mode": "min_fp_macro_guard",
+  "threshold_policy": "best_mcc_threshold"
+}
