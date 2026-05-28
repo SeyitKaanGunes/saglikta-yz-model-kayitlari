@@ -1,0 +1,26 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-11.04",
+  "created_at_local": "2026-05-28T11:05:18",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "negative_aware_threshold_search",
+  "source_run": "ensemble\\seyitkaangunes_28.05.2026-01.08",
+  "probability_column": "blend_y_prob",
+  "strategies": [
+    "best_balanced_accuracy",
+    "best_f0_5",
+    "best_mcc",
+    "max_mcc_fp_reduction_ge_10pct",
+    "max_mcc_fp_reduction_ge_20pct",
+    "max_mcc_fp_reduction_ge_30pct",
+    "max_mcc_fp_reduction_ge_40pct",
+    "max_mcc_specificity_ge_0.60",
+    "max_mcc_specificity_ge_0.65",
+    "max_mcc_specificity_ge_0.70",
+    "max_mcc_specificity_ge_0.75",
+    "max_mcc_specificity_ge_0.80",
+    "max_specificity_recall_ge_0.90",
+    "max_specificity_recall_ge_0.95",
+    "threshold_0.50"
+  ]
+}
