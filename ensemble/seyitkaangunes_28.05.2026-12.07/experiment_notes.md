@@ -28,12 +28,11 @@ Threshold policy: `best_mcc_threshold`.
 | best_mcc_threshold | 0.8771         | 0.7527                  | 0.6086    | 0.9232   | 0.8788          | 0.9726       | 0.5328            | 508 | 477 | 105 | 2712 | 0.8469   | 0.7392            | 0.5700 | 0.9031 | 0.8504    | 0.9627 | 0.5157      |
 
 ## Dosyalar
-- `candidate_pool.csv`: kullanılan aday havuzu.
 - `selected_panel_blends.csv`: pooled F1 için seçilen panel blendleri.
 - `selected_blend_predictions.csv`: seçilen blend OOF olasılıkları ve label kolonları.
 - `selected_summary.csv`: standart macro ve pooled metrikler.
 - `pooled_f1_optimized_summary.csv`: optimize edilen threshold policy için global F1 özeti.
-- `model_params.json`: aday kaynakları ve optimizasyon ayarları.
+- `model_params.json`: aday kaynakları, aday sayısı ve optimizasyon ayarları.
 
 ## Not
 Bu seçim OOF üzerinde yapıldığı için hidden testte iyimserlik riski taşır; amacı resmi metrik pooled hesaplanıyorsa daha doğru seçim politikası bulmaktır.

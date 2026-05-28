@@ -36,6 +36,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--threshold-policy", default="best_mcc_threshold", choices=THRESHOLD_POLICIES)
     parser.add_argument("--github-login", default="seyitkaangunes")
     parser.add_argument("--timestamp", default=None, help="Run timestamp in dd.MM.yyyy-HH.mm format.")
+    parser.add_argument("--write-candidate-pool", action="store_true", help="Write the full candidate pool CSV. Disabled by default because it can be large.")
     return parser.parse_args()
 
 
@@ -133,7 +134,8 @@ def main() -> None:
     pooled_summary = pd.DataFrame([run_summary(selected, args.threshold_policy)])
 
     run_dir.mkdir(parents=True)
-    candidates.to_csv(run_dir / "candidate_pool.csv", index=False)
+    if args.write_candidate_pool:
+        candidates.to_csv(run_dir / "candidate_pool.csv", index=False)
     selected.to_csv(run_dir / "selected_panel_blends.csv", index=False)
     selected_preds.to_csv(run_dir / "selected_blend_predictions.csv", index=False)
     selected_summary.to_csv(run_dir / "selected_summary.csv", index=False)
@@ -149,6 +151,7 @@ def main() -> None:
         "candidate_files": [str(Path(path).resolve().relative_to(ROOT)) for path in args.candidate_files],
         "candidate_count": int(len(candidates)),
         "optimized_pooled_f1": optimized_pooled_f1,
+        "wrote_candidate_pool": bool(args.write_candidate_pool),
     }
     (run_dir / "model_params.json").write_text(json.dumps(params, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -216,12 +219,11 @@ Threshold policy: `{args.threshold_policy}`.
 {markdown_table(format_float(selected_summary, selected_summary_float_cols))}
 
 ## Dosyalar
-- `candidate_pool.csv`: kullanılan aday havuzu.
 - `selected_panel_blends.csv`: pooled F1 için seçilen panel blendleri.
 - `selected_blend_predictions.csv`: seçilen blend OOF olasılıkları ve label kolonları.
 - `selected_summary.csv`: standart macro ve pooled metrikler.
 - `pooled_f1_optimized_summary.csv`: optimize edilen threshold policy için global F1 özeti.
-- `model_params.json`: aday kaynakları ve optimizasyon ayarları.
+- `model_params.json`: aday kaynakları, aday sayısı ve optimizasyon ayarları.
 
 ## Not
 Bu seçim OOF üzerinde yapıldığı için hidden testte iyimserlik riski taşır; amacı resmi metrik pooled hesaplanıyorsa daha doğru seçim politikası bulmaktır.
