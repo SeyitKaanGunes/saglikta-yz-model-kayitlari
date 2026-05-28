@@ -1,0 +1,30 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-17.48",
+  "created_at_local": "2026-05-28T17:49:45",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "pooled_mcc_constrained_mixed_candidate_selection",
+  "baseline_run": "ensemble\\seyitkaangunes_28.05.2026-17.10",
+  "threshold_policy": "best_f1_threshold",
+  "min_pooled_f1": 0.9034852546916888,
+  "topn_per_panel": 24,
+  "candidate_files": [
+    "ensemble\\seyitkaangunes_28.05.2026-11.29\\all_fine_blend_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.00\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.01\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.05\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.15\\all_transformed_blend_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.17\\all_transformed_blend_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.20\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.23\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-17.33\\all_transformed_blend_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-17.41\\all_transformed_blend_candidates.csv"
+  ],
+  "candidate_count": 299228,
+  "optimized_scores": {
+    "pooled_f1": 0.9035058430717864,
+    "pooled_mcc": 0.5736148285111203,
+    "macro_f1": 0.9243180622311282,
+    "macro_mcc": 0.6257543615191284
+  }
+}
