@@ -1,0 +1,39 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-10.22",
+  "created_at_local": "2026-05-28T10:26:30",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "official_like_oof_probability_blend_search",
+  "selection_objective": "mcc_05",
+  "sources": {
+    "catboost_single_panel": {
+      "cftr": "seyitkaangunes_27.05.2026-23.53",
+      "kanser": "seyitkaangunes_27.05.2026-23.40",
+      "master": "seyitkaangunes_27.05.2026-23.48",
+      "pah": "seyitkaangunes_27.05.2026-23.14"
+    },
+    "catboost_seed_ensemble": {
+      "family": "catboost",
+      "run_id": "seyitkaangunes_28.05.2026-00.10"
+    },
+    "xgboost": {
+      "family": "xgboost",
+      "run_id": "seyitkaangunes_28.05.2026-00.35"
+    },
+    "extratrees": {
+      "family": "extratrees",
+      "run_id": "seyitkaangunes_28.05.2026-00.40"
+    },
+    "randomforest": {
+      "family": "randomforest",
+      "run_id": "seyitkaangunes_28.05.2026-00.45"
+    }
+  },
+  "candidate_policy": "individual models, pairwise 0.1-step blends, and CatBoost-anchored targeted triples.",
+  "objectives": [
+    "mcc_05",
+    "best_mcc",
+    "balanced_accuracy_05",
+    "f1_05"
+  ]
+}
