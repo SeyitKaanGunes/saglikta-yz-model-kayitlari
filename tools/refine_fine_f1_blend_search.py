@@ -27,6 +27,7 @@ from fine_f1_blend_search import (
 
 DEFAULT_BASE_RUN = ROOT / "ensemble" / "seyitkaangunes_28.05.2026-11.29"
 OBJECTIVES = ["best_f1", "f1_05", "best_mcc", "balanced_accuracy_best_f1_threshold"]
+TRANSFORMS = ["none", "rank", "logit_z_sigmoid"]
 
 
 def parse_args() -> argparse.Namespace:
@@ -38,6 +39,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--radius", type=float, default=0.10, help="Max absolute movement around each base weight.")
     parser.add_argument("--max-candidates", type=int, default=100_000, help="Abort if total local candidates exceed this value. Use 0 to disable.")
     parser.add_argument("--selection-objective", default="best_f1", choices=OBJECTIVES)
+    parser.add_argument("--transform", default="none", choices=TRANSFORMS, help="Optional source score transform before local search.")
     return parser.parse_args()
 
 
@@ -164,6 +166,10 @@ def main() -> None:
         raise FileExistsError(f"Run folder already exists: {run_dir}")
 
     predictions = aligned_predictions()
+    if args.transform != "none":
+        from fine_f1_transformed_blend_search import transform_predictions
+
+        predictions = transform_predictions(predictions, args.transform)
     base_weights = load_base_weights(base_run)
     candidate_count_map = candidate_counts(base_weights, args.step, args.radius)
     total_candidate_count = sum(candidate_count_map.values())
@@ -191,6 +197,7 @@ def main() -> None:
         "experiment_type": "local_refine_fine_f1_probability_blend_search",
         "source_run": str(base_run.relative_to(ROOT)),
         "selection_objective": args.selection_objective,
+        "transform": args.transform,
         "local_step": args.step,
         "local_radius": args.radius,
         "candidate_counts_by_dataset": candidate_count_map,
@@ -246,6 +253,7 @@ def main() -> None:
 Bu koşu yeni model eğitmez; aynı OOF kaynakları kullanılır. Her panelde seçili ağırlıkların `{args.radius:.2f}` çevresinde `{args.step:.2f}` adımlı simplex araması yapılır.
 
 Seçim objective: `{args.selection_objective}`.
+Source transform: `{args.transform}`.
 
 ## Panel Bazlı Seçilen Blendler
 {markdown_table(format_float(selected[panel_cols], panel_float_cols))}
