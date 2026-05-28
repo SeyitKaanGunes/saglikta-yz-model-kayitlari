@@ -1,0 +1,12 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-12.14",
+  "created_at_local": "2026-05-28T12:14:09",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "selected_blend_plus_stacking_alpha_search",
+  "base_run": "ensemble\\seyitkaangunes_28.05.2026-12.00",
+  "stacking_run": "stacking\\seyitkaangunes_28.05.2026-12.12",
+  "selection_objective": "best_f1",
+  "alpha_step": 0.01,
+  "max_stacking_weight": 0.3
+}
