@@ -7,7 +7,7 @@
 
 Bu koşu, raw ve rank-transform adaylarını panel bazında karıştırıyor; 16.33'ün F1 güvenliğini korurken MCC'yi yükseltiyor.
 
-`ensemble/seyitkaangunes_28.05.2026-17.14` ve `ensemble/seyitkaangunes_28.05.2026-17.16` mikro refinement denemeleri 17.10 ile aynı skorda kaldı. `ensemble/seyitkaangunes_28.05.2026-18.06` ise 17.51 ile aynı skorda kaldı. İki çizgide de lokal plateau görüldü.
+`ensemble/seyitkaangunes_28.05.2026-17.14` ve `ensemble/seyitkaangunes_28.05.2026-17.16` mikro refinement denemeleri 17.10 ile aynı skorda kaldı. `ensemble/seyitkaangunes_28.05.2026-18.06` ve `ensemble/seyitkaangunes_28.05.2026-18.12` ise 17.51 ile aynı skorda kaldı. İki çizgide de lokal plateau görüldü.
 
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
