@@ -171,7 +171,7 @@ def model_specs() -> list[ModelSpec]:
                 StandardScaler(),
                 LogisticRegression(
                     C=0.08,
-                    penalty="l1",
+                    l1_ratio=1.0,
                     max_iter=3000,
                     class_weight="balanced",
                     solver="liblinear",
