@@ -1,0 +1,41 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-18.12",
+  "created_at_local": "2026-05-28T18:13:02",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "rank_power_mixed_candidate_refinement",
+  "base_run": "ensemble\\seyitkaangunes_28.05.2026-17.51",
+  "baseline_run": "ensemble\\seyitkaangunes_28.05.2026-17.51",
+  "selection_mode": "macro_mcc_constrained",
+  "min_f1_constraint": 0.9244370393170052,
+  "local_step": 0.01,
+  "local_radius": 0.03,
+  "candidate_count": 10844,
+  "gamma_policy": {
+    "rank_sqrt": [
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.7
+    ],
+    "rank_square": [
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      3.0
+    ],
+    "rank": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ]
+  }
+}
