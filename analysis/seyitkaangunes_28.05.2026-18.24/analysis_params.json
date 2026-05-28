@@ -1,0 +1,39 @@
+{
+  "feature_count": 351,
+  "missing_mask_feature_count": 351,
+  "missingness_only_models": {
+    "missing_hist_gradient_boosting": {
+      "l2_regularization": 0.1,
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "random_state": 42,
+      "type": "HistGradientBoostingClassifier"
+    },
+    "missing_logistic_balanced": {
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "random_state": 42,
+      "solver": "liblinear",
+      "type": "StandardScaler + LogisticRegression"
+    }
+  },
+  "prediction_column": "blend_y_pred_best_mcc",
+  "prediction_file": "selected_blend_predictions.csv",
+  "prefix_counts": {
+    "AA": 2,
+    "AL": 334,
+    "CAT": 6,
+    "EK": 9
+  },
+  "run_a": {
+    "family": "ensemble",
+    "id": "seyitkaangunes_28.05.2026-17.10",
+    "label": "f1_safe_17_10"
+  },
+  "run_b": {
+    "family": "ensemble",
+    "id": "seyitkaangunes_28.05.2026-17.51",
+    "label": "mcc_improved_17_51"
+  }
+}

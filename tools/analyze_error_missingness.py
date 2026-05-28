@@ -149,11 +149,10 @@ def add_missingness_features(
         out["missing_categorical_count"] = 0.0
         out["missing_categorical_rate"] = 0.0
 
-    mask_cols: list[str] = []
-    for col in feature_cols:
-        mask_col = f"miss__{col}"
-        out[mask_col] = missing[col].astype(np.int8)
-        mask_cols.append(mask_col)
+    mask_cols = [f"miss__{col}" for col in feature_cols]
+    mask_df = missing[feature_cols].astype(np.int8)
+    mask_df.columns = mask_cols
+    out = pd.concat([out, mask_df], axis=1).copy()
 
     return out, mask_cols, prefix_cols
 
