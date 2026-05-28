@@ -1,0 +1,16 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-17.51",
+  "created_at_local": "2026-05-28T17:53:53",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "local_refine_mixed_mcc_constrained_candidates",
+  "base_run": "ensemble\\seyitkaangunes_28.05.2026-17.50",
+  "baseline_run": "ensemble\\seyitkaangunes_28.05.2026-17.50",
+  "selection_mode": "macro_mcc_constrained",
+  "threshold_policy": "best_f1_threshold",
+  "min_f1_constraint": 0.9243876448709608,
+  "local_step": 0.01,
+  "local_radius": 0.05,
+  "total_candidate_count": 12754,
+  "topn_per_panel": 40
+}
