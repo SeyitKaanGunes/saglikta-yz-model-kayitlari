@@ -23,7 +23,15 @@ from fine_f1_blend_search import (
 )
 
 
-TRANSFORMS = ["rank", "logit_z_sigmoid"]
+TRANSFORMS = [
+    "rank",
+    "rank_sqrt",
+    "rank_square",
+    "rank_logit_z_sigmoid",
+    "minmax",
+    "z_sigmoid",
+    "logit_z_sigmoid",
+]
 OBJECTIVES = ["best_f1", "f1_05", "best_mcc", "balanced_accuracy_best_f1_threshold"]
 
 
@@ -47,15 +55,42 @@ def sigmoid(values: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-values))
 
 
+def z_sigmoid(values: np.ndarray) -> np.ndarray:
+    std = float(values.std())
+    z_values = (values - float(values.mean())) / std if std > 0 else values - float(values.mean())
+    return sigmoid(z_values)
+
+
+def rank_values(values: np.ndarray) -> np.ndarray:
+    return pd.Series(values).rank(method="average", pct=True).to_numpy(dtype=float)
+
+
 def transform_source(values: np.ndarray, transform: str) -> np.ndarray:
     if transform == "rank":
-        return pd.Series(values).rank(method="average", pct=True).to_numpy(dtype=float)
+        return rank_values(values)
+    if transform == "rank_sqrt":
+        ranks = rank_values(values)
+        return np.sqrt(ranks)
+    if transform == "rank_square":
+        ranks = rank_values(values)
+        return np.square(ranks)
+    if transform == "rank_logit_z_sigmoid":
+        ranks = rank_values(values)
+        clipped = np.clip(ranks, 1e-6, 1.0 - 1e-6)
+        logits = np.log(clipped / (1.0 - clipped))
+        return z_sigmoid(logits)
+    if transform == "minmax":
+        minimum = float(values.min())
+        maximum = float(values.max())
+        if maximum <= minimum:
+            return np.full_like(values, 0.5, dtype=float)
+        return (values - minimum) / (maximum - minimum)
+    if transform == "z_sigmoid":
+        return z_sigmoid(values)
     if transform == "logit_z_sigmoid":
         clipped = np.clip(values, 1e-6, 1.0 - 1e-6)
         logits = np.log(clipped / (1.0 - clipped))
-        std = float(logits.std())
-        z_values = (logits - float(logits.mean())) / std if std > 0 else logits - float(logits.mean())
-        return sigmoid(z_values)
+        return z_sigmoid(logits)
     raise ValueError(f"Unknown transform: {transform}")
 
 
