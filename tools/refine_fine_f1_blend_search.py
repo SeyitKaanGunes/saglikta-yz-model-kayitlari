@@ -36,6 +36,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--timestamp", default=None, help="Run timestamp in dd.MM.yyyy-HH.mm format.")
     parser.add_argument("--step", type=float, default=0.01, help="Local simplex step.")
     parser.add_argument("--radius", type=float, default=0.10, help="Max absolute movement around each base weight.")
+    parser.add_argument("--max-candidates", type=int, default=100_000, help="Abort if total local candidates exceed this value. Use 0 to disable.")
     parser.add_argument("--selection-objective", default="best_f1", choices=OBJECTIVES)
     return parser.parse_args()
 
@@ -63,6 +64,13 @@ def integer_ranges_compositions(ranges: list[range], total: int) -> list[tuple[i
     return output
 
 
+def decimals_for_step(step: float) -> int:
+    step_text = f"{step:.10f}".rstrip("0").rstrip(".")
+    if "." not in step_text:
+        return 2
+    return max(2, len(step_text.split(".", 1)[1]))
+
+
 def local_candidates(base_weights: dict[str, float], step: float, radius: float) -> list[tuple[str, dict[str, float]]]:
     units = int(round(1.0 / step))
     if not math.isclose(units * step, 1.0, rel_tol=1e-9, abs_tol=1e-9):
@@ -81,17 +89,19 @@ def local_candidates(base_weights: dict[str, float], step: float, radius: float)
         for value in base_units
     ]
     candidates: list[tuple[str, dict[str, float]]] = []
-    seen: set[str] = set()
+    seen: set[tuple[int, ...]] = set()
+    decimals = decimals_for_step(step)
     for comp in integer_ranges_compositions(ranges, units):
+        if comp in seen:
+            continue
         weights = {
             source: value / units
             for source, value in zip(SOURCES, comp)
             if value > 0
         }
-        label = "+".join(f"{source}:{weight:.2f}" for source, weight in weights.items())
-        if label not in seen:
-            candidates.append((label, weights))
-            seen.add(label)
+        label = "+".join(f"{source}:{weight:.{decimals}f}" for source, weight in weights.items())
+        candidates.append((label, weights))
+        seen.add(comp)
     return candidates
 
 
@@ -117,6 +127,13 @@ def evaluate_local(predictions: pd.DataFrame, base_weights: dict[str, dict[str, 
             row["local_candidate_count"] = len(candidates)
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+def candidate_counts(base_weights: dict[str, dict[str, float]], step: float, radius: float) -> dict[str, int]:
+    return {
+        dataset: len(local_candidates(weights, step, radius))
+        for dataset, weights in base_weights.items()
+    }
 
 
 def select_panel_candidates(candidate_df: pd.DataFrame, objective: str) -> pd.DataFrame:
@@ -145,15 +162,22 @@ def main() -> None:
     run_dir = ROOT / "ensemble" / run_id
     if run_dir.exists():
         raise FileExistsError(f"Run folder already exists: {run_dir}")
-    run_dir.mkdir(parents=True)
 
     predictions = aligned_predictions()
     base_weights = load_base_weights(base_run)
+    candidate_count_map = candidate_counts(base_weights, args.step, args.radius)
+    total_candidate_count = sum(candidate_count_map.values())
+    if args.max_candidates and total_candidate_count > args.max_candidates:
+        raise ValueError(
+            f"Local candidate count {total_candidate_count} exceeds --max-candidates {args.max_candidates}: "
+            f"{candidate_count_map}"
+        )
     candidate_df = evaluate_local(predictions, base_weights, args.step, args.radius)
     selected = select_panel_candidates(candidate_df, args.selection_objective)
     selected_preds = selected_predictions(predictions, selected, args.selection_objective)
     selected_summary = summary_rows(selected)
 
+    run_dir.mkdir(parents=True)
     candidate_df.to_csv(run_dir / "all_local_refine_candidates.csv", index=False)
     selected.to_csv(run_dir / "selected_panel_blends.csv", index=False)
     selected_preds.to_csv(run_dir / "selected_blend_predictions.csv", index=False)
@@ -169,10 +193,9 @@ def main() -> None:
         "selection_objective": args.selection_objective,
         "local_step": args.step,
         "local_radius": args.radius,
-        "candidate_counts_by_dataset": {
-            dataset: int(count)
-            for dataset, count in candidate_df.groupby("dataset")["blend"].count().to_dict().items()
-        },
+        "candidate_counts_by_dataset": candidate_count_map,
+        "total_candidate_count": total_candidate_count,
+        "max_candidates": args.max_candidates,
     }
     (run_dir / "model_params.json").write_text(json.dumps(params, ensure_ascii=False, indent=2), encoding="utf-8")
 
