@@ -1,0 +1,16 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_28.05.2026-12.09",
+  "created_at_local": "2026-05-28T12:09:29",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "pooled_f1_panel_selection",
+  "threshold_policy": "05",
+  "candidate_files": [
+    "ensemble\\seyitkaangunes_28.05.2026-11.29\\all_fine_blend_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.01\\all_local_refine_candidates.csv",
+    "ensemble\\seyitkaangunes_28.05.2026-12.05\\all_local_refine_candidates.csv"
+  ],
+  "candidate_count": 76801,
+  "optimized_pooled_f1": 0.9009767598518019,
+  "wrote_candidate_pool": false
+}
