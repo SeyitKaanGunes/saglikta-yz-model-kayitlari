@@ -1,9 +1,22 @@
-# Current best experiment summary - 28.05.2026
+# Current best experiment summary - 03.06.2026
 
 ## Kısa Sonuç
-Şu an üç aday ayrımı var:
-- CatBoost-only yeni güçlü adaylar: `catboost/seyitkaangunes_03.06.2026-20.31` ve `catboost/seyitkaangunes_03.06.2026-20.32`.
-- Yeni en güçlü macro/MCC adayı: `ensemble/seyitkaangunes_28.05.2026-18.33`.
+Şu an ana aday `ensemble/seyitkaangunes_03.06.2026-21.49` / `ensemble/seyitkaangunes_03.06.2026-21.51`.
+
+Bu iki koşu farklı seçim modlarıyla çalıştı ama aynı panel kombinasyonunu seçti:
+- `21.49`: pooled MCC-constrained seçim.
+- `21.51`: macro MCC-constrained seçim.
+
+Seçilen kaynaklar:
+- `cftr`: `catboost/seyitkaangunes_03.06.2026-20.32`.
+- `kanser`: `ensemble/seyitkaangunes_28.05.2026-19.37`.
+- `master`: `18.33` + `19.37` + `20.32` blend, CatBoost ağırlıklı.
+- `pah`: `18.33` + `19.37` blend.
+
+Güncel aday ayrımı:
+- Yeni en güçlü genel aday: `ensemble/seyitkaangunes_03.06.2026-21.49` veya aynı skorlu `21.51`.
+- CatBoost-only güçlü adaylar: `catboost/seyitkaangunes_03.06.2026-20.31` ve `catboost/seyitkaangunes_03.06.2026-20.32`.
+- Önceki en güçlü macro/MCC adayı: `ensemble/seyitkaangunes_28.05.2026-18.33`.
 - F1-güvenli genel aday: `ensemble/seyitkaangunes_28.05.2026-17.10`.
 - Önceki macro/MCC odaklı aday: `ensemble/seyitkaangunes_28.05.2026-17.51`.
 
@@ -15,9 +28,13 @@
 
 CatBoost seed ensemble üstüne missingness-aware meta-layer da denendi. Detaylı özet: `catboost/catboost_missingness_meta_summary.md`.
 
+Meta-level kaynak blend özeti: `ensemble/meta_level_source_blend_summary.md`.
+
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| meta_source_blend_21.51 | 0.928505 | 0.656467 | 0.790954 | 0.906187 | 0.590766 | 0.757026 | 549 | 436 | 122 | 2695 |
+| meta_source_blend_21.49 | 0.928505 | 0.656467 | 0.790954 | 0.906187 | 0.590766 | 0.757026 | 549 | 436 | 122 | 2695 |
 | catboost_meta_20.32 | 0.925737 | 0.639516 | 0.791213 | 0.904746 | 0.584699 | 0.755276 | 548 | 437 | 129 | 2688 |
 | catboost_meta_20.31 | 0.925126 | 0.641923 | 0.798299 | 0.904433 | 0.584293 | 0.756419 | 552 | 433 | 134 | 2683 |
 | missing_meta_18.33 | 0.925397 | 0.640323 | 0.782087 | 0.904914 | 0.583165 | 0.751467 | 537 | 448 | 119 | 2698 |
@@ -44,11 +61,13 @@ CatBoost seed ensemble üstüne missingness-aware meta-layer da denendi. Detayl�
 - Missingness-aware meta layer, `17.51` üstüne macro F1'i `0.924437 -> 0.925397`, macro MCC'yi `0.628062 -> 0.640323`, pooled F1'i `0.903226 -> 0.904914`, pooled MCC'yi `0.580198 -> 0.583165` yaptı.
 - CatBoost-only missingness meta layer, CatBoost seed base'e göre çok büyük sıçrama yaptı. `20.31` macro MCC'de `0.641923`, `20.32` pooled MCC'de `0.584699` ile mevcut ensemble-meta çizgisini bazı MCC ölçülerinde geçti.
 - `20.32`, `18.33`e göre pooled F1'de çok az düşük (`0.904746` vs `0.904914`) ama pooled MCC'de daha iyi (`0.584699` vs `0.583165`).
+- Meta-level kaynak blend, her panelde en iyi davranan kaynağı seçerek yeni zirveyi verdi: `18.33 -> 21.49/21.51` macro F1 `0.925397 -> 0.928505`, macro MCC `0.640323 -> 0.656467`, pooled F1 `0.904914 -> 0.906187`, pooled MCC `0.583165 -> 0.590766`.
+- `21.49/21.51`, `20.32`ye göre de pooled F1'i `0.904746 -> 0.906187`, pooled MCC'yi `0.584699 -> 0.590766` yükseltti.
 - Bu kazanç FP azaltarak değil, FN'yi azaltarak geldi: `17.51`e göre FP `430 -> 448`, FN `143 -> 119`. Negatifleri daha sert yakalama hedefi varsa ayrıca FP-kısıtlı seçim denenmeli.
 - FP-aware hibritlerde `cftr/kanser` 18.33 olarak bırakıldı, `master/pah` değiştirildi. `19.37`, pooled F1'i `17.51` üstünde tutup FP'yi `430 -> 425` düşürüyor; `19.35`, macro F1'i `17.51` üstünde tutup FP'yi `430 -> 423` düşürüyor.
 - Stacking tek başına zayıf kaldı ve alpha blend testinde stacking ağırlığı tüm panellerde `0.00` seçildi.
 - Logit-z transform çalışıyor ama rank transformdan geride kaldı.
 - Eğer final sistem custom threshold ile label üretmeye izin veriyorsa ve resmi F1 pooled/global ise en mantıklı aday 17.10.
-- Resmi F1 macro ise veya MCC ana ikincil hedefse `18.33` en güçlü aday.
+- Resmi F1 macro ise veya MCC ana ikincil hedefse `21.49/21.51` en güçlü aday.
 - FP azaltma özellikle ödüllendiriliyorsa `17.51` daha temkinli kalır; `18.33` daha çok pozitifleri kaçırmamaya yöneliyor.
 - Eğer threshold kesin olarak 0.5 olmak zorundaysa rank-transform skorlarını kullanmak doğru değil; o durumda raw fixed-threshold çizgisi daha güvenli kalır.
