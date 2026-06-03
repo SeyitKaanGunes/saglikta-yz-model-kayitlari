@@ -1,0 +1,115 @@
+{
+  "model_name": "catboost",
+  "run_id": "seyitkaangunes_03.06.2026-20.31",
+  "created_at_local": "2026-06-03T20:32:27",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "catboost_seed_missingness_aware_meta_layer",
+  "base_run": "catboost\\seyitkaangunes_28.05.2026-00.10",
+  "baseline_run": "catboost\\seyitkaangunes_28.05.2026-00.10",
+  "threshold_policy": "best_mcc_threshold",
+  "selection_mode": "macro_mcc_constrained",
+  "min_f1_constraint": 0.8903906367188416,
+  "alpha_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "feature_sets": {
+    "probability_only": 13,
+    "probability_summary_missing": 27,
+    "probability_full_missing": 378
+  },
+  "metadata": {
+    "raw_feature_count": 351,
+    "numeric_feature_count": 343,
+    "categorical_feature_count": 8,
+    "probability_feature_count": 13,
+    "summary_missing_feature_count": 14,
+    "mask_feature_count": 351,
+    "seed_probability_columns": [
+      "y_prob_seed_42",
+      "y_prob_seed_52",
+      "y_prob_seed_62"
+    ],
+    "prefix_counts": {
+      "AA": 2,
+      "AL": 334,
+      "CAT": 6,
+      "EK": 9
+    }
+  },
+  "saved_meta_models": [
+    {
+      "dataset": "cftr",
+      "meta_model": "logreg_l2_full",
+      "feature_set": "probability_full_missing",
+      "path": "models\\cftr\\logreg_l2_full.joblib",
+      "n_features": 378
+    },
+    {
+      "dataset": "kanser",
+      "meta_model": "extratrees_full_balanced",
+      "feature_set": "probability_full_missing",
+      "path": "models\\kanser\\extratrees_full_balanced.joblib",
+      "n_features": 378
+    },
+    {
+      "dataset": "master",
+      "meta_model": "extratrees_full_balanced",
+      "feature_set": "probability_full_missing",
+      "path": "models\\master\\extratrees_full_balanced.joblib",
+      "n_features": 378
+    },
+    {
+      "dataset": "pah",
+      "meta_model": "extratrees_full_balanced",
+      "feature_set": "probability_full_missing",
+      "path": "models\\pah\\extratrees_full_balanced.joblib",
+      "n_features": 378
+    }
+  ],
+  "model_specs": [
+    {
+      "name": "logreg_balanced_summary",
+      "feature_set": "probability_summary_missing",
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.5, class_weight='balanced',\n                                    max_iter=3000, random_state=42,\n                                    solver='liblinear'))])"
+    },
+    {
+      "name": "logreg_l1_balanced_full",
+      "feature_set": "probability_full_missing",
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.08, class_weight='balanced',\n                                    l1_ratio=1.0, max_iter=3000,\n                                    random_state=42, solver='liblinear'))])"
+    },
+    {
+      "name": "logreg_l2_full",
+      "feature_set": "probability_full_missing",
+      "estimator": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(C=0.15, max_iter=3000, random_state=42,\n                                    solver='liblinear'))])"
+    },
+    {
+      "name": "histgb_summary",
+      "feature_set": "probability_summary_missing",
+      "estimator": "HistGradientBoostingClassifier(l2_regularization=0.3, learning_rate=0.035,\n                               max_iter=180, max_leaf_nodes=9, random_state=42)"
+    },
+    {
+      "name": "histgb_full",
+      "feature_set": "probability_full_missing",
+      "estimator": "HistGradientBoostingClassifier(l2_regularization=0.8, learning_rate=0.03,\n                               max_iter=140, max_leaf_nodes=7, random_state=42)"
+    },
+    {
+      "name": "extratrees_full_balanced",
+      "feature_set": "probability_full_missing",
+      "estimator": "ExtraTreesClassifier(class_weight='balanced', max_depth=5, min_samples_leaf=4,\n                     n_estimators=500, n_jobs=-1, random_state=42)"
+    }
+  ]
+}
