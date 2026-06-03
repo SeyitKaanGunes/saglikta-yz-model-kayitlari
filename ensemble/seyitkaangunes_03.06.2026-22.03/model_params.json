@@ -1,0 +1,35 @@
+{
+  "model_name": "ensemble",
+  "run_id": "seyitkaangunes_03.06.2026-22.03",
+  "created_at_local": "2026-06-03T22:05:31",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "meta_level_source_blend_local_refinement",
+  "sources": {
+    "ensemble_missing_meta_18_33": {
+      "family": "ensemble",
+      "run_id": "seyitkaangunes_28.05.2026-18.33"
+    },
+    "ensemble_fp_aware_19_37": {
+      "family": "ensemble",
+      "run_id": "seyitkaangunes_28.05.2026-19.37"
+    },
+    "catboost_meta_macro_20_31": {
+      "family": "catboost",
+      "run_id": "seyitkaangunes_03.06.2026-20.31"
+    },
+    "catboost_meta_pooled_20_32": {
+      "family": "catboost",
+      "run_id": "seyitkaangunes_03.06.2026-20.32"
+    }
+  },
+  "anchor_run": "ensemble\\seyitkaangunes_03.06.2026-22.00",
+  "baseline_run": "ensemble\\seyitkaangunes_03.06.2026-22.00",
+  "selection_mode": "pooled_mcc_constrained",
+  "threshold_policy": "best_mcc_threshold",
+  "source_transform": "none",
+  "step": 0.005,
+  "radius": 0.05,
+  "candidate_count": 6143,
+  "min_f1_constraint": 0.9063708186249788,
+  "topn_per_panel": 120
+}
