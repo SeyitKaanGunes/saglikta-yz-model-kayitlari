@@ -2,6 +2,7 @@
 
 ## Kısa Sonuç
 Şu an üç aday ayrımı var:
+- CatBoost-only yeni güçlü adaylar: `catboost/seyitkaangunes_03.06.2026-20.31` ve `catboost/seyitkaangunes_03.06.2026-20.32`.
 - Yeni en güçlü macro/MCC adayı: `ensemble/seyitkaangunes_28.05.2026-18.33`.
 - F1-güvenli genel aday: `ensemble/seyitkaangunes_28.05.2026-17.10`.
 - Önceki macro/MCC odaklı aday: `ensemble/seyitkaangunes_28.05.2026-17.51`.
@@ -12,9 +13,13 @@
 
 `cftr` ve `kanser` 18.33'te kilitlenip `master/pah` için FP-aware hibrit seçim de denendi. Detaylı özet: `ensemble/master_pah_fp_aware_hybrid_summary.md`.
 
+CatBoost seed ensemble üstüne missingness-aware meta-layer da denendi. Detaylı özet: `catboost/catboost_missingness_meta_summary.md`.
+
 ## Best-F1 Threshold Karşılaştırması
 | Run | Macro F1 | Macro MCC | Macro Bal Acc | Pooled F1 | Pooled MCC | Pooled Bal Acc | TN | FP | FN | TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| catboost_meta_20.32 | 0.925737 | 0.639516 | 0.791213 | 0.904746 | 0.584699 | 0.755276 | 548 | 437 | 129 | 2688 |
+| catboost_meta_20.31 | 0.925126 | 0.641923 | 0.798299 | 0.904433 | 0.584293 | 0.756419 | 552 | 433 | 134 | 2683 |
 | missing_meta_18.33 | 0.925397 | 0.640323 | 0.782087 | 0.904914 | 0.583165 | 0.751467 | 537 | 448 | 119 | 2698 |
 | pooled_fp_aware_19.37 | 0.924287 | 0.638990 | 0.794427 | 0.903433 | 0.582166 | 0.758350 | 560 | 425 | 146 | 2671 |
 | macro_fp_aware_19.35 | 0.924741 | 0.639818 | 0.784280 | 0.902996 | 0.580956 | 0.758655 | 562 | 423 | 150 | 2667 |
@@ -37,6 +42,8 @@
 - Raw/rank mixed MCC-constrained seçim, F1'i koruyarak pooled MCC'yi `0.570905 -> 0.575844` seviyesine çıkardı.
 - Rank-sqrt/rank-square ek transform havuzu macro MCC'yi `0.628062` seviyesine çıkardı; pooled F1 biraz düştüğü için bu agresif aday.
 - Missingness-aware meta layer, `17.51` üstüne macro F1'i `0.924437 -> 0.925397`, macro MCC'yi `0.628062 -> 0.640323`, pooled F1'i `0.903226 -> 0.904914`, pooled MCC'yi `0.580198 -> 0.583165` yaptı.
+- CatBoost-only missingness meta layer, CatBoost seed base'e göre çok büyük sıçrama yaptı. `20.31` macro MCC'de `0.641923`, `20.32` pooled MCC'de `0.584699` ile mevcut ensemble-meta çizgisini bazı MCC ölçülerinde geçti.
+- `20.32`, `18.33`e göre pooled F1'de çok az düşük (`0.904746` vs `0.904914`) ama pooled MCC'de daha iyi (`0.584699` vs `0.583165`).
 - Bu kazanç FP azaltarak değil, FN'yi azaltarak geldi: `17.51`e göre FP `430 -> 448`, FN `143 -> 119`. Negatifleri daha sert yakalama hedefi varsa ayrıca FP-kısıtlı seçim denenmeli.
 - FP-aware hibritlerde `cftr/kanser` 18.33 olarak bırakıldı, `master/pah` değiştirildi. `19.37`, pooled F1'i `17.51` üstünde tutup FP'yi `430 -> 425` düşürüyor; `19.35`, macro F1'i `17.51` üstünde tutup FP'yi `430 -> 423` düşürüyor.
 - Stacking tek başına zayıf kaldı ve alpha blend testinde stacking ağırlığı tüm panellerde `0.00` seçildi.
