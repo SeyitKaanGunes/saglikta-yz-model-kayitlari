@@ -28,14 +28,17 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 
 ## Güncel Ana Adaylar
 
-- Dengeli genel aday: `ensemble/seyitkaangunes_03.06.2026-22.00`
+- Dengeli genel aday: `ensemble/alperen_04.06.2026-19.57_master_constrained`
+- Dengeli genel referans: `ensemble/seyitkaangunes_03.06.2026-22.00`
 - Score-first yedek: `ensemble/alperen_03.06.2026-20.40`
 - PAH recall-safe referans: `ensemble/alperen_03.06.2026-21.35`
 - PAH specificity-heavy alternatif: `ensemble/alperen_03.06.2026-22.45`
 - PAH FN-guarded karar koşusu: `ensemble/alperen_04.06.2026-16.01_pah_fn_guarded`
 - Preprocessing ablation suite: `analysis/alperen_04.06.2026-16.50_preprocessing_ablation`
 
-`22.00`, lokal meta refinement sonrası dengeli genel adaydır. Macro MCC, balanced accuracy ve FN dengesi açısından öne çıkar.
+`04.06.2026-19.57_master_constrained`, `22.00` üstünde yalnız MASTER panelini değiştirir. CFTR, KANSER ve PAH tahminleri kilitli kalır. Seçilen uncertain-band overlay adayı MASTER FP'yi `357 -> 334` indirir; MASTER MCC@80 `0.554198 -> 0.562104`, specificity `0.543478 -> 0.572890` olur. MASTER F1@80 `0.920351 -> 0.919976` ile pratikte sabit kalır; FN `108 -> 123` artar. Karar: dengeli genel aday olarak promote edilir.
+
+`22.00`, lokal meta refinement sonrası dengeli genel referanstır. Yeni MASTER-constrained adayın dayandığı base run olarak korunur.
 
 `21.35`, yeni model eğitimi değildir; `20.40` OOF olasılıklarını kullanarak 80/20 pozitif prior varsayımı altında panel bazlı threshold seçer. PAH FN-guarded karar koşusu sonrası PAH recall-safe referans olarak tutulur. Resmi skor yalnız pooled positive F1 olursa `20.40` score-first yedek aday olarak korunur.
 

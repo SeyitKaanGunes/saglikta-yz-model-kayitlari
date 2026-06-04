@@ -1,0 +1,83 @@
+{
+  "model_name": "ensemble",
+  "run_id": "alperen_04.06.2026-19.57_master_constrained",
+  "created_at_local": "2026-06-04T19:59:31",
+  "created_by_github_login": "alperen",
+  "experiment_type": "master_constrained_source_blend_and_preprocessing_signal_search",
+  "reference_run": "ensemble\\seyitkaangunes_03.06.2026-22.00",
+  "ablation_run": "analysis\\alperen_04.06.2026-16.50_preprocessing_ablation",
+  "locked_panels": [
+    "cftr",
+    "kanser",
+    "pah"
+  ],
+  "target_panel": "master",
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "candidate_count": 346,
+  "decision": {
+    "recommendation": "promote_master_candidate",
+    "selected_candidate": "uncertain_0.30_0.70_0.75__alperen_21_35",
+    "selected_method": "uncertain_band_overlay",
+    "selected_source": "alperen_21_35",
+    "specificity_heavy_alternative": "uncertain_0.35_0.65_1.00__ablation_missing_features",
+    "score_first_alternative": "pair_ref_0.40__ablation_missing_features",
+    "baseline_f1_prior_80": 0.9203505990155486,
+    "baseline_mcc_prior_80": 0.5541975432821548,
+    "baseline_specificity": 0.5434782608695652,
+    "baseline_fp": 357,
+    "baseline_fn": 108,
+    "selected_f1_prior_80": 0.9199755595599269,
+    "selected_mcc_prior_80": 0.5621037678154157,
+    "selected_specificity": 0.5728900255754475,
+    "selected_fp": 334,
+    "selected_fn": 123,
+    "alternative_f1_prior_80": 0.9190351428354607,
+    "alternative_mcc_prior_80": 0.5590311361794874,
+    "alternative_specificity": 0.5754475703324808,
+    "alternative_fp": 332,
+    "alternative_fn": 128,
+    "score_first_f1_prior_80": 0.9238403381838874,
+    "score_first_mcc_prior_80": 0.5520103478224838,
+    "score_first_fp": 414,
+    "score_first_fn": 60
+  },
+  "pair_weights": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "overlay_weights": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "overlay_bands": [
+    [
+      0.35,
+      0.65
+    ],
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.4,
+      0.6
+    ]
+  ],
+  "max_fn_increase": 20,
+  "max_f1_prior_drop": 0.002,
+  "max_fn_increase_for_promotion": 15
+}

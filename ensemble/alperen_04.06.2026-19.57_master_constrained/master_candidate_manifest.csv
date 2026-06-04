@@ -1,0 +1,347 @@
+candidate,method,source,weight,lower,upper,description
+reference_22_00,reference,reference_22_00,,,,Current balanced reference run with MASTER threshold re-evaluated.
+single__ensemble_missing_meta_18_33,single_source,ensemble_missing_meta_18_33,,,,MASTER single source: ensemble_missing_meta_18_33.
+pair_ref_0.05__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ensemble_missing_meta_18_33,pair_blend,ensemble_missing_meta_18_33,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ensemble_missing_meta_18_33,rank_pair_blend,ensemble_missing_meta_18_33,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ensemble_missing_meta_18_33,uncertain_band_overlay,ensemble_missing_meta_18_33,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__ensemble_fp_aware_19_37,single_source,ensemble_fp_aware_19_37,,,,MASTER single source: ensemble_fp_aware_19_37.
+pair_ref_0.05__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ensemble_fp_aware_19_37,pair_blend,ensemble_fp_aware_19_37,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ensemble_fp_aware_19_37,rank_pair_blend,ensemble_fp_aware_19_37,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ensemble_fp_aware_19_37,uncertain_band_overlay,ensemble_fp_aware_19_37,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__catboost_meta_macro_20_31,single_source,catboost_meta_macro_20_31,,,,MASTER single source: catboost_meta_macro_20_31.
+pair_ref_0.05__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__catboost_meta_macro_20_31,pair_blend,catboost_meta_macro_20_31,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__catboost_meta_macro_20_31,rank_pair_blend,catboost_meta_macro_20_31,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__catboost_meta_macro_20_31,uncertain_band_overlay,catboost_meta_macro_20_31,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__catboost_meta_pooled_20_32,single_source,catboost_meta_pooled_20_32,,,,MASTER single source: catboost_meta_pooled_20_32.
+pair_ref_0.05__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__catboost_meta_pooled_20_32,pair_blend,catboost_meta_pooled_20_32,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__catboost_meta_pooled_20_32,rank_pair_blend,catboost_meta_pooled_20_32,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__catboost_meta_pooled_20_32,uncertain_band_overlay,catboost_meta_pooled_20_32,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__alperen_21_35,single_source,alperen_21_35,,,,MASTER single source: alperen_21_35.
+pair_ref_0.05__alperen_21_35,pair_blend,alperen_21_35,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__alperen_21_35,rank_pair_blend,alperen_21_35,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__alperen_21_35,pair_blend,alperen_21_35,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__alperen_21_35,rank_pair_blend,alperen_21_35,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__alperen_21_35,pair_blend,alperen_21_35,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__alperen_21_35,rank_pair_blend,alperen_21_35,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__alperen_21_35,pair_blend,alperen_21_35,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__alperen_21_35,rank_pair_blend,alperen_21_35,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__alperen_21_35,pair_blend,alperen_21_35,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__alperen_21_35,rank_pair_blend,alperen_21_35,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__alperen_21_35,pair_blend,alperen_21_35,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__alperen_21_35,rank_pair_blend,alperen_21_35,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__alperen_21_35,pair_blend,alperen_21_35,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__alperen_21_35,rank_pair_blend,alperen_21_35,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__alperen_21_35,pair_blend,alperen_21_35,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__alperen_21_35,rank_pair_blend,alperen_21_35,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__alperen_21_35,pair_blend,alperen_21_35,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__alperen_21_35,rank_pair_blend,alperen_21_35,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__alperen_21_35,uncertain_band_overlay,alperen_21_35,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__alperen_21_35,uncertain_band_overlay,alperen_21_35,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__alperen_21_35,uncertain_band_overlay,alperen_21_35,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__alperen_21_35,uncertain_band_overlay,alperen_21_35,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__alperen_20_40,single_source,alperen_20_40,,,,MASTER single source: alperen_20_40.
+pair_ref_0.05__alperen_20_40,pair_blend,alperen_20_40,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__alperen_20_40,rank_pair_blend,alperen_20_40,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__alperen_20_40,pair_blend,alperen_20_40,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__alperen_20_40,rank_pair_blend,alperen_20_40,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__alperen_20_40,pair_blend,alperen_20_40,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__alperen_20_40,rank_pair_blend,alperen_20_40,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__alperen_20_40,pair_blend,alperen_20_40,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__alperen_20_40,rank_pair_blend,alperen_20_40,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__alperen_20_40,pair_blend,alperen_20_40,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__alperen_20_40,rank_pair_blend,alperen_20_40,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__alperen_20_40,pair_blend,alperen_20_40,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__alperen_20_40,rank_pair_blend,alperen_20_40,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__alperen_20_40,pair_blend,alperen_20_40,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__alperen_20_40,rank_pair_blend,alperen_20_40,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__alperen_20_40,pair_blend,alperen_20_40,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__alperen_20_40,rank_pair_blend,alperen_20_40,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__alperen_20_40,pair_blend,alperen_20_40,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__alperen_20_40,rank_pair_blend,alperen_20_40,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__alperen_20_40,uncertain_band_overlay,alperen_20_40,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__alperen_20_40,uncertain_band_overlay,alperen_20_40,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__alperen_20_40,uncertain_band_overlay,alperen_20_40,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__alperen_20_40,uncertain_band_overlay,alperen_20_40,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__alperen_22_45,single_source,alperen_22_45,,,,MASTER single source: alperen_22_45.
+pair_ref_0.05__alperen_22_45,pair_blend,alperen_22_45,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__alperen_22_45,rank_pair_blend,alperen_22_45,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__alperen_22_45,pair_blend,alperen_22_45,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__alperen_22_45,rank_pair_blend,alperen_22_45,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__alperen_22_45,pair_blend,alperen_22_45,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__alperen_22_45,rank_pair_blend,alperen_22_45,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__alperen_22_45,pair_blend,alperen_22_45,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__alperen_22_45,rank_pair_blend,alperen_22_45,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__alperen_22_45,pair_blend,alperen_22_45,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__alperen_22_45,rank_pair_blend,alperen_22_45,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__alperen_22_45,pair_blend,alperen_22_45,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__alperen_22_45,rank_pair_blend,alperen_22_45,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__alperen_22_45,pair_blend,alperen_22_45,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__alperen_22_45,rank_pair_blend,alperen_22_45,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__alperen_22_45,pair_blend,alperen_22_45,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__alperen_22_45,rank_pair_blend,alperen_22_45,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__alperen_22_45,pair_blend,alperen_22_45,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__alperen_22_45,rank_pair_blend,alperen_22_45,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__alperen_22_45,uncertain_band_overlay,alperen_22_45,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__alperen_22_45,uncertain_band_overlay,alperen_22_45,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__alperen_22_45,uncertain_band_overlay,alperen_22_45,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__alperen_22_45,uncertain_band_overlay,alperen_22_45,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__ablation_benign_detector_overlay,single_source,ablation_benign_detector_overlay,,,,MASTER single source: ablation_benign_detector_overlay.
+pair_ref_0.05__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ablation_benign_detector_overlay,pair_blend,ablation_benign_detector_overlay,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ablation_benign_detector_overlay,rank_pair_blend,ablation_benign_detector_overlay,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ablation_benign_detector_overlay,uncertain_band_overlay,ablation_benign_detector_overlay,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__ablation_missing_features,single_source,ablation_missing_features,,,,MASTER single source: ablation_missing_features.
+pair_ref_0.05__ablation_missing_features,pair_blend,ablation_missing_features,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ablation_missing_features,pair_blend,ablation_missing_features,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ablation_missing_features,pair_blend,ablation_missing_features,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ablation_missing_features,pair_blend,ablation_missing_features,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ablation_missing_features,pair_blend,ablation_missing_features,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ablation_missing_features,pair_blend,ablation_missing_features,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ablation_missing_features,pair_blend,ablation_missing_features,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ablation_missing_features,pair_blend,ablation_missing_features,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ablation_missing_features,pair_blend,ablation_missing_features,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ablation_missing_features,rank_pair_blend,ablation_missing_features,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ablation_missing_features,uncertain_band_overlay,ablation_missing_features,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__ablation_rank_numeric,single_source,ablation_rank_numeric,,,,MASTER single source: ablation_rank_numeric.
+pair_ref_0.05__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ablation_rank_numeric,pair_blend,ablation_rank_numeric,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ablation_rank_numeric,rank_pair_blend,ablation_rank_numeric,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ablation_rank_numeric,uncertain_band_overlay,ablation_rank_numeric,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+single__ablation_topk_feature_selection,single_source,ablation_topk_feature_selection,,,,MASTER single source: ablation_topk_feature_selection.
+pair_ref_0.05__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.050000000000000003,,,"Reference/source probability blend, source weight 0.05."
+rank_pair_ref_0.05__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.050000000000000003,,,"Rank-normalized reference/source blend, source weight 0.05."
+pair_ref_0.10__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.10000000000000001,,,"Reference/source probability blend, source weight 0.10."
+rank_pair_ref_0.10__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.10000000000000001,,,"Rank-normalized reference/source blend, source weight 0.10."
+pair_ref_0.15__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.14999999999999999,,,"Reference/source probability blend, source weight 0.15."
+rank_pair_ref_0.15__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.14999999999999999,,,"Rank-normalized reference/source blend, source weight 0.15."
+pair_ref_0.20__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.20000000000000001,,,"Reference/source probability blend, source weight 0.20."
+rank_pair_ref_0.20__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.20000000000000001,,,"Rank-normalized reference/source blend, source weight 0.20."
+pair_ref_0.30__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.29999999999999999,,,"Reference/source probability blend, source weight 0.30."
+rank_pair_ref_0.30__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.29999999999999999,,,"Rank-normalized reference/source blend, source weight 0.30."
+pair_ref_0.40__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.40000000000000002,,,"Reference/source probability blend, source weight 0.40."
+rank_pair_ref_0.40__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.40000000000000002,,,"Rank-normalized reference/source blend, source weight 0.40."
+pair_ref_0.50__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.5,,,"Reference/source probability blend, source weight 0.50."
+rank_pair_ref_0.50__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.5,,,"Rank-normalized reference/source blend, source weight 0.50."
+pair_ref_0.65__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.65000000000000002,,,"Reference/source probability blend, source weight 0.65."
+rank_pair_ref_0.65__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.65000000000000002,,,"Rank-normalized reference/source blend, source weight 0.65."
+pair_ref_0.80__ablation_topk_feature_selection,pair_blend,ablation_topk_feature_selection,0.80000000000000004,,,"Reference/source probability blend, source weight 0.80."
+rank_pair_ref_0.80__ablation_topk_feature_selection,rank_pair_blend,ablation_topk_feature_selection,0.80000000000000004,,,"Rank-normalized reference/source blend, source weight 0.80."
+uncertain_0.35_0.65_0.25__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.25,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.50__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.5,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_0.75__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.75,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.35_0.65_1.00__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,1,0.34999999999999998,0.65000000000000002,Use source only in reference probability band 0.35-0.65.
+uncertain_0.30_0.70_0.25__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.25,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.50__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.5,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_0.75__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.75,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.30_0.70_1.00__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,1,0.29999999999999999,0.69999999999999996,Use source only in reference probability band 0.30-0.70.
+uncertain_0.40_0.60_0.25__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.25,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.50__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.5,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_0.75__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,0.75,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+uncertain_0.40_0.60_1.00__ablation_topk_feature_selection,uncertain_band_overlay,ablation_topk_feature_selection,1,0.40000000000000002,0.59999999999999998,Use source only in reference probability band 0.40-0.60.
+ablation_equal_meta_sources,source_ablation,ensemble_missing_meta_18_33+ensemble_fp_aware_19_37+catboost_meta_pooled_20_32,,,,Equal-weight ablation of available high-level meta sources.
+ablation_drop__ensemble_missing_meta_18_33,source_ablation,ensemble_fp_aware_19_37+catboost_meta_pooled_20_32,,,,"Leave-one-source-out ablation, dropped ensemble_missing_meta_18_33."
+ablation_drop__ensemble_fp_aware_19_37,source_ablation,ensemble_missing_meta_18_33+catboost_meta_pooled_20_32,,,,"Leave-one-source-out ablation, dropped ensemble_fp_aware_19_37."
+ablation_drop__catboost_meta_pooled_20_32,source_ablation,ensemble_missing_meta_18_33+ensemble_fp_aware_19_37,,,,"Leave-one-source-out ablation, dropped catboost_meta_pooled_20_32."
