@@ -1,0 +1,30 @@
+{
+  "run_type": "pah_benign_aware_blend_search",
+  "source_run": "ensemble\\alperen_03.06.2026-21.35",
+  "locked_panels": [
+    "cftr",
+    "kanser",
+    "master"
+  ],
+  "target_panel": "pah",
+  "primary_prior": 0.8,
+  "scenario_priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "acceptance": {
+    "max_f1_prior80_drop": 0.005,
+    "max_observed_f1_drop": 0.005,
+    "max_recall_drop": 0.03,
+    "min_recall": 0.9
+  },
+  "selected_candidate": "current_21_35:0.95+catboost_catboost_seyitkaangunes_27_05_2026-22_57:0.05",
+  "selected_weights": {
+    "catboost_catboost_seyitkaangunes_27_05_2026-22_57": 0.05,
+    "current_21_35": 0.95
+  },
+  "selected_threshold": 0.07130340587904097,
+  "source_count": 41,
+  "candidate_count": 641
+}

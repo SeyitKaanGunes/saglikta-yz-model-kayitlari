@@ -1,0 +1,79 @@
+{
+  "model_name": "ensemble",
+  "run_id": "alperen_03.06.2026-20.40",
+  "created_at_local": "2026-06-03T20:42:04",
+  "created_by_github_login": "alperen",
+  "experiment_type": "oof_pair_blend_with_new_catboost_seed_ensemble",
+  "selection_objective": "maximize_macro_f1_with_multi_metric_gain",
+  "reference_run": "ensemble/seyitkaangunes_28.05.2026-18.33",
+  "reference_threshold_policy": "best_mcc_threshold",
+  "source_runs": {
+    "ens_18_33": "ensemble/seyitkaangunes_28.05.2026-18.33",
+    "ens_01_08": "ensemble/seyitkaangunes_28.05.2026-01.08",
+    "base_catboost_single_panel": "columns from ensemble/seyitkaangunes_28.05.2026-18.33 selected_blend_predictions.csv",
+    "catboost_alperen_seed5": "catboost/alperen_03.06.2026-01.00"
+  },
+  "screened_sources": [
+    "ens_18_33",
+    "ens_19_37",
+    "ens_19_35",
+    "ens_17_10",
+    "ens_17_51",
+    "ens_01_08",
+    "base_catboost_single_panel",
+    "base_catboost_seed_ensemble",
+    "base_xgboost",
+    "base_extratrees",
+    "base_randomforest",
+    "base_base_blend_y_prob",
+    "catboost_alperen_seed5"
+  ],
+  "pair_weight_grid": "0.000 to 1.000 step 0.025",
+  "threshold_grid": "0.5 plus 1%-99% probability quantiles, 99 points",
+  "selected_specs": {
+    "cftr": {
+      "weights": {
+        "ens_18_33": 0.55,
+        "catboost_alperen_seed5": 0.45
+      },
+      "policy": "best_f1",
+      "selection_note": "18.33 missingness-meta plus new alperen seed ensemble signal"
+    },
+    "kanser": {
+      "weights": {
+        "ens_01_08": 0.525,
+        "catboost_alperen_seed5": 0.475
+      },
+      "policy": "best_f1",
+      "selection_note": "older F1 blend plus new alperen seed ensemble signal"
+    },
+    "master": {
+      "weights": {
+        "base_catboost_single_panel": 0.25,
+        "catboost_alperen_seed5": 0.75
+      },
+      "policy": "best_f1",
+      "selection_note": "base CatBoost panel signal plus new alperen seed ensemble signal"
+    },
+    "pah": {
+      "weights": {
+        "ens_18_33": 1.0
+      },
+      "policy": "best_f1",
+      "selection_note": "18.33 retained; new blend candidates did not improve PAH F1 safely"
+    }
+  },
+  "baseline_18_33_best_mcc": {
+    "macro_f1": 0.9253965268707036,
+    "macro_mcc": 0.6403226958340491,
+    "macro_balanced_accuracy": 0.7820872714843834,
+    "pooled_f1": 0.904913634076807,
+    "pooled_mcc": 0.5831649050346877,
+    "pooled_balanced_accuracy": 0.7514670717489355,
+    "tn": 537,
+    "fp": 448,
+    "fn": 119,
+    "tp": 2698
+  },
+  "raw_data_policy": "Raw competition CSV/ZIP files are not copied by this run; existing OOF artifacts are reused."
+}

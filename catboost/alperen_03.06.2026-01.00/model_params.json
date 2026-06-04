@@ -1,0 +1,283 @@
+{
+  "model_name": "catboost",
+  "run_id": "alperen_03.06.2026-01.00",
+  "created_at_local": "2026-06-03T20:16:19",
+  "created_by_github_login": "alperen",
+  "source_zip": "EĞİTİM (TRAIN) SETLERİ.zip",
+  "experiment_type": "panel_specific_seed_ensemble",
+  "seeds": [
+    42,
+    52,
+    62,
+    72,
+    82
+  ],
+  "validation_missing_policy": "observed",
+  "panel_config": {
+    "cftr": {
+      "variant": "drop_high_missing_row_missing_stats_native",
+      "drop_missing_threshold": 0.9,
+      "catboost_preset": "baseline",
+      "single_model_run": "seyitkaangunes_18.05.2026-14.40"
+    },
+    "kanser": {
+      "variant": "drop_high_missing_native",
+      "drop_missing_threshold": 0.9,
+      "catboost_preset": "baseline",
+      "single_model_run": "seyitkaangunes_18.05.2026-14.31"
+    },
+    "master": {
+      "variant": "rare_cat_drop_high_missing_row_missing_stats_native",
+      "drop_missing_threshold": 0.9,
+      "catboost_preset": "baseline",
+      "single_model_run": "seyitkaangunes_18.05.2026-14.47"
+    },
+    "pah": {
+      "variant": "drop_high_missing_row_missing_stats_native",
+      "drop_missing_threshold": 0.9,
+      "catboost_preset": "baseline",
+      "single_model_run": "seyitkaangunes_18.05.2026-14.40"
+    }
+  },
+  "base_params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "eval_metric": "F1",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "verbose": false,
+    "allow_writing_files": false,
+    "thread_count": -1
+  },
+  "catboost_param_presets": {
+    "baseline": {},
+    "shallow_regularized": {
+      "iterations": 600,
+      "depth": 4,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 7,
+      "random_strength": 2,
+      "bagging_temperature": 1.0
+    },
+    "conservative": {
+      "iterations": 800,
+      "depth": 5,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 10,
+      "random_strength": 1,
+      "bagging_temperature": 1.0
+    },
+    "deeper_regularized": {
+      "iterations": 600,
+      "depth": 7,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 7,
+      "random_strength": 1,
+      "bagging_temperature": 0.5
+    },
+    "sqrt_balanced": {
+      "iterations": 600,
+      "depth": 6,
+      "learning_rate": 0.03,
+      "l2_leaf_reg": 5,
+      "random_strength": 1,
+      "bagging_temperature": 1.0,
+      "auto_class_weights": "SqrtBalanced"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "master",
+      "rows": 2931,
+      "columns": 353,
+      "label_counts": {
+        "0": 782,
+        "1": 2149
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 354,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2",
+        "AA_substitution"
+      ],
+      "missing_cells": 568464,
+      "missing_rate": 0.5494300932785512,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/master/",
+      "preprocessor_file": "preprocessors/master_preprocessor.json",
+      "panel_config": {
+        "variant": "rare_cat_drop_high_missing_row_missing_stats_native",
+        "drop_missing_threshold": 0.9,
+        "catboost_preset": "baseline",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.47"
+      },
+      "model_params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "eval_metric": "F1",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false,
+        "thread_count": -1
+      }
+    },
+    {
+      "dataset": "cftr",
+      "rows": 111,
+      "columns": 353,
+      "label_counts": {
+        "0": 21,
+        "1": 90
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 366,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2",
+        "AA_substitution"
+      ],
+      "missing_cells": 11864,
+      "missing_rate": 0.3027843707730393,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/cftr/",
+      "preprocessor_file": "preprocessors/cftr_preprocessor.json",
+      "panel_config": {
+        "variant": "drop_high_missing_row_missing_stats_native",
+        "drop_missing_threshold": 0.9,
+        "catboost_preset": "baseline",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.40"
+      },
+      "model_params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "eval_metric": "F1",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false,
+        "thread_count": -1
+      }
+    },
+    {
+      "dataset": "pah",
+      "rows": 372,
+      "columns": 353,
+      "label_counts": {
+        "0": 62,
+        "1": 310
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 348,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2",
+        "AA_substitution"
+      ],
+      "missing_cells": 71301,
+      "missing_rate": 0.5429726765969113,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/pah/",
+      "preprocessor_file": "preprocessors/pah_preprocessor.json",
+      "panel_config": {
+        "variant": "drop_high_missing_row_missing_stats_native",
+        "drop_missing_threshold": 0.9,
+        "catboost_preset": "baseline",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.40"
+      },
+      "model_params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "eval_metric": "F1",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false,
+        "thread_count": -1
+      }
+    },
+    {
+      "dataset": "kanser",
+      "rows": 388,
+      "columns": 353,
+      "label_counts": {
+        "0": 120,
+        "1": 268
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 350,
+      "final_categorical_features": [
+        "CAT_1",
+        "CAT_2",
+        "CAT_3",
+        "CAT_4",
+        "CAT_5",
+        "AA_1",
+        "AA_2"
+      ],
+      "missing_cells": 78309,
+      "missing_rate": 0.5717487807014981,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/kanser/",
+      "preprocessor_file": "preprocessors/kanser_preprocessor.json",
+      "panel_config": {
+        "variant": "drop_high_missing_native",
+        "drop_missing_threshold": 0.9,
+        "catboost_preset": "baseline",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.31"
+      },
+      "model_params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "eval_metric": "F1",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false,
+        "thread_count": -1
+      }
+    }
+  ],
+  "validation": {
+    "type": "StratifiedKFold",
+    "n_splits": "min(5, minority_class_count)",
+    "shuffle": true,
+    "random_state": 42,
+    "threshold_policy": "Report default 0.5, per-fold F1-max threshold, and global OOF F1-max threshold."
+  },
+  "excluded_columns": [
+    "Variant_ID",
+    "Label"
+  ],
+  "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder."
+}

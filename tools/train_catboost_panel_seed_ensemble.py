@@ -36,28 +36,28 @@ from train_catboost_preprocess_experiment import (
 
 PANEL_CONFIG: dict[str, dict[str, Any]] = {
     "cftr": {
-        "variant": "drop_high_missing_mean_impute",
-        "drop_missing_threshold": 0.85,
+        "variant": "drop_high_missing_row_missing_stats_native",
+        "drop_missing_threshold": 0.90,
         "catboost_preset": "baseline",
-        "single_model_run": "seyitkaangunes_27.05.2026-23.53",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.40",
     },
     "kanser": {
-        "variant": "drop_high_missing_mean_impute",
-        "drop_missing_threshold": 0.95,
+        "variant": "drop_high_missing_native",
+        "drop_missing_threshold": 0.90,
         "catboost_preset": "baseline",
-        "single_model_run": "seyitkaangunes_27.05.2026-23.40",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.31",
     },
     "master": {
-        "variant": "drop_high_missing_mean_impute",
-        "drop_missing_threshold": 0.90,
-        "catboost_preset": "deeper_regularized",
-        "single_model_run": "seyitkaangunes_27.05.2026-23.48",
-    },
-    "pah": {
-        "variant": "drop_high_missing_mean_impute",
+        "variant": "rare_cat_drop_high_missing_row_missing_stats_native",
         "drop_missing_threshold": 0.90,
         "catboost_preset": "baseline",
-        "single_model_run": "seyitkaangunes_27.05.2026-23.14",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.47",
+    },
+    "pah": {
+        "variant": "drop_high_missing_row_missing_stats_native",
+        "drop_missing_threshold": 0.90,
+        "catboost_preset": "baseline",
+        "single_model_run": "seyitkaangunes_18.05.2026-14.40",
     },
 }
 
@@ -69,7 +69,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seeds", default="42,52,62", help="Comma-separated random seeds.")
     parser.add_argument(
         "--validation-missing-policy",
-        default="mean_mode",
+        default="observed",
         choices=["mean_mode", "median_mode", "observed"],
     )
     return parser.parse_args()

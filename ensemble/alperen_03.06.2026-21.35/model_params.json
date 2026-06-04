@@ -1,0 +1,40 @@
+{
+  "run_type": "prior_aware_threshold_selection",
+  "source_run": "ensemble\\alperen_03.06.2026-20.40",
+  "source_predictions": "ensemble\\alperen_03.06.2026-20.40\\selected_blend_predictions.csv",
+  "primary_metric": "positive_class_f1",
+  "primary_prior": 0.8,
+  "scenario_priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "guardrail_metrics": [
+    "mcc",
+    "specificity",
+    "precision",
+    "recall",
+    "fp",
+    "fn"
+  ],
+  "selection_rule": {
+    "max_expected_f1_drop": 0.005,
+    "max_observed_f1_drop": 0.005,
+    "max_recall_drop": 0.03,
+    "min_recall": 0.9,
+    "sort_after_f1_filter": [
+      "mcc_prior_80",
+      "mcc",
+      "specificity",
+      "f1_prior_80",
+      "precision_prior_80",
+      "recall"
+    ]
+  },
+  "selected_thresholds": {
+    "cftr": 0.47743745377897356,
+    "kanser": 0.36108885561324466,
+    "master": 0.40605879146137136,
+    "pah": 0.02
+  }
+}

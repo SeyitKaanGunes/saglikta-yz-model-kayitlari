@@ -1,0 +1,40 @@
+{
+  "run_type": "preprocessing_ablation_suite",
+  "reference_run": "ensemble\\alperen_03.06.2026-21.35",
+  "variants": [
+    "missing_features",
+    "rank_numeric",
+    "topk_feature_selection",
+    "benign_detector_overlay"
+  ],
+  "panels": [
+    "cftr",
+    "kanser",
+    "master",
+    "pah"
+  ],
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "seed": 42,
+  "folds": 5,
+  "iterations": 300,
+  "rank_feature_limit": 160,
+  "missing_feature_limit": 160,
+  "top_k": 160,
+  "benign_overlay_weight": 0.15,
+  "decision": {
+    "recommendation": "keep_21_35_as_default",
+    "recall_safe_default": "baseline_21_35",
+    "specificity_heavy_alternative": "baseline_21_35",
+    "baseline_fn": 1,
+    "baseline_fp": 39,
+    "selected_fn": 1,
+    "selected_fp": 39,
+    "alternative_fn": 1,
+    "alternative_fp": 39
+  }
+}

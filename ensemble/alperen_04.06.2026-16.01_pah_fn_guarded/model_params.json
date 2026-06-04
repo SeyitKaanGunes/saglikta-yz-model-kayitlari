@@ -1,0 +1,38 @@
+{
+  "run_type": "pah_fn_guarded_blend_search",
+  "source_run": "ensemble\\alperen_03.06.2026-21.35",
+  "reference_run": "ensemble\\alperen_03.06.2026-22.45",
+  "locked_panels": [
+    "cftr",
+    "kanser",
+    "master"
+  ],
+  "target_panel": "pah",
+  "primary_prior": 0.8,
+  "scenario_priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "primary_fn_allowance": 1,
+  "secondary_fn_allowance": 2,
+  "max_observed_f1_drop": 0.005,
+  "max_f1_prior80_drop": 0.005,
+  "fn_delta_penalty": 0.015,
+  "source_weight_grid": [
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.075,
+    0.1
+  ],
+  "source_count": 41,
+  "candidate_count": 526,
+  "frontier_row_count": 498653,
+  "compact_frontier_row_count": 1998,
+  "recommendation": "keep_21_35_as_default",
+  "recall_safe_default": "current_21_35",
+  "final_prior_candidate": "current_21_35",
+  "specificity_heavy_alternative": "raw_current_21_35:0.950+catboost_catboost_seyitkaangunes_27_05_2026-22_57:0.050"
+}
