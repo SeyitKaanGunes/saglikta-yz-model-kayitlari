@@ -1,0 +1,5 @@
+panel,owner,model_id,threshold,source_note
+cftr,Seyit,ensemble/seyitkaangunes_28.05.2026-16.47,0.58,full OOF prediction-level archive
+kanser,Tunahan + Alperen,alperen_00.58 + alperen_00.02 rank-blend,0.26,full OOF prediction-level archive
+master,Tunahan guard + Alperen,alperen_00.58 + alperen_21.26 MASTER guard,0.335,full OOF prediction-level archive
+pah,Seyit,randomforest/seyitkaangunes_28.05.2026-00.45 seed52,0.64,full OOF prediction-level archive

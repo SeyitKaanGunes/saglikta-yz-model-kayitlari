@@ -1,0 +1,52 @@
+{
+  "run_type": "panel_best_full_run_values",
+  "created_at_local": "2026-06-05T14:34:11",
+  "row_count": 3802,
+  "split_counts": {
+    "dev": 3042,
+    "holdout": 760
+  },
+  "panel_counts": {
+    "master": 2931,
+    "kanser": 388,
+    "pah": 372,
+    "cftr": 111
+  },
+  "choices": [
+    {
+      "panel": "cftr",
+      "owner": "Seyit",
+      "model_id": "ensemble/seyitkaangunes_28.05.2026-16.47",
+      "threshold": 0.58,
+      "source_note": "full OOF prediction-level archive"
+    },
+    {
+      "panel": "kanser",
+      "owner": "Tunahan + Alperen",
+      "model_id": "alperen_00.58 + alperen_00.02 rank-blend",
+      "threshold": 0.26,
+      "source_note": "full OOF prediction-level archive"
+    },
+    {
+      "panel": "master",
+      "owner": "Tunahan guard + Alperen",
+      "model_id": "alperen_00.58 + alperen_21.26 MASTER guard",
+      "threshold": 0.335,
+      "source_note": "full OOF prediction-level archive"
+    },
+    {
+      "panel": "pah",
+      "owner": "Seyit",
+      "model_id": "randomforest/seyitkaangunes_28.05.2026-00.45 seed52",
+      "threshold": 0.64,
+      "source_note": "full OOF prediction-level archive"
+    }
+  ],
+  "master_guard": {
+    "lower": 0.55,
+    "upper": 0.9,
+    "partner_cut": 0.45,
+    "flips_to_benign": 7
+  },
+  "important_note": "This archive stores the discussed per-panel best values as a full 3802-row OOF/router run, not only holdout rows."
+}
