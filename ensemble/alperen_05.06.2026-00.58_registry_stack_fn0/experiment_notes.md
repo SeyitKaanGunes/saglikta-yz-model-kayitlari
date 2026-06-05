@@ -34,6 +34,16 @@ This milestone promotes registry-stacking corrections on KANSER and MASTER while
 | Macro | 0.933345 | 0.679868 | 0.643670 | 0.965738 | 0.940288 | 0.674792 | 393 | 131 |
 | Pooled | 0.911126 | 0.619082 | 0.601015 | 0.953497 | 0.928771 | 0.609048 | 393 | 131 |
 
+## Frozen Pseudo-Hidden Holdout Check
+
+Follow-up audit: `analysis/alperen_05.06.2026-11.35_current_default_frozen_holdout_validation`
+
+Protocol: fixed `20%` stratified pseudo-hidden holdout, split seed `20260605`. Panel thresholds were selected only on the non-holdout dev split and applied unchanged to the holdout.
+
+Result: this run did not degrade the `22.25` reference on the frozen holdout. Holdout F1@80, MCC@80, specificity, FP and FN were identical to the reference (`FP=80`, `FN=35`). The evidence label is `no_holdout_degradation_only`: the holdout did not independently reproduce the small OOF lift, because this run changed `0` holdout predictions versus `22.25`.
+
+Decision impact: keep this run as current default because full OOF and fold-audit evidence shows `7` fixed errors and no new errors, while the frozen holdout does not show degradation. Keep `22.25` as the simpler fallback if the team decides to require independent holdout lift rather than no-degradation.
+
 ## Alternatives
 
 - `ensemble/alperen_05.06.2026-00.02_registry_stack_fn2` gives stronger MCC/specificity than this run, but increases FN by `+3`.

@@ -1,0 +1,17 @@
+dataset,split,y_true,n
+cftr,dev,0,17
+cftr,dev,1,72
+cftr,holdout,0,4
+cftr,holdout,1,18
+kanser,dev,0,96
+kanser,dev,1,214
+kanser,holdout,0,24
+kanser,holdout,1,54
+master,dev,0,626
+master,dev,1,1719
+master,holdout,0,156
+master,holdout,1,430
+pah,dev,0,50
+pah,dev,1,248
+pah,holdout,0,12
+pah,holdout,1,62

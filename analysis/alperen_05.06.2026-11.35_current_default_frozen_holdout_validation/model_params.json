@@ -1,0 +1,25 @@
+{
+  "run_type": "frozen_pseudo_hidden_holdout_validation",
+  "reference_run": "ensemble/alperen_04.06.2026-22.25_second_order_kanser_overlay",
+  "current_default_run": "ensemble/alperen_05.06.2026-00.58_registry_stack_fn0",
+  "candidate_runs": [
+    "ensemble/alperen_05.06.2026-00.58_registry_stack_fn0",
+    "ensemble/alperen_05.06.2026-00.02_registry_stack_fn2",
+    "analysis/alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration"
+  ],
+  "holdout_fraction": 0.2,
+  "split_seed": 20260605,
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "threshold_selection": "dev_only_f1_preserving_prior_mcc_guarded",
+  "decision_rule": {
+    "max_f1_drop": 0.002,
+    "max_mcc_drop": 0.005,
+    "max_fn_delta": 0
+  },
+  "limitation": "Candidates were generated before this audit; this is a frozen pseudo-hidden validation, not official hidden-test evidence."
+}

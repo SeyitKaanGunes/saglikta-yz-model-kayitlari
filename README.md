@@ -35,6 +35,7 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 - Current-reference preprocessing ablation: `analysis/alperen_05.06.2026-09.45_targeted_current_ref_preprocessing_ablation`
 - Current model-diversity rescore: `analysis/alperen_05.06.2026-10.05_model_diversity_rescore`
 - Current-reference benign resampling ablation: `analysis/alperen_05.06.2026-10.25_benign_resampling_current_ref_preprocessing_ablation`
+- Current default frozen pseudo-hidden holdout: `analysis/alperen_05.06.2026-11.35_current_default_frozen_holdout_validation`
 - Önceki ana aday: `ensemble/alperen_04.06.2026-22.25_second_order_kanser_overlay`
 - Önceki fine overlay adayı: `ensemble/alperen_04.06.2026-21.45_fine_overlay_mcc`
 - MCC/specificity önceki ana aday: `ensemble/alperen_04.06.2026-21.26_error_region_mcc_specificity`
@@ -61,6 +62,8 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 `05.06.2026-10.05_model_diversity_rescore`, mevcut CatBoost, XGBoost, ExtraTrees ve RandomForest OOF/CV kayıtlarını aynı prior-aware metriklerle yeniden skorladı. En iyi tekil aday CatBoost `seyitkaangunes_03.06.2026-20.32` oldu (`macro F1@80=0.934726`, `MCC@80=0.637423`), ancak current ensemble çizgisi (`macro F1@80=0.940288`, `MCC@80=0.674792`) daha güçlü kaldı. Yeni tekil model ailesi default yapılmadı; model çeşitliliği yalnız kontrollü blend/meta-source olarak anlamlıdır.
 
 `05.06.2026-10.25_benign_resampling_current_ref_preprocessing_ablation`, sentetik veri hattına daha güvenli bir ön kontrol olarak fold-local benign oversampling denedi. PAH specificity `0.370968 -> 0.419355` olsa da FN `0 -> 13` çıktı; MASTER tarafında FN `119 -> 88` düşerken FP `322 -> 399` oldu ve MCC@80 geriledi. Karar: resampling/synthetic-adjacent hat default yapılmaz; PDR'da ancak reddedilmiş ablation olarak raporlanabilir.
+
+`05.06.2026-11.35_current_default_frozen_holdout_validation`, `22.25`, `00.58_fn0`, `00.02_fn2` ve agresif registry-stack adaylarını sabit `20%` stratified pseudo-hidden holdout üstünde karşılaştırdı. Threshold seçimi yalnız dev splitte yapıldı ve holdout'a aynen uygulandı. `00.58_fn0`, holdoutta `22.25`e göre F1@80/MCC@80/specificity/FP/FN açısından birebir aynı kaldı; bu nedenle evidence etiketi `no_holdout_degradation_only` olarak yazıldı. Karar: current default korunur, ancak bu artefakt bağımsız lift değil, bağımsız zarar-göstermeme kanıtıdır.
 
 `05.06.2026-00.02_registry_stack_fn2`, `22.25_second_order_kanser_overlay` üstünde daha esnek `FN_delta <= 2` guardrail ile KANSER, MASTER ve PAH düzeltmeleri seçer. `22.25`e göre pooled F1@80 `+0.000707`, pooled MCC@80 `+0.006263`, specificity `+0.011168` artar; FP `-11`, FN `+3` olur. Final skoru specificity/MCC tarafını daha fazla ödüllendirirse dengeli alternatif olarak saklanır.
 

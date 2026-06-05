@@ -1,0 +1,21 @@
+{
+  "recommendation": "keep_current_default",
+  "selected_default": "ensemble/alperen_05.06.2026-00.58_registry_stack_fn0",
+  "evidence_label": "no_holdout_degradation_only",
+  "reference_run": "reference",
+  "current_default_run": "ensemble/alperen_05.06.2026-00.58_registry_stack_fn0",
+  "scope": "pooled_all_rows",
+  "primary_prior": 0.8,
+  "holdout_f1_delta": 0.0,
+  "holdout_mcc_delta": 0.0,
+  "holdout_specificity_delta": 0.0,
+  "holdout_fp_delta": 0,
+  "holdout_fn_delta": 0,
+  "holdout_changed_prediction_count": 0,
+  "holdout_fixed_error_count": 0,
+  "holdout_new_error_count": 0,
+  "holdout_error_flip_count": 0,
+  "max_f1_drop": 0.002,
+  "max_mcc_drop": 0.005,
+  "max_fn_delta": 0
+}
