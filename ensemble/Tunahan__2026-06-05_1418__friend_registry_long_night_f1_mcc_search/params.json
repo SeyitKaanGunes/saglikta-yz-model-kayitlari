@@ -1,0 +1,13 @@
+{
+  "top_n": 32,
+  "smoke": false,
+  "threshold_grid": [
+    0.05,
+    0.95,
+    0.005
+  ],
+  "primary_positive_prior": 0.8,
+  "candidate_files_scanned": 133,
+  "candidate_columns_loaded": 517,
+  "output_dir": "ensemble/Tunahan__2026-06-05_1418__friend_registry_long_night_f1_mcc_search"
+}
