@@ -1,0 +1,17 @@
+{
+  "run_name": "router_signature_guard_multiseed",
+  "owner": "Tunahan",
+  "created_at": "2026-06-04 22:32 Europe/Istanbul",
+  "panel": "MASTER",
+  "base_candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10",
+  "base_threshold": 0.775,
+  "validated_final_seeds": [7, 13, 42, 101, 202, 404, 777, 2026],
+  "primary_priority": "F1",
+  "secondary_priority": "MCC",
+  "best_guard": "extratrees_guard",
+  "best_guard_mean_delta_f1": 0.017871,
+  "best_guard_mean_delta_mcc": 0.027828,
+  "best_guard_f1_win_rate": 1.0,
+  "best_guard_mcc_win_rate": 1.0,
+  "decision": "Promote ExtraTrees signature guard to deployability/integration work; keep Logistic guard diagnostic."
+}

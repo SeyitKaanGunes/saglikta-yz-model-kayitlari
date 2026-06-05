@@ -1,0 +1,13 @@
+tactic,source,status,risk,decision
+adversarial validation,TEKNOFEST optimizasyon PDF,new_core,medium,Panel/domain shift feature audit and pruning.
+adversarial-pruned features,TEKNOFEST optimizasyon PDF,new_core,medium,Remove top panel-separating features at top10/top25/top50.
+density-ratio panel weighting,TEKNOFEST optimizasyon PDF,new_core,medium,Use adversarial panel probability as sample weight.
+sigmoid calibration,deep research + optimizasyon PDF,new_core,low,Fit on held-out OOF-like balanced predictions only.
+isotonic calibration,deep research + optimizasyon PDF,conditional,medium,Run only if calibration rows are sufficient.
+bootstrap threshold,deep research + optimizasyon PDF,new_core,low,Choose stable F1/MCC/precision-floor threshold.
+precision-floor threshold,TEKNOFEST optimizasyon PDF,new_core,low,Control false-positive pressure in benign-heavy validation.
+OOF stacking,deep research + optimizasyon PDF,new_core,medium,Train logistic stacker only on out-of-fold prediction matrix.
+CatBoost + ExtraTrees diversity,raporlar + friend repo,partly_done,low,Reuse as stack/ensemble diversity.
+native NaN vs zero+flags,TEKNOFEST optimizasyon PDF,partly_done,medium,Existing score_max has nan variants; sprint keeps this as tracked tactic.
+external bioinformatics scores,PSR PDF,not_feasible_current_csv,high,No gene/HGVS/coordinate mapping in anonymous CSV.
+SMOTE/Focal Loss,TEKNOFEST optimizasyon PDF,rejected_default,high,Avoid synthetic genomic distribution distortion.

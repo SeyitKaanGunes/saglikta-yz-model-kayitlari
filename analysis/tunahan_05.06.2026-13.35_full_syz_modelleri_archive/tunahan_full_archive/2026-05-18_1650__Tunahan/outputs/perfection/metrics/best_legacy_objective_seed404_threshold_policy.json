@@ -1,0 +1,17 @@
+{
+  "primary_threshold": 0.5,
+  "global_threshold": 0.58,
+  "mcc_threshold": 0.58,
+  "panel_thresholds": {
+    "MASTER": 0.58,
+    "KANSER": 0.83,
+    "PAH": 0.52,
+    "CFTR": 0.64
+  },
+  "threshold_sources": {
+    "global_threshold": "fast_depth5_nan_flags seed404 MASTER official_like_master f1_tuned",
+    "mcc_threshold": "fast_depth5_nan_flags seed404 MASTER official_like_master mcc_tuned",
+    "panel_thresholds": "fast_depth5_nan_flags seed404 same-panel official_like_panels f1_tuned; panel_no_overlap oracle labels are not used"
+  },
+  "oracle_threshold_note": "panel_no_overlap oracle rows remain diagnostic only."
+}

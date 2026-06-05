@@ -1,0 +1,15 @@
+{
+  "name": "hidden_proxy_guard_scoremax_d5_l236_density_ratio_clip20",
+  "type": "catboost_single",
+  "seed": 7,
+  "feature_recipe": "score_max_stats",
+  "training_pool": "density_ratio_clip20",
+  "feature_subset": "top300",
+  "proxy": 0.86971,
+  "official_like_f1": 0.60396,
+  "official_like_mcc": 0.536587,
+  "official_like_precision": 0.512605,
+  "kanser_f1": 0.818182,
+  "pah_f1": 0.812903,
+  "cftr_f1": 0.909091
+}

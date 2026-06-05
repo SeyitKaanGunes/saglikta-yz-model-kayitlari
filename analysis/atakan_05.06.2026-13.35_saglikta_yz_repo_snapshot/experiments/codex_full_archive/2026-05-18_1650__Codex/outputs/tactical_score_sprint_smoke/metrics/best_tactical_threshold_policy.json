@@ -1,0 +1,15 @@
+{
+  "primary_threshold": 0.5,
+  "global_threshold": 0.68,
+  "mcc_threshold": 0.68,
+  "panel_thresholds": {
+    "MASTER": 0.68,
+    "KANSER": 0.68,
+    "PAH": 0.68,
+    "CFTR": 0.68
+  },
+  "threshold_sources": {
+    "global_threshold": "tactical sprint official_like_master f1_tuned median",
+    "panel_thresholds": "not promoted unless bootstrap proves stable"
+  }
+}

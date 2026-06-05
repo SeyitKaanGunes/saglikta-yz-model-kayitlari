@@ -1,0 +1,80 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ",
+  "selection_summary": {
+    "selected_candidate": "deployable_panel_router_hidden_stress_best",
+    "selected_model_type": "PanelRouterSingleMemberEnsembles",
+    "selection_reason": "best guardrail-passing deployable panel candidates from hidden-stress scoreboards",
+    "package_mode": "MASTER global fallback plus panel-specific one-member ensembles",
+    "member_count": 4
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10",
+        "seed": 404,
+        "model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final",
+        "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_master_hidden_random_29_advprune_top10_seed404.cbm",
+        "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_master_hidden_random_29_advprune_top10_seed404.json",
+        "weight": 1.0,
+        "selection_rank": 1
+      }
+    ]
+  },
+  "panel_ensembles": {
+    "KANSER": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "mcc_pah_recall_safe_friend_d5",
+          "seed": 13,
+          "model_id": "mcc_pah_recall_safe_friend_d5__seed13__specialist",
+          "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_kanser_mcc_pah_recall_safe_friend_d5_seed13.cbm",
+          "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_kanser_mcc_pah_recall_safe_friend_d5_seed13.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    },
+    "PAH": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4",
+          "seed": 42,
+          "model_id": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen",
+          "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_pah_hidden_random_31_official_hardened_seed42.cbm",
+          "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_pah_hidden_random_31_official_hardened_seed42.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    },
+    "CFTR": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_anchor_scoremax_balanced_d5_precision_guarded",
+          "seed": 13,
+          "model_id": "hidden_anchor_scoremax_balanced_d5_precision_guarded__seed13__final",
+          "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_cftr_hidden_anchor_precision_guarded_seed13.cbm",
+          "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_cftr_hidden_anchor_precision_guarded_seed13.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    }
+  },
+  "threshold_policy": {
+    "primary_threshold": 0.775,
+    "global_threshold": 0.775,
+    "mcc_threshold": 0.775,
+    "panel_thresholds": {
+      "MASTER": 0.775,
+      "PAH": 0.875,
+      "KANSER": 0.84,
+      "CFTR": 0.68
+    },
+    "threshold_source": "deployable panel-router scoreboard selection"
+  }
+}

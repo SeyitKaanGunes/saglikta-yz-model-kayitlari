@@ -1,0 +1,196 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/perfection",
+  "selection_summary": {
+    "best_single_candidate": "group_fill_depth5_agg",
+    "top_global_candidates": [
+      "group_fill_depth5_agg",
+      "fast_depth5_nan_flags_agg",
+      "high_missing_flags_depth4_agg",
+      "regularized_depth5_zero_flags_agg",
+      "fast_depth5_nan_flags"
+    ],
+    "panel_top_candidates": {
+      "KANSER": [
+        "report_default_catboost_nan",
+        "report_default_zero_flags",
+        "regularized_depth5_zero_flags_agg"
+      ],
+      "PAH": [
+        "group_fill_depth5_agg",
+        "longer_depth6_catboost_nan",
+        "long_depth6_native_nan"
+      ],
+      "CFTR": [
+        "fast_depth5_nan_flags",
+        "longer_depth6_catboost_nan",
+        "fast_depth5_nan_flags_agg"
+      ]
+    },
+    "best_legacy_objective": {
+      "candidate": "fast_depth5_nan_flags",
+      "seed": 404,
+      "legacy_objective": 0.8636855095642604,
+      "model_path": "models/best_legacy_objective_seed404.cbm",
+      "schema_path": "schemas/best_legacy_objective_seed404_schema.json",
+      "threshold_policy_path": "metrics/best_legacy_objective_threshold_policy.json"
+    }
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "group_fill_depth5_agg",
+        "model_path": "models/ensemble_model_0_group_fill_depth5_agg.cbm",
+        "schema_path": "schemas/ensemble_model_0_group_fill_depth5_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "fast_depth5_nan_flags_agg",
+        "model_path": "models/ensemble_model_1_fast_depth5_nan_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_1_fast_depth5_nan_flags_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "high_missing_flags_depth4_agg",
+        "model_path": "models/ensemble_model_2_high_missing_flags_depth4_agg.cbm",
+        "schema_path": "schemas/ensemble_model_2_high_missing_flags_depth4_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "regularized_depth5_zero_flags_agg",
+        "model_path": "models/ensemble_model_3_regularized_depth5_zero_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_3_regularized_depth5_zero_flags_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "fast_depth5_nan_flags",
+        "model_path": "models/ensemble_model_4_fast_depth5_nan_flags.cbm",
+        "schema_path": "schemas/ensemble_model_4_fast_depth5_nan_flags.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "rank_ensemble": {
+    "mode": "rank_average",
+    "members": [
+      {
+        "candidate": "group_fill_depth5_agg",
+        "model_path": "models/ensemble_model_0_group_fill_depth5_agg.cbm",
+        "schema_path": "schemas/ensemble_model_0_group_fill_depth5_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "fast_depth5_nan_flags_agg",
+        "model_path": "models/ensemble_model_1_fast_depth5_nan_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_1_fast_depth5_nan_flags_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "high_missing_flags_depth4_agg",
+        "model_path": "models/ensemble_model_2_high_missing_flags_depth4_agg.cbm",
+        "schema_path": "schemas/ensemble_model_2_high_missing_flags_depth4_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "regularized_depth5_zero_flags_agg",
+        "model_path": "models/ensemble_model_3_regularized_depth5_zero_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_3_regularized_depth5_zero_flags_agg.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "fast_depth5_nan_flags",
+        "model_path": "models/ensemble_model_4_fast_depth5_nan_flags.cbm",
+        "schema_path": "schemas/ensemble_model_4_fast_depth5_nan_flags.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "panel_ensembles": {
+    "KANSER": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "regularized_depth5_zero_flags_agg",
+          "model_path": "models/ensemble_model_3_regularized_depth5_zero_flags_agg.cbm",
+          "schema_path": "schemas/ensemble_model_3_regularized_depth5_zero_flags_agg.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "report_default_catboost_nan",
+          "model_path": "models/ensemble_model_5_report_default_catboost_nan.cbm",
+          "schema_path": "schemas/ensemble_model_5_report_default_catboost_nan.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "report_default_zero_flags",
+          "model_path": "models/ensemble_model_6_report_default_zero_flags.cbm",
+          "schema_path": "schemas/ensemble_model_6_report_default_zero_flags.json",
+          "weight": 1.0
+        }
+      ]
+    },
+    "PAH": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "group_fill_depth5_agg",
+          "model_path": "models/ensemble_model_0_group_fill_depth5_agg.cbm",
+          "schema_path": "schemas/ensemble_model_0_group_fill_depth5_agg.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "longer_depth6_catboost_nan",
+          "model_path": "models/ensemble_model_7_longer_depth6_catboost_nan.cbm",
+          "schema_path": "schemas/ensemble_model_7_longer_depth6_catboost_nan.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "long_depth6_native_nan",
+          "model_path": "models/ensemble_model_8_long_depth6_native_nan.cbm",
+          "schema_path": "schemas/ensemble_model_8_long_depth6_native_nan.json",
+          "weight": 1.0
+        }
+      ]
+    },
+    "CFTR": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "fast_depth5_nan_flags_agg",
+          "model_path": "models/ensemble_model_1_fast_depth5_nan_flags_agg.cbm",
+          "schema_path": "schemas/ensemble_model_1_fast_depth5_nan_flags_agg.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "fast_depth5_nan_flags",
+          "model_path": "models/ensemble_model_4_fast_depth5_nan_flags.cbm",
+          "schema_path": "schemas/ensemble_model_4_fast_depth5_nan_flags.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "longer_depth6_catboost_nan",
+          "model_path": "models/ensemble_model_7_longer_depth6_catboost_nan.cbm",
+          "schema_path": "schemas/ensemble_model_7_longer_depth6_catboost_nan.json",
+          "weight": 1.0
+        }
+      ]
+    }
+  },
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.585,
+    "mcc_threshold": 0.585,
+    "panel_thresholds": {
+      "MASTER": 0.585,
+      "KANSER": 0.595,
+      "PAH": 0.5,
+      "CFTR": 0.525
+    },
+    "threshold_sources": {
+      "global_threshold": "MASTER official_like_master f1_tuned median",
+      "mcc_threshold": "MASTER official_like_master mcc_tuned median",
+      "panel_thresholds": "same-panel official_like_panels f1_tuned median; panel_no_overlap oracle labels are not used for final thresholds"
+    },
+    "oracle_threshold_note": "Rows named panel_f1_oracle and panel_mcc_oracle are diagnostic ablations only."
+  }
+}

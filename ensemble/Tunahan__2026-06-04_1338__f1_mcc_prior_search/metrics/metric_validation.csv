@@ -1,0 +1,2 @@
+threshold,rows,label_0,label_1,tn,fp,fn,tp,precision,recall,specificity,f1,mcc,accuracy,balanced_accuracy,pr_auc,roc_auc,predicted_positive_rate,case,expected_tp,expected_fp,expected_fn,expected_tn,expected_f1,expected_mcc,pass
+0.5,4,2,2,1,1,1,1,0.5,0.5,0.5,0.5,0.0,0.5,0.5,0.8333333333333333,0.75,0.5,manual_binary_threshold,1,1,1,1,0.5,0.0,True

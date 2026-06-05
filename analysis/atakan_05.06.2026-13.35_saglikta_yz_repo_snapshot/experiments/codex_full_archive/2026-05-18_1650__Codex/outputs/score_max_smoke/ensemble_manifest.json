@@ -1,0 +1,52 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/score_max_smoke",
+  "selection_summary": {
+    "best_leaderboard_proxy": {
+      "candidate": "report_default_zero_panelpool",
+      "seed": 123,
+      "model_path": "models/best_leaderboard_proxy.cbm",
+      "schema_path": "schemas/best_leaderboard_proxy.json"
+    },
+    "best_official_like": {
+      "candidate": "report_default_zero_panelpool",
+      "seed": 42,
+      "model_path": "models/best_official_like.cbm",
+      "schema_path": "schemas/best_official_like.json"
+    },
+    "best_ensemble_model_ids": [
+      "report_default_zero_panelpool__seed123__final"
+    ],
+    "baseline_leaderboard_proxy": 0.8637,
+    "baseline_official_like_f1": 0.5263,
+    "baseline_official_like_mcc": 0.4449
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "report_default_zero_panelpool",
+        "seed": 123,
+        "model_path": "models/ensemble_model_0_report_default_zero_panelpool_seed123.cbm",
+        "schema_path": "schemas/ensemble_model_0_report_default_zero_panelpool_seed123.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "panel_ensembles": {},
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.64,
+    "mcc_threshold": 0.64,
+    "panel_thresholds": {
+      "MASTER": 0.64,
+      "KANSER": 0.5,
+      "PAH": 0.5,
+      "CFTR": 0.58
+    },
+    "threshold_sources": {
+      "global_threshold": "OOF/validation MASTER official_like_master f1_tuned median",
+      "mcc_threshold": "OOF/validation MASTER official_like_master mcc_tuned median",
+      "panel_thresholds": "same-panel official_like_panels f1_tuned median; panel_no_overlap oracle labels are not used"
+    }
+  }
+}

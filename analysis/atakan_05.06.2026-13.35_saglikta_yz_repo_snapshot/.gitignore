@@ -1,0 +1,60 @@
+# Yarışma verileri - ASLA PUSH'LANMASIN
+data
+test_data
+.csv
+YARISMA_TRAIN_.csv
+YARISMA_TEST_.csv
+
+# Python ortamı  cache
+.venv
+__pycache__
+.pyc
+
+# Deney klasörleri
+run1
+run2_missing_experiments
+run3_catboost_experiments
+run4_blend_v2_v3
+run5_multiseed
+run6_target_weighted
+run7_blend_v2_v3_v6
+run8_sklearn_tree_models
+run9_blend_v2_v3_v6_v8
+run10_lockbox_v9
+run11_feature_family_ablation
+run12_shap_v6
+run13_shap_v6_by_panel
+run14_v9_calibration
+run15_lockbox_v9_calibration
+run16_v10_v9_plus_bio_core
+run17_v9_simplification_lockbox
+run18_v9_bootstrap
+run19_panel_specialists
+run20_v12_v9_plus_panel_specialist
+run21_master_focused_catboost
+run22_v14_stacking_lockbox
+run23_stable_feature_catboost
+run24_v16_v9_plus_stable_top80
+run25_family_aggregate_features
+run26_v18_v9_plus_agg
+run27_
+run28_lightgbm_experiments
+run29_v22_v9_plus_lgbm
+run30_v23_prevalence_policy
+run31_target_encoding_catboost
+run32_v25_v9_plus_te
+run33_v26_rank_blend
+run34_v27_resampled_catboost
+run35_v28_biological_interactions
+run36_v29_catboost_evalmetric
+run37_v30_v9_plus_v29_auc
+run38_v31_uncertain_correction
+
+# Backup  cache
+.zip
+.cache
+.ipynb_checkpoints
+
+# OS
+.DS_Store
+Thumbs.db

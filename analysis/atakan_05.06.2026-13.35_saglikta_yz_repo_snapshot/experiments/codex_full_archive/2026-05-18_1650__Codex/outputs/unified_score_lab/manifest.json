@@ -1,0 +1,367 @@
+{
+  "lab_dir": "outputs/unified_score_lab",
+  "selection_policy": "curated_plus_index",
+  "external_repo_policy": "reference_only_due_missing_license",
+  "artifacts": [
+    {
+      "source": "outputs/score_max/models/best_leaderboard_proxy.cbm",
+      "target": "outputs/unified_score_lab/models/best_leaderboard_proxy.cbm",
+      "artifact_type": "model",
+      "purpose": "Primary score-max single model.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 829464,
+      "sha256": "808297dbece617116a556fd9996239e9ad83abd43d2a86afbd4d632a15eeb739"
+    },
+    {
+      "source": "outputs/score_max/schemas/best_leaderboard_proxy.json",
+      "target": "outputs/unified_score_lab/models/best_leaderboard_proxy.schema.json",
+      "artifact_type": "schema",
+      "purpose": "Prediction schema for primary score-max model.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 56567,
+      "sha256": "170f71322c835ea9816716f4e005e7e0dea093b5ccf64e98bf5e2614ec3b528e"
+    },
+    {
+      "source": "outputs/score_max/metrics/best_leaderboard_threshold_policy.json",
+      "target": "outputs/unified_score_lab/models/best_leaderboard_threshold_policy.json",
+      "artifact_type": "threshold_policy",
+      "purpose": "Threshold policy for primary score-max model.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 506,
+      "sha256": "3378924f6741433def1b3012f3a5357791e1070d2812c67ea5c4f995eb923f48"
+    },
+    {
+      "source": "outputs/report_strategy/models/best_hard_negative_official_like.cbm",
+      "target": "outputs/unified_score_lab/models/best_hard_negative_official_like.cbm",
+      "artifact_type": "model",
+      "purpose": "Official-like hard-negative specialist.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 930056,
+      "sha256": "b364d724f6591ff6409f8e17a6f6f4be1d55a4b1d3c59285546edc31e504ed1d"
+    },
+    {
+      "source": "outputs/report_strategy/schemas/best_hard_negative_official_like.json",
+      "target": "outputs/unified_score_lab/models/best_hard_negative_official_like.schema.json",
+      "artifact_type": "schema",
+      "purpose": "Prediction schema for hard-negative specialist.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 56892,
+      "sha256": "1f05ad62e80b5c0468bee1248aa99c723532824685eec5f960f785bbb62e1a64"
+    },
+    {
+      "source": "outputs/report_strategy/metrics/best_hard_negative_threshold_policy.json",
+      "target": "outputs/unified_score_lab/models/best_hard_negative_threshold_policy.json",
+      "artifact_type": "threshold_policy",
+      "purpose": "Threshold policy for hard-negative specialist.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 505,
+      "sha256": "6af6d7b62edcb7eaaddca33bc6530649dc8ac031c9cde4e1dab026cdc96963a1"
+    },
+    {
+      "source": "outputs/score_max/ensemble_manifest.json",
+      "target": "outputs/unified_score_lab/models/score_max_ensemble_manifest.json",
+      "artifact_type": "ensemble_manifest",
+      "purpose": "Existing score-max weighted ensemble manifest.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 8408,
+      "sha256": "55f434aaff69201d7c0193831784e5c70aa61a89a7ad43c699605c34f49ee79b"
+    },
+    {
+      "source": "outputs/report_strategy/model_option_matrix.csv",
+      "target": "outputs/unified_score_lab/metrics/model_option_matrix.csv",
+      "artifact_type": "metrics",
+      "purpose": "Report-strategy option matrix.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 3015,
+      "sha256": "8fd907f1a8ffdd4ad0fe38b038125eb6046b101ca6bceafe9828d82a1d9c1e31"
+    },
+    {
+      "source": "outputs/report_strategy/validation_stress_report.csv",
+      "target": "outputs/unified_score_lab/metrics/validation_stress_report.csv",
+      "artifact_type": "metrics",
+      "purpose": "Unified stress-test baseline.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 2227,
+      "sha256": "51448a974ce99428e8f9f2c8d48cc91e7b4e3f8e1c9203b475acd06604147adf"
+    },
+    {
+      "source": "outputs/report_strategy/leakage_schema_check.csv",
+      "target": "outputs/unified_score_lab/metrics/leakage_schema_check.csv",
+      "artifact_type": "leakage_check",
+      "purpose": "Existing leakage schema check.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 2136,
+      "sha256": "981926c6e5261ea5bc058de98e38b6b40492da83bf275ba4f8a636a2cd92c711"
+    },
+    {
+      "source": "outputs/score_max/metrics/candidate_summary.csv",
+      "target": "outputs/unified_score_lab/metrics/score_max_candidate_summary.csv",
+      "artifact_type": "metrics",
+      "purpose": "Score-max candidate summary.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 2561,
+      "sha256": "68768b1b04793fc95158d4d16f6fdb00a4adda573f16076b9dc97aed4807240b"
+    },
+    {
+      "source": "outputs/score_max/metrics/leaderboard_seed_objectives.csv",
+      "target": "outputs/unified_score_lab/metrics/score_max_leaderboard_seed_objectives.csv",
+      "artifact_type": "metrics",
+      "purpose": "Score-max seed-level objective ranking.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 5326,
+      "sha256": "9ffc7416b65db04b57f3df638d8305b420560863a444e5f948cedd89fca7ef36"
+    },
+    {
+      "source": "outputs/report_strategy/metrics/hard_negative_candidate_summary.csv",
+      "target": "outputs/unified_score_lab/metrics/hard_negative_candidate_summary.csv",
+      "artifact_type": "metrics",
+      "purpose": "Hard-negative candidate summary.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 1305,
+      "sha256": "9041cd768cda2d45df53a0be85815674571db204aad689f190e07d0efe71b0ac"
+    },
+    {
+      "source": "outputs/report_strategy/report_candidate_decision.md",
+      "target": "outputs/unified_score_lab/reports/report_candidate_decision.md",
+      "artifact_type": "report",
+      "purpose": "Current report strategy decision.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 6047,
+      "sha256": "39dec134038a064c7fb4fdca5a5fab1d1193f73093c452e7fa0a7250bc3f3522"
+    },
+    {
+      "source": "outputs/score_max/acceptance_report.md",
+      "target": "outputs/unified_score_lab/reports/score_max_acceptance_report.md",
+      "artifact_type": "report",
+      "purpose": "Score-max acceptance report.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 1068,
+      "sha256": "e536d0e93ef42fdfdb9abaf6d54656d5f85c209867582e03ec6478e3f8666a67"
+    },
+    {
+      "source": "outputs/score_max/score_max_summary.md",
+      "target": "outputs/unified_score_lab/reports/score_max_summary.md",
+      "artifact_type": "report",
+      "purpose": "Score-max run summary.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 3384,
+      "sha256": "1417d64caf8df9aa517d544107c8c159312e5c1ce715f2b8efa22af0741d6904"
+    },
+    {
+      "source": "outputs/external_repo_review/atakanal_saglikta_yz_review.md",
+      "target": "outputs/unified_score_lab/external_repo/atakanal_saglikta_yz_review.md",
+      "artifact_type": "external_review",
+      "purpose": "Friend repo inspection notes.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 4118,
+      "sha256": "52a33b0e9c6fa67f3f0c5f5240258ad38abb387c6bb5c1f0cd51e6c0a0bb9ab6"
+    },
+    {
+      "source": "outputs/external_repo_review/atakanal_v6_master_smoke.csv",
+      "target": "outputs/unified_score_lab/external_repo/atakanal_v6_master_smoke.csv",
+      "artifact_type": "external_smoke",
+      "purpose": "Friend v6 smoke prediction on local MASTER train CSV.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 129536,
+      "sha256": "6f9c63c7b1e6c18b3142ccf6849e7b72bbe7cbf7870d06f9b765317141706eb3"
+    },
+    {
+      "source": "external/saglikta-yz/run2_final/models/metadata.json",
+      "target": "outputs/unified_score_lab/external_repo/run2_metadata.json",
+      "artifact_type": "external_metadata",
+      "purpose": "Friend final v2 metadata; reference only.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 5963,
+      "sha256": "52c9cbc865859d69385dfd6ba21dedd14c51badc6b078a0dd8b13f3098d0c795"
+    },
+    {
+      "source": "external/saglikta-yz/run3_final/models/metadata.json",
+      "target": "outputs/unified_score_lab/external_repo/run3_metadata.json",
+      "artifact_type": "external_metadata",
+      "purpose": "Friend final v3 metadata; reference only.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 6235,
+      "sha256": "55f15112b71b6a444a511ff317db326cd53ce449fb10438a301e386cfd75382a"
+    },
+    {
+      "source": "external/saglikta-yz/run6_final/models/metadata.json",
+      "target": "outputs/unified_score_lab/external_repo/run6_metadata.json",
+      "artifact_type": "external_metadata",
+      "purpose": "Friend final v6 metadata; reference only.",
+      "copied": true,
+      "exists": true,
+      "size_bytes": 6289,
+      "sha256": "ed664b56ee22527095772bc8cb5e87b7ae54ac1c66fc6681fa3e4570e1b23197"
+    },
+    {
+      "source": "external/saglikta-yz/run2_final/models/catboost_v2_drop90.cbm",
+      "target": "outputs/unified_score_lab/external_repo/reference_models/catboost_v2_drop90.cbm",
+      "artifact_type": "external_reference_model",
+      "purpose": "Reference-only friend model; not used in final delivery due missing license.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 331712,
+      "sha256": "2d01e76f10c219d0c289256dd80992bc9fe45f6293a5b972eaf44f3f2d0ef7f6"
+    },
+    {
+      "source": "external/saglikta-yz/run3_final/models/catboost_v3_sqrtbalanced_drop90.cbm",
+      "target": "outputs/unified_score_lab/external_repo/reference_models/catboost_v3_sqrtbalanced_drop90.cbm",
+      "artifact_type": "external_reference_model",
+      "purpose": "Reference-only friend model; not used in final delivery due missing license.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 152088,
+      "sha256": "52b61fa189a3e5c0ba3f077f243d60baec29f50c4c19906d83701aaef15060dd"
+    },
+    {
+      "source": "external/saglikta-yz/run6_final/models/catboost_v6_targetweighted_soft_depth5_drop90.cbm",
+      "target": "outputs/unified_score_lab/external_repo/reference_models/catboost_v6_targetweighted_soft_depth5_drop90.cbm",
+      "artifact_type": "external_reference_model",
+      "purpose": "Reference-only friend model; not used in final delivery due missing license.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 892892,
+      "sha256": "aa77f04f5527e4ae268807f40447a10ac91e9612f7537d4327c3a829ebfdb0ab"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/unified_score_boost_summary.md",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/unified_score_boost_summary.md",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 911,
+      "sha256": "b3a05c053c7e80cae7b6b159b2f8c3494ff56ac76c4a9ed0e94580bb84832233"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/ensemble_manifest.json",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/ensemble_manifest.json",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 3750,
+      "sha256": "cc934cbe4626c57e5c5b798a53e6074c7ac9a5b06b07e741e9ddc6f1f2e3ca6e"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/metrics/seed_objectives.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/metrics/seed_objectives.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 70241,
+      "sha256": "4cbf6d8326d0927ac4b36b594d0847783c3299add96c3a259755769b8b558d85"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/metrics/candidate_summary.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/metrics/candidate_summary.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 11598,
+      "sha256": "223fca22966ca19772e10d7a8c5d7fac30b571de1119cf0a2427697f9596303e"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/metrics/all_metrics.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/metrics/all_metrics.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 955290,
+      "sha256": "796f20eac910938673b25c270cfd92e3fb344eaa31e9699c19f1d50d65e8886d"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/metrics/top_rate_diagnostic.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/metrics/top_rate_diagnostic.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 492,
+      "sha256": "3b0352b52ac957ad609c91e73915bc190d8272c14d6aa1c161ee5cca1729a9d1"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/metrics/optional_dependency_status.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/metrics/optional_dependency_status.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 95,
+      "sha256": "ea4c50326952fbbdf2baedda230bd340ce7a58565b72834fc94ed62d1b793938"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/models/best_unified_single.cbm",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/models/best_unified_single.cbm",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 857988,
+      "sha256": "6eb3ec8319c2c5da7bbb9be60648636d319df4a9b9ca9f8f126324f43c992944"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/schemas/best_unified_single.json",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/schemas/best_unified_single.json",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 56695,
+      "sha256": "1fbd58d14a4237debb9d4af7ef6d796e372b2837b90a8fd7228fe1319c922f66"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/predictions/master_best_unified_single_smoke.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/predictions/master_best_unified_single_smoke.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 425334,
+      "sha256": "f504a4a2458efadad726d372df6c9144f8930ddd55e8395c6b6b7901fa6d3ab7"
+    },
+    {
+      "source": "outputs/unified_score_lab/experiments/night_run_final/predictions/master_unified_ensemble_smoke.csv",
+      "target": "outputs/unified_score_lab/experiments/night_run_final/predictions/master_unified_ensemble_smoke.csv",
+      "artifact_type": "unified_night_experiment",
+      "purpose": "Final clean unified score-boost experiment artifact.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 258558,
+      "sha256": "9ae178acdc5e310a4899b33b5ad767ab4dd949e8f31e9c7390af90bb2b7ae9bb"
+    },
+    {
+      "source": "outputs/unified_score_lab/reports/unified_score_lab_final_decision.md",
+      "target": "outputs/unified_score_lab/reports/unified_score_lab_final_decision.md",
+      "artifact_type": "report",
+      "purpose": "Final unified score-lab decision note.",
+      "copied": false,
+      "exists": true,
+      "size_bytes": 1367,
+      "sha256": "a0eaa1405a96426d8615827f01f485c477bef82c47800bf87a15dffd4f792961"
+    }
+  ]
+}

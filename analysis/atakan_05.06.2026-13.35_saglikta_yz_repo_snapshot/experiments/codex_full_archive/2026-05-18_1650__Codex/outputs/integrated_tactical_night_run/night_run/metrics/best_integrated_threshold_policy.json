@@ -1,0 +1,16 @@
+{
+  "primary_threshold": 0.5,
+  "global_threshold": 0.72,
+  "mcc_threshold": 0.73,
+  "panel_thresholds": {
+    "MASTER": 0.72,
+    "KANSER": 0.72,
+    "PAH": 0.72,
+    "CFTR": 0.72
+  },
+  "threshold_sources": {
+    "global_threshold": "integrated tactical official_like_master f1_tuned median",
+    "mcc_threshold": "integrated tactical official_like_master mcc_tuned median",
+    "panel_thresholds": "not promoted; global threshold reused for panels"
+  }
+}

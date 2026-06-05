@@ -1,0 +1,10 @@
+{
+  "best_single": {
+    "candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_precision_guarded",
+    "seed": 7,
+    "model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_precision_guarded__seed7",
+    "model_path": "models/best_integrated_single.cbm",
+    "schema_path": "schemas/best_integrated_single.json"
+  },
+  "ensemble_manifest": "manifests/best_integrated_ensemble.json"
+}

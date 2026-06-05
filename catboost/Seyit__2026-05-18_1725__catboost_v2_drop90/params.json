@@ -1,0 +1,12 @@
+{
+  "owner": "Seyit",
+  "timestamp": "2026-05-18_1725",
+  "model_family": "CatBoost",
+  "run_name": "catboost_v2_drop90",
+  "source": "friend_repo_import",
+  "model_file": "models/catboost_v2_drop90.cbm",
+  "metadata_file": "models/metadata.json",
+  "feature_policy": "drop90",
+  "notes": "Original run metadata is preserved in models/metadata.json."
+}
+

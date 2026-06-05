@@ -1,0 +1,49 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/unified_score_lab/experiments/smoke",
+  "selection_summary": {
+    "best_single": {
+      "candidate": "unified_scoremax_te_panelweighted",
+      "seed": 7,
+      "model_path": "models/best_unified_single.cbm",
+      "schema_path": "schemas/best_unified_single.json"
+    },
+    "member_count": 2,
+    "policy": "top balanced_decision_score CatBoost models; friend repo models excluded due missing license"
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "unified_scoremax_te_panelweighted",
+        "seed": 7,
+        "model_path": "models/ensemble_model_0_unified_scoremax_te_panelweighted_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_0_unified_scoremax_te_panelweighted_seed7.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "unified_scoremax_te_panelweighted",
+        "seed": 7,
+        "model_path": "models/ensemble_model_1_unified_scoremax_te_panelweighted_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_1_unified_scoremax_te_panelweighted_seed7.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "panel_ensembles": {},
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.72,
+    "mcc_threshold": 0.61,
+    "panel_thresholds": {
+      "MASTER": 0.72,
+      "KANSER": 0.53,
+      "PAH": 0.55,
+      "CFTR": 0.44
+    },
+    "threshold_sources": {
+      "global_threshold": "MASTER official_like_master f1_tuned median from validation",
+      "mcc_threshold": "MASTER official_like_master mcc_tuned median from validation",
+      "panel_thresholds": "panel_no_overlap diagnostic; use carefully for reporting, not as oracle final unless panel validation approved"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+schema,feature_count,has_variant_id_feature,has_label_feature,clean
+/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke/schemas/best_integrated_single.json,685,False,False,True
+/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke/schemas/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.json,685,False,False,True
+/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke/schemas/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.json,685,False,False,True
+/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke/schemas/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.json,685,False,False,True
+/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke/schemas/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.json,685,False,False,True

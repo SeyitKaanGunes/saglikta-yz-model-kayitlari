@@ -1,0 +1,5 @@
+dataset,rows,output,threshold,positive_rate,f1,mcc,precision,recall
+MASTER,2931,/Users/ytuna/Desktop/SYZ/outputs/final_hidden_balance/predictions/final_smoke_master.csv,0.65,0.5243944046400546,0.7959848073792729,0.5252939988978678,0.9544567338972023,0.6826430898092136
+KANSER,388,/Users/ytuna/Desktop/SYZ/outputs/final_hidden_balance/predictions/final_smoke_kanser.csv,0.65,0.615979381443299,0.9072978303747534,0.7442923922806097,0.9623430962343096,0.8582089552238806
+PAH,372,/Users/ytuna/Desktop/SYZ/outputs/final_hidden_balance/predictions/final_smoke_pah.csv,0.65,0.4946236559139785,0.7327935222672065,0.3991491876548798,0.9836956521739131,0.5838709677419355
+CFTR,111,/Users/ytuna/Desktop/SYZ/outputs/final_hidden_balance/predictions/final_smoke_cftr.csv,0.65,0.5045045045045045,0.7671232876712328,0.48741743667595394,1.0,0.6222222222222222

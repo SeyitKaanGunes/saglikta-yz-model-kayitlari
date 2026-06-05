@@ -1,0 +1,3 @@
+package,available,role
+lightgbm,False,optional comparison model
+xgboost,False,optional comparison model

@@ -1,0 +1,14 @@
+{
+  "owner": "Tunahan",
+  "run_time": "2026-06-04_1524",
+  "run_name": "panel_robust_model_selector",
+  "model_family": "Ensemble / panel router diagnostic",
+  "training": "none",
+  "objective": "0.42*MCC + 0.28*F1 + 0.12*precision + 0.10*specificity + 0.08*recall",
+  "threshold_grid": {
+    "min": 0.05,
+    "max": 0.95,
+    "step": 0.005
+  },
+  "decision": "current deployable panel-router remains selected after robust artifact-aware panel search"
+}

@@ -1,0 +1,24 @@
+{
+  "experiment": "Atakan__2026-05-25_0005__v37_targeted_master_guard",
+  "type": "post-processing guard layer",
+  "base_prediction_pool": "06_Ensemble/Atakan__2026-05-25_0001__v33_team_pool_selector/metrics/v33_wide_prediction_pool.csv",
+  "script": "scripts/v37_targeted_master_guard.py",
+  "metrics": {
+    "lockbox_summary": "metrics/v37_lockbox_summary.csv",
+    "lockbox_long": "metrics/v37_lockbox_long.csv",
+    "lockbox_configs": "metrics/v37_lockbox_configs.csv"
+  },
+  "documentation": {
+    "readme": "README.md",
+    "preprocessing": "preprocessing.md",
+    "params": "params.json",
+    "decision_table": "final_decision_table.csv",
+    "results": "results.csv"
+  },
+  "status": "best guard challenger as of v37",
+  "next_steps": [
+    "V39 targeted guard hyperparameter grid",
+    "final inference wrapper if selected for submission",
+    "compare with future team ensemble candidates"
+  ]
+}

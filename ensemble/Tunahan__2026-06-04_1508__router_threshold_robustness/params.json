@@ -1,0 +1,27 @@
+{
+  "owner": "Tunahan",
+  "run_time": "2026-06-04_1508",
+  "run_name": "router_threshold_robustness",
+  "model_family": "Ensemble / panel router threshold policy",
+  "training": "none",
+  "base_manifest": "outputs/panel_router_score_optimizer_with_exports/manifests/predict_teknofest_panel_router_manifest.json",
+  "threshold_grid": {
+    "min": 0.05,
+    "max": 0.95,
+    "step": 0.005
+  },
+  "objective": "0.55 * mean_f1 + 0.45 * mean_mcc",
+  "current_thresholds": {
+    "MASTER": 0.775,
+    "PAH": 0.875,
+    "KANSER": 0.84,
+    "CFTR": 0.68
+  },
+  "selected_thresholds": {
+    "MASTER": 0.775,
+    "PAH": 0.85,
+    "KANSER": 0.84,
+    "CFTR": 0.41
+  },
+  "decision": "challenger only; strict MASTER precision guardrail is not passed"
+}

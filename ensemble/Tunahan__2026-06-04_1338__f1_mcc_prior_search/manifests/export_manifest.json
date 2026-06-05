@@ -1,0 +1,67 @@
+{
+  "export_count": 4,
+  "all_schema_clean": true,
+  "adversarial_audit": "/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/night_run/metrics/adversarial_shift_audit.csv",
+  "shift_features_used": [
+    "AL_304",
+    "AL_201",
+    "EK_1",
+    "EK_5",
+    "FE_EK_missing_rate",
+    "AL_308",
+    "AL_333",
+    "FE_EK_min",
+    "AL_301",
+    "AL_317"
+  ],
+  "exports": [
+    {
+      "candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10",
+      "seed": 404,
+      "model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__exported",
+      "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_master_hidden_random_29_advprune_top10_seed404.cbm",
+      "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_master_hidden_random_29_advprune_top10_seed404.json",
+      "feature_count": 687,
+      "cat_count": 11,
+      "train_rows": 3224,
+      "schema_clean": true,
+      "training_note": "integrated advprune_top10 finalist full-pool export"
+    },
+    {
+      "candidate": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4",
+      "seed": 42,
+      "model_id": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__exported",
+      "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_pah_hidden_random_31_official_hardened_seed42.cbm",
+      "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_pah_hidden_random_31_official_hardened_seed42.json",
+      "feature_count": 689,
+      "cat_count": 11,
+      "train_rows": 3224,
+      "schema_clean": true,
+      "training_note": "hidden strategy PAH finalist full-pool export"
+    },
+    {
+      "candidate": "mcc_pah_recall_safe_friend_d5",
+      "seed": 13,
+      "model_id": "mcc_pah_recall_safe_friend_d5__seed13__exported",
+      "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_kanser_mcc_pah_recall_safe_friend_d5_seed13.cbm",
+      "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_kanser_mcc_pah_recall_safe_friend_d5_seed13.json",
+      "feature_count": 689,
+      "cat_count": 11,
+      "train_rows": 3224,
+      "schema_clean": true,
+      "training_note": "specialist finalist full-pool export"
+    },
+    {
+      "candidate": "hidden_anchor_scoremax_balanced_d5_precision_guarded",
+      "seed": 13,
+      "model_id": "hidden_anchor_scoremax_balanced_d5_precision_guarded__seed13__exported",
+      "model_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/models/router_cftr_hidden_anchor_precision_guarded_seed13.cbm",
+      "schema_path": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_finalist_exports/schemas/router_cftr_hidden_anchor_precision_guarded_seed13.json",
+      "feature_count": 685,
+      "cat_count": 11,
+      "train_rows": 3224,
+      "schema_clean": true,
+      "training_note": "integrated precision_guarded CFTR finalist full-pool export"
+    }
+  ]
+}

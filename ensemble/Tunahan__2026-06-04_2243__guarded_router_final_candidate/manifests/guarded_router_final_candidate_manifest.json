@@ -1,0 +1,25 @@
+{
+  "name": "guarded_panel_router_master_signature_guard",
+  "base_router_manifest": "/Users/ytuna/Desktop/SYZ/outputs/panel_router_score_optimizer_with_exports/manifests/predict_teknofest_panel_router_manifest.json",
+  "guard_manifest": "/Users/ytuna/Desktop/SYZ/outputs/router_signature_guard_probe/manifests/master_signature_guard_manifest.json",
+  "prediction_script": "/Users/ytuna/Desktop/SYZ/src/predict_teknofest.py",
+  "usage": {
+    "model_mode": "ensemble",
+    "threshold_mode": "panel",
+    "guard_manifest_argument": "/Users/ytuna/Desktop/SYZ/outputs/router_signature_guard_probe/manifests/master_signature_guard_manifest.json"
+  },
+  "panels": [
+    "MASTER",
+    "KANSER",
+    "PAH",
+    "CFTR"
+  ],
+  "decision_priority": "F1 first, MCC second; guard accepted only because multi-seed F1 and MCC both improved for MASTER.",
+  "smoke_metrics_path": "/Users/ytuna/Desktop/SYZ/outputs/guarded_router_final_candidate/metrics/guarded_router_smoke_metrics.csv",
+  "smoke_macro": {
+    "macro_f1": 0.6534018101145626,
+    "macro_mcc": 0.4265764051353257,
+    "macro_precision": 0.989022552193815,
+    "macro_recall": 0.5028295949887751
+  }
+}

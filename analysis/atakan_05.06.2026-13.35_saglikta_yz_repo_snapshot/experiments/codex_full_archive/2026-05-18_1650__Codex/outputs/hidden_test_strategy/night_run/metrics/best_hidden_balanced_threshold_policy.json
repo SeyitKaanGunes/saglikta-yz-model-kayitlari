@@ -1,0 +1,16 @@
+{
+  "primary_threshold": 0.5,
+  "global_threshold": 0.74,
+  "mcc_threshold": 0.74,
+  "panel_thresholds": {
+    "MASTER": 0.74,
+    "KANSER": 0.705,
+    "PAH": 0.5,
+    "CFTR": 0.43
+  },
+  "threshold_sources": {
+    "global_threshold": "MASTER official_like_master f1_tuned median from validation",
+    "mcc_threshold": "MASTER official_like_master mcc_tuned median from validation",
+    "panel_thresholds": "panel_no_overlap diagnostic; use carefully for reporting, not as oracle final unless panel validation approved"
+  }
+}

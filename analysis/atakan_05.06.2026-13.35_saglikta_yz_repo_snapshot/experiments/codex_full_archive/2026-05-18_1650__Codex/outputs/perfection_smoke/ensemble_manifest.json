@@ -1,0 +1,128 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/perfection_smoke",
+  "selection_summary": {
+    "best_single_candidate": "regularized_depth5_zero_flags",
+    "top_global_candidates": [
+      "regularized_depth5_zero_flags",
+      "regularized_depth5_zero_flags_agg"
+    ],
+    "panel_top_candidates": {
+      "KANSER": [
+        "regularized_depth5_zero_flags_agg",
+        "regularized_depth5_zero_flags"
+      ],
+      "PAH": [
+        "regularized_depth5_zero_flags",
+        "regularized_depth5_zero_flags_agg"
+      ],
+      "CFTR": [
+        "regularized_depth5_zero_flags",
+        "regularized_depth5_zero_flags_agg"
+      ]
+    }
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "regularized_depth5_zero_flags",
+        "model_path": "models/ensemble_model_0_regularized_depth5_zero_flags.cbm",
+        "schema_path": "schemas/ensemble_model_0_regularized_depth5_zero_flags.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "regularized_depth5_zero_flags_agg",
+        "model_path": "models/ensemble_model_1_regularized_depth5_zero_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_1_regularized_depth5_zero_flags_agg.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "rank_ensemble": {
+    "mode": "rank_average",
+    "members": [
+      {
+        "candidate": "regularized_depth5_zero_flags",
+        "model_path": "models/ensemble_model_0_regularized_depth5_zero_flags.cbm",
+        "schema_path": "schemas/ensemble_model_0_regularized_depth5_zero_flags.json",
+        "weight": 1.0
+      },
+      {
+        "candidate": "regularized_depth5_zero_flags_agg",
+        "model_path": "models/ensemble_model_1_regularized_depth5_zero_flags_agg.cbm",
+        "schema_path": "schemas/ensemble_model_1_regularized_depth5_zero_flags_agg.json",
+        "weight": 1.0
+      }
+    ]
+  },
+  "panel_ensembles": {
+    "KANSER": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "regularized_depth5_zero_flags",
+          "model_path": "models/ensemble_model_0_regularized_depth5_zero_flags.cbm",
+          "schema_path": "schemas/ensemble_model_0_regularized_depth5_zero_flags.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "regularized_depth5_zero_flags_agg",
+          "model_path": "models/ensemble_model_1_regularized_depth5_zero_flags_agg.cbm",
+          "schema_path": "schemas/ensemble_model_1_regularized_depth5_zero_flags_agg.json",
+          "weight": 1.0
+        }
+      ]
+    },
+    "PAH": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "regularized_depth5_zero_flags",
+          "model_path": "models/ensemble_model_0_regularized_depth5_zero_flags.cbm",
+          "schema_path": "schemas/ensemble_model_0_regularized_depth5_zero_flags.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "regularized_depth5_zero_flags_agg",
+          "model_path": "models/ensemble_model_1_regularized_depth5_zero_flags_agg.cbm",
+          "schema_path": "schemas/ensemble_model_1_regularized_depth5_zero_flags_agg.json",
+          "weight": 1.0
+        }
+      ]
+    },
+    "CFTR": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "regularized_depth5_zero_flags",
+          "model_path": "models/ensemble_model_0_regularized_depth5_zero_flags.cbm",
+          "schema_path": "schemas/ensemble_model_0_regularized_depth5_zero_flags.json",
+          "weight": 1.0
+        },
+        {
+          "candidate": "regularized_depth5_zero_flags_agg",
+          "model_path": "models/ensemble_model_1_regularized_depth5_zero_flags_agg.cbm",
+          "schema_path": "schemas/ensemble_model_1_regularized_depth5_zero_flags_agg.json",
+          "weight": 1.0
+        }
+      ]
+    }
+  },
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.57,
+    "mcc_threshold": 0.57,
+    "panel_thresholds": {
+      "MASTER": 0.57,
+      "KANSER": 0.51,
+      "PAH": 0.53,
+      "CFTR": 0.5
+    },
+    "threshold_sources": {
+      "global_threshold": "MASTER official_like_master f1_tuned median",
+      "mcc_threshold": "MASTER official_like_master mcc_tuned median",
+      "panel_thresholds": "same-panel official_like_panels f1_tuned median; panel_no_overlap oracle labels are not used for final thresholds"
+    },
+    "oracle_threshold_note": "Rows named panel_f1_oracle and panel_mcc_oracle are diagnostic ablations only."
+  }
+}

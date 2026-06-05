@@ -1,0 +1,14 @@
+{
+  "owner": "Seyit",
+  "timestamp": "2026-05-18_1725",
+  "model_family": "CatBoost",
+  "run_name": "catboost_v6_targetweighted_soft_depth5_drop90",
+  "source": "friend_repo_import",
+  "model_file": "models/catboost_v6_targetweighted_soft_depth5_drop90.cbm",
+  "metadata_file": "models/metadata.json",
+  "feature_policy": "drop90",
+  "weighting_policy": "targetweighted_soft",
+  "depth_policy": "depth5",
+  "notes": "Original run metadata is preserved in models/metadata.json."
+}
+

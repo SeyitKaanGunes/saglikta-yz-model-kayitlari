@@ -1,0 +1,172 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/score_max",
+  "selection_summary": {
+    "best_leaderboard_proxy": {
+      "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+      "seed": 7,
+      "model_path": "models/best_leaderboard_proxy.cbm",
+      "schema_path": "schemas/best_leaderboard_proxy.json"
+    },
+    "best_official_like": {
+      "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+      "seed": 42,
+      "model_path": "models/best_official_like.cbm",
+      "schema_path": "schemas/best_official_like.json"
+    },
+    "best_ensemble_model_ids": [
+      "random_10_zero_plus_missing_flags_master_only_d5__seed19__final",
+      "random_14_zero_plus_missing_flags_master_only_d6__seed7__final",
+      "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5__seed123__final",
+      "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5__seed19__final",
+      "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5__seed2026__final",
+      "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5__seed42__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed123__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed19__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed2026__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed42__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed73__final",
+      "random_6_group_fill_flags_panel_weighted_all_labeled_d5__seed7__final",
+      "report_default_zero_panelpool__seed123__final",
+      "report_default_zero_panelpool__seed19__final",
+      "report_default_zero_panelpool__seed2026__final",
+      "report_default_zero_panelpool__seed7__final"
+    ],
+    "baseline_leaderboard_proxy": 0.8637,
+    "baseline_official_like_f1": 0.5263,
+    "baseline_official_like_mcc": 0.4449
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "random_10_zero_plus_missing_flags_master_only_d5",
+        "seed": 19,
+        "model_path": "models/ensemble_model_0_random_10_zero_plus_missing_flags_master_only_d5_seed19.cbm",
+        "schema_path": "schemas/ensemble_model_0_random_10_zero_plus_missing_flags_master_only_d5_seed19.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_14_zero_plus_missing_flags_master_only_d6",
+        "seed": 7,
+        "model_path": "models/ensemble_model_1_random_14_zero_plus_missing_flags_master_only_d6_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_1_random_14_zero_plus_missing_flags_master_only_d6_seed7.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5",
+        "seed": 123,
+        "model_path": "models/ensemble_model_2_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed123.cbm",
+        "schema_path": "schemas/ensemble_model_2_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed123.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5",
+        "seed": 19,
+        "model_path": "models/ensemble_model_3_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed19.cbm",
+        "schema_path": "schemas/ensemble_model_3_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed19.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5",
+        "seed": 2026,
+        "model_path": "models/ensemble_model_4_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed2026.cbm",
+        "schema_path": "schemas/ensemble_model_4_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed2026.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5",
+        "seed": 42,
+        "model_path": "models/ensemble_model_5_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed42.cbm",
+        "schema_path": "schemas/ensemble_model_5_random_17_zero_plus_missing_flags_panel_weighted_all_labeled_d5_seed42.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 123,
+        "model_path": "models/ensemble_model_6_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed123.cbm",
+        "schema_path": "schemas/ensemble_model_6_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed123.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 19,
+        "model_path": "models/ensemble_model_7_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed19.cbm",
+        "schema_path": "schemas/ensemble_model_7_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed19.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 2026,
+        "model_path": "models/ensemble_model_8_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed2026.cbm",
+        "schema_path": "schemas/ensemble_model_8_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed2026.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 42,
+        "model_path": "models/ensemble_model_9_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed42.cbm",
+        "schema_path": "schemas/ensemble_model_9_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed42.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 73,
+        "model_path": "models/ensemble_model_10_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed73.cbm",
+        "schema_path": "schemas/ensemble_model_10_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed73.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "random_6_group_fill_flags_panel_weighted_all_labeled_d5",
+        "seed": 7,
+        "model_path": "models/ensemble_model_11_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_11_random_6_group_fill_flags_panel_weighted_all_labeled_d5_seed7.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "report_default_zero_panelpool",
+        "seed": 123,
+        "model_path": "models/ensemble_model_12_report_default_zero_panelpool_seed123.cbm",
+        "schema_path": "schemas/ensemble_model_12_report_default_zero_panelpool_seed123.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "report_default_zero_panelpool",
+        "seed": 19,
+        "model_path": "models/ensemble_model_13_report_default_zero_panelpool_seed19.cbm",
+        "schema_path": "schemas/ensemble_model_13_report_default_zero_panelpool_seed19.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "report_default_zero_panelpool",
+        "seed": 2026,
+        "model_path": "models/ensemble_model_14_report_default_zero_panelpool_seed2026.cbm",
+        "schema_path": "schemas/ensemble_model_14_report_default_zero_panelpool_seed2026.json",
+        "weight": 0.0625
+      },
+      {
+        "candidate": "report_default_zero_panelpool",
+        "seed": 7,
+        "model_path": "models/ensemble_model_15_report_default_zero_panelpool_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_15_report_default_zero_panelpool_seed7.json",
+        "weight": 0.0625
+      }
+    ]
+  },
+  "panel_ensembles": {},
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.595,
+    "mcc_threshold": 0.565,
+    "panel_thresholds": {
+      "MASTER": 0.595,
+      "KANSER": 0.55,
+      "PAH": 0.535,
+      "CFTR": 0.5
+    },
+    "threshold_sources": {
+      "global_threshold": "OOF/validation MASTER official_like_master f1_tuned median",
+      "mcc_threshold": "OOF/validation MASTER official_like_master mcc_tuned median",
+      "panel_thresholds": "same-panel official_like_panels f1_tuned median; panel_no_overlap oracle labels are not used"
+    }
+  }
+}

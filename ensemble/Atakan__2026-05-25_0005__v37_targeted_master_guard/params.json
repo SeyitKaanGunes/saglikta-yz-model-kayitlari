@@ -1,0 +1,63 @@
+{
+  "experiment": "v37_targeted_master_guard",
+  "base_model": "Tunahan integrated_correlation_pruned_probability_ensemble",
+  "guard_type": "targeted official_like_master MASTER precision guard",
+  "target_scope": {
+    "split_name": "official_like_master",
+    "dataset": "MASTER",
+    "base_prediction": 1
+  },
+  "features": [
+    "score_integrated",
+    "score_proxy",
+    "score_robust",
+    "score_mean_3",
+    "score_std_3",
+    "score_min_3",
+    "score_max_3",
+    "score_range_3",
+    "diff_proxy_integrated",
+    "diff_robust_integrated",
+    "diff_proxy_robust",
+    "margin_integrated",
+    "abs_margin_integrated",
+    "umap_1",
+    "umap_2"
+  ],
+  "umap": {
+    "n_components": 2,
+    "n_neighbors": 30,
+    "min_dist": 0.05,
+    "metric": "euclidean",
+    "random_state": 42,
+    "fit_policy": "fit on tune fold only, transform lockbox fold"
+  },
+  "guard_model": {
+    "model": "LogisticRegression",
+    "C": 0.35,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 3000
+  },
+  "threshold_policy": {
+    "selection_objective": "official_master_weighted_f1 + 0.20 * official_master_weighted_mcc",
+    "recall_floor": "guard_recall >= 0.94 * baseline_recall",
+    "f1_floor": "guard_f1 >= baseline_f1 - 0.001"
+  },
+  "lockbox": {
+    "seeds": [42, 2026, 777, 123, 999],
+    "n_splits": 3,
+    "splitter": "StratifiedGroupKFold",
+    "group_key": "Variant_ID"
+  },
+  "result_summary": {
+    "baseline_all_weighted_f1": 0.533605,
+    "baseline_all_weighted_mcc": 0.446525,
+    "v37_all_weighted_f1": 0.540615,
+    "v37_all_weighted_mcc": 0.454711,
+    "baseline_all_precision": 0.446318,
+    "v37_all_precision": 0.459100,
+    "baseline_all_recall": 0.665956,
+    "v37_all_recall": 0.660003
+  }
+}

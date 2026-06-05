@@ -1,0 +1,11 @@
+{
+  "primary_threshold": 0.5,
+  "tuned_threshold": 0.27,
+  "validation_best_threshold": 0.27,
+  "panel_thresholds": {
+    "KANSER": 0.5,
+    "PAH": 0.5,
+    "CFTR": 0.27
+  },
+  "recommended_use": "0.5 for KANSER/PAH, 0.27 for CFTR or high-recall mode"
+}

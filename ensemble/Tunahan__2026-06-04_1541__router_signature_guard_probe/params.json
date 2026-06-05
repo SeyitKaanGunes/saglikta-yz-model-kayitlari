@@ -1,0 +1,33 @@
+{
+  "run_name": "router_signature_guard_probe",
+  "owner": "Tunahan",
+  "created_at": "2026-06-04 15:41 Europe/Istanbul",
+  "base_router": "deployable_panel_router_hidden_stress_best",
+  "base_master_model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final",
+  "base_master_threshold": 0.775,
+  "master_guard_models": [
+    {
+      "name": "logistic_guard",
+      "type": "LogisticRegression",
+      "class_weight": "balanced",
+      "C": 0.6,
+      "guard_threshold": 0.33
+    },
+    {
+      "name": "extratrees_guard",
+      "type": "ExtraTreesClassifier",
+      "n_estimators": 500,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "guard_threshold": 0.35
+    }
+  ],
+  "deploy_smoke": {
+    "script": "scripts/predict_teknofest.py",
+    "guard_manifest_support": true,
+    "smoke_output": "predictions/master_guarded_predict_smoke.csv",
+    "smoke_status": "passed"
+  },
+  "decision": "MASTER extratrees guard is the best challenger; PAH guard remains diagnostic because recall drops below the preferred guardrail. Guard manifest is now supported by predict_teknofest.py as an optional deploy layer."
+}

@@ -1,0 +1,9 @@
+{
+  "best_single": {
+    "candidate": "unified_scoremax_te_panelweighted",
+    "seed": 7,
+    "model_path": "models/best_unified_single.cbm",
+    "schema_path": "schemas/best_unified_single.json"
+  },
+  "ensemble_manifest": "ensemble_manifest.json"
+}

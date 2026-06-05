@@ -1,0 +1,3 @@
+scope,train_rows,eval_rows,label_0,label_1,accuracy,precision,recall,f1,pr_auc,roc_auc,threshold,tn,fp,fn,tp,dataset,model,threshold_mode
+MASTER_logistic_regression_default_0_5,2344,587,157,430,0.75809199318569,0.8711340206185567,0.786046511627907,0.8264058679706602,0.889947221502439,0.798933491334617,0.5,107,50,92,338,MASTER,LogisticRegression,default_0_5
+MASTER_logistic_regression_validation_f1_tuned,2344,587,157,430,0.7887563884156729,0.7886792452830189,0.9720930232558139,0.8708333333333333,0.889947221502439,0.798933491334617,0.06,45,112,12,418,MASTER,LogisticRegression,validation_f1_tuned

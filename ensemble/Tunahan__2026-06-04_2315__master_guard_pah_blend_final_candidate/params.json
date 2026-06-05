@@ -1,0 +1,10 @@
+{
+  "owner": "Tunahan / Codex",
+  "candidate": "master_guard_plus_pah_f1_mcc_blend",
+  "router_manifest": "manifests/combined_router_manifest.json",
+  "guard_manifest": "manifests/master_extratrees_guard_manifest.json",
+  "selection_priority": "F1 first, MCC uplift second",
+  "master_guard": "ExtraTrees positive-to-benign guard",
+  "pah_ensemble_mode": "rank_average",
+  "pah_threshold": 0.31
+}

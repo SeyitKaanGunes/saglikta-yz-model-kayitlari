@@ -1,0 +1,14 @@
+{
+  "name": "integrated_correlation_pruned_probability_ensemble",
+  "type": "probability_ensemble",
+  "member_count": 40,
+  "selection_policy": "correlation-pruned balanced decision score",
+  "global_threshold": 0.7,
+  "proxy": 0.859967,
+  "official_like_f1": 0.664047,
+  "official_like_mcc": 0.549281,
+  "official_like_precision": 0.625926,
+  "kanser_f1": 0.810811,
+  "pah_f1": 0.825806,
+  "cftr_f1": 0.848485
+}

@@ -1,0 +1,196 @@
+{
+  "base_dir": "/Users/ytuna/Desktop/SYZ/outputs/integrated_tactical_night_run/smoke",
+  "selection_summary": {
+    "best_single": {
+      "candidate": "unified_scoremax_te_panelweighted_precision_guarded",
+      "seed": 7,
+      "model_id": "unified_scoremax_te_panelweighted_precision_guarded__seed7",
+      "model_path": "models/best_integrated_single.cbm",
+      "schema_path": "schemas/best_integrated_single.json"
+    },
+    "member_count": 4,
+    "policy": "balanced integrated tactical score with global threshold; panel thresholds not promoted"
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "unified_scoremax_te_panelweighted_precision_guarded",
+        "seed": 7,
+        "model_id": "unified_scoremax_te_panelweighted_precision_guarded__seed7",
+        "model_path": "models/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.json",
+        "weight": 1.0,
+        "selection_rank": 1
+      },
+      {
+        "candidate": "hidden_proxy_guard_scoremax_d5_l236",
+        "seed": 7,
+        "model_id": "hidden_proxy_guard_scoremax_d5_l236__seed7",
+        "model_path": "models/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.json",
+        "weight": 1.0,
+        "selection_rank": 2
+      },
+      {
+        "candidate": "unified_scoremax_te_panelweighted_native_nan",
+        "seed": 7,
+        "model_id": "unified_scoremax_te_panelweighted_native_nan__seed7",
+        "model_path": "models/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.json",
+        "weight": 1.0,
+        "selection_rank": 3
+      },
+      {
+        "candidate": "hidden_proxy_guard_scoremax_d5_l236_native_nan",
+        "seed": 7,
+        "model_id": "hidden_proxy_guard_scoremax_d5_l236_native_nan__seed7",
+        "model_path": "models/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.cbm",
+        "schema_path": "schemas/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.json",
+        "weight": 1.0,
+        "selection_rank": 4
+      }
+    ]
+  },
+  "panel_ensembles": {
+    "KANSER": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236__seed7",
+          "model_path": "models/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 2
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_native_nan",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_native_nan__seed7",
+          "model_path": "models/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 3
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_precision_guarded",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_precision_guarded__seed7",
+          "model_path": "models/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        },
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236_native_nan",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236_native_nan__seed7",
+          "model_path": "models/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 4
+        }
+      ]
+    },
+    "PAH": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236__seed7",
+          "model_path": "models/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 2
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_native_nan",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_native_nan__seed7",
+          "model_path": "models/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 3
+        },
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236_native_nan",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236_native_nan__seed7",
+          "model_path": "models/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 4
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_precision_guarded",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_precision_guarded__seed7",
+          "model_path": "models/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    },
+    "CFTR": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236__seed7",
+          "model_path": "models/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_1_hidden_proxy_guard_scoremax_d5_l236_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 2
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_precision_guarded",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_precision_guarded__seed7",
+          "model_path": "models/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_0_unified_scoremax_te_panelweighted_precision_guarded_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        },
+        {
+          "candidate": "unified_scoremax_te_panelweighted_native_nan",
+          "seed": 7,
+          "model_id": "unified_scoremax_te_panelweighted_native_nan__seed7",
+          "model_path": "models/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_2_unified_scoremax_te_panelweighted_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 3
+        },
+        {
+          "candidate": "hidden_proxy_guard_scoremax_d5_l236_native_nan",
+          "seed": 7,
+          "model_id": "hidden_proxy_guard_scoremax_d5_l236_native_nan__seed7",
+          "model_path": "models/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.cbm",
+          "schema_path": "schemas/ensemble_model_3_hidden_proxy_guard_scoremax_d5_l236_native_nan_seed7.json",
+          "weight": 1.0,
+          "selection_rank": 4
+        }
+      ]
+    }
+  },
+  "threshold_policy": {
+    "primary_threshold": 0.5,
+    "global_threshold": 0.71,
+    "mcc_threshold": 0.71,
+    "panel_thresholds": {
+      "MASTER": 0.71,
+      "KANSER": 0.71,
+      "PAH": 0.71,
+      "CFTR": 0.71
+    },
+    "threshold_sources": {
+      "global_threshold": "integrated tactical official_like_master f1_tuned median",
+      "mcc_threshold": "integrated tactical official_like_master mcc_tuned median",
+      "panel_thresholds": "not promoted; global threshold reused for panels"
+    }
+  }
+}

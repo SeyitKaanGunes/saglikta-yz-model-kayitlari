@@ -1,0 +1,18 @@
+{
+  "run_name": "guarded_router_final_candidate",
+  "owner": "Tunahan",
+  "created_at": "2026-06-04 22:43 Europe/Istanbul",
+  "priority": "F1 first, MCC second",
+  "base_router_manifest": "outputs/panel_router_score_optimizer_with_exports/manifests/predict_teknofest_panel_router_manifest.json",
+  "guard_manifest": "outputs/router_signature_guard_probe/manifests/master_signature_guard_manifest.json",
+  "guarded_panel": "MASTER",
+  "guard_name": "extratrees_guard",
+  "official_like_macro_f1_before": 0.8275301635499004,
+  "official_like_macro_mcc_before": 0.7300376261074363,
+  "official_like_macro_f1_after": 0.83603,
+  "official_like_macro_mcc_after": 0.740367,
+  "multiseed_master_mean_delta_f1": 0.017871,
+  "multiseed_master_mean_delta_mcc": 0.027828,
+  "deploy_smoke_panels": ["MASTER", "KANSER", "PAH", "CFTR"],
+  "decision": "Guarded router is the current strongest deployable challenger; keep current unguarded router as fallback until final submission choice."
+}

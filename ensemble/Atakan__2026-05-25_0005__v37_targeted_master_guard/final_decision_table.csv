@@ -1,0 +1,3 @@
+candidate,base_model,stage,scope,weighted_f1,weighted_mcc,weighted_precision,weighted_recall,decision,notes
+v37_targeted_master_guard,integrated_correlation_pruned_probability_ensemble,lockbox,ALL,0.540615,0.454711,0.4591,0.660003,current_best_guard_challenger,UMAP assisted targeted precision guard for official_like MASTER positives
+integrated_baseline,integrated_correlation_pruned_probability_ensemble,lockbox,ALL,0.533605,0.446525,0.446318,0.665956,baseline,Tunahan integrated ensemble baseline

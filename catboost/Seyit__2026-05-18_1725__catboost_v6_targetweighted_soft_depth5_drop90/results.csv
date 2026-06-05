@@ -1,0 +1,5 @@
+metric,value,notes
+local_score,not_available,"Imported artifact did not include a separate results table."
+model_file,models/catboost_v6_targetweighted_soft_depth5_drop90.cbm,"CatBoost model artifact is present."
+metadata_file,models/metadata.json,"Parameters, feature list and thresholds are preserved."
+

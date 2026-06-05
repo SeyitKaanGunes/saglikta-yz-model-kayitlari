@@ -1,0 +1,44 @@
+{
+  "archive_created_at": "2026-05-18_1650",
+  "owner": "Tunahan",
+  "source_workspace": "/Users/ytuna/Desktop/SYZ",
+  "best_main_candidate": {
+    "name": "integrated_correlation_pruned_probability_ensemble",
+    "type": "probability_ensemble",
+    "member_count": 40,
+    "global_threshold": 0.7,
+    "proxy": 0.859967,
+    "official_like_f1": 0.664047,
+    "official_like_mcc": 0.549281,
+    "official_like_precision": 0.625926,
+    "kanser_f1": 0.810811,
+    "pah_f1": 0.825806,
+    "cftr_f1": 0.848485
+  },
+  "best_proxy_single": {
+    "name": "hidden_proxy_guard_scoremax_d5_l236_density_ratio_clip20",
+    "type": "catboost_single",
+    "seed": 7,
+    "training_pool": "density_ratio_clip20",
+    "proxy": 0.86971,
+    "official_like_f1": 0.60396,
+    "official_like_mcc": 0.536587,
+    "official_like_precision": 0.512605,
+    "kanser_f1": 0.818182,
+    "pah_f1": 0.812903,
+    "cftr_f1": 0.909091
+  },
+  "best_robust_single": {
+    "name": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_precision_guarded",
+    "type": "catboost_single",
+    "seed": 7,
+    "training_pool": "official_hardened_all_labeled",
+    "proxy": 0.865454,
+    "official_like_f1": 0.625,
+    "official_like_mcc": 0.560049,
+    "official_like_precision": 0.550459,
+    "kanser_f1": 0.803571,
+    "pah_f1": 0.831169,
+    "cftr_f1": 0.875
+  }
+}

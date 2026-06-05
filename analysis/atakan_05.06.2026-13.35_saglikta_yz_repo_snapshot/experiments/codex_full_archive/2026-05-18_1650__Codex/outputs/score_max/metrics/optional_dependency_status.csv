@@ -1,0 +1,5 @@
+package,available,role
+lightgbm,False,optional diversity/search dependency
+xgboost,False,optional diversity/search dependency
+optuna,False,optional diversity/search dependency
+scipy,True,optional diversity/search dependency

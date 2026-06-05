@@ -1,0 +1,4 @@
+source,model_name,feature_count,categorical_count,uses_panel_feature,uses_variant_id_feature,uses_label_feature,drop_missing_threshold,master_threshold,kanser_threshold,pah_threshold,cftr_threshold,license_status
+external/saglikta-yz/run2_final/models/metadata.json,catboost_v2_drop90,356,13,True,False,False,0.9,0.595,0.7,0.5,0.525,missing_license_reference_only
+external/saglikta-yz/run3_final/models/metadata.json,catboost_v3_sqrtbalanced_drop90,356,13,True,False,False,0.9,0.735,0.785,0.645,0.69,missing_license_reference_only
+external/saglikta-yz/run6_final/models/metadata.json,catboost_v6_targetweighted_soft_depth5_drop90,356,13,True,False,False,0.9,0.61,0.725,0.555,0.545,missing_license_reference_only

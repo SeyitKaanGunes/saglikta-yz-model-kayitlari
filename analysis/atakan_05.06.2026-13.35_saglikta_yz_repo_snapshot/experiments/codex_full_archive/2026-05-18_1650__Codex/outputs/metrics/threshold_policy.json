@@ -1,0 +1,8 @@
+{
+  "final_tuned_threshold": 0.335,
+  "primary_threshold": 0.5,
+  "intended_use": "default 0.5 for primary reporting, tuned threshold for high-recall analysis",
+  "source": "median MASTER validation F1-optimal threshold",
+  "benchmark_repeats": 10,
+  "threshold_step": 0.01
+}

@@ -1,0 +1,26 @@
+{
+  "owner": "Tunahan / Codex",
+  "run_name": "pah_f1_mcc_blend_probe_fast",
+  "selection_priority": "F1 first, MCC second",
+  "validation_scope": "PAH panel_no_overlap",
+  "base_pah_model_id": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen",
+  "accepted_partner_model_id": "random_10_zero_plus_missing_flags_master_only_d5__seed19__final",
+  "ensemble_mode": "rank_average",
+  "base_weight": 0.5,
+  "partner_weight": 0.5,
+  "pah_threshold": 0.31,
+  "minimum_pah_recall_floor": 0.9,
+  "decision_rule": "accept only if deployable artifact exists and F1, MCC, and recall-floor guardrail pass",
+  "base_validation": {
+    "f1": 0.861111,
+    "mcc": 0.647386,
+    "precision": 0.815789,
+    "recall": 0.911765
+  },
+  "blend_validation": {
+    "f1": 0.866667,
+    "mcc": 0.656128,
+    "precision": 0.792683,
+    "recall": 0.955882
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "owner": "Tunahan",
+  "run_time": "2026-06-04_1338",
+  "run_name": "f1_mcc_prior_search",
+  "model_family": "Ensemble / panel router",
+  "primary_objective": {
+    "macro_f1": 0.35,
+    "macro_mcc": 0.30,
+    "master_f1_mcc": 0.15,
+    "pah_f1_mcc": 0.10,
+    "macro_precision": 0.10,
+    "panel_f1_mcc_formula": "0.55 * F1 + 0.45 * MCC"
+  },
+  "official_like_ratios": {
+    "MASTER": {
+      "positive": 500,
+      "benign": 3000
+    },
+    "KANSER": {
+      "positive": 100,
+      "benign": 500
+    },
+    "PAH": {
+      "positive": 100,
+      "benign": 250
+    },
+    "CFTR": {
+      "positive": 20,
+      "benign": 100
+    }
+  },
+  "seeds": [
+    7,
+    42,
+    202,
+    404
+  ],
+  "threshold_grid": "0.05-0.95",
+  "guardrails": {
+    "master_precision_min_for_main": 0.55,
+    "master_precision_target": 0.58,
+    "pah_recall_min": 0.90,
+    "kanser_f1_min": 0.80,
+    "cftr_f1_min": 0.85,
+    "macro_mcc_baseline": 0.7300376261074363
+  },
+  "baseline_deployable_router": {
+    "macro_f1": 0.8275301635499004,
+    "macro_mcc": 0.7300376261074363,
+    "master_mcc": 0.5870908553082017,
+    "pah_mcc": 0.6473856718448013
+  },
+  "final_decision": "new search did not beat exported deployable panel-router; final manifest keeps exported router"
+}

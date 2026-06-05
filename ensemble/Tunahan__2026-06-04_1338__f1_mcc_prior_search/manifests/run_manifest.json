@@ -1,0 +1,18 @@
+{
+  "candidate_count": 17,
+  "seeds": [
+    7,
+    42,
+    202,
+    404
+  ],
+  "primary_objective": "0.35*macro_f1 + 0.30*macro_mcc + 0.15*MASTER_f1_mcc + 0.10*PAH_f1_mcc + 0.10*macro_precision",
+  "baseline_exported_router": {
+    "macro_f1": 0.8275301635499004,
+    "macro_mcc": 0.7300376261074363,
+    "master_mcc": 0.5870908553082017,
+    "pah_mcc": 0.6473856718448013
+  },
+  "final_manifest": "/Users/ytuna/Desktop/SYZ/outputs/f1_mcc_prior_search/manifests/final_f1_mcc_router_manifest.json",
+  "fallback": true
+}

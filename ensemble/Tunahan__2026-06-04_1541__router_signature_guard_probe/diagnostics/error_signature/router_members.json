@@ -1,0 +1,14 @@
+{
+  "MASTER": {
+    "candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10",
+    "model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final",
+    "threshold": 0.775,
+    "split_name": "official_like_master"
+  },
+  "PAH": {
+    "candidate": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4",
+    "model_id": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen",
+    "threshold": 0.875,
+    "split_name": "panel_no_overlap"
+  }
+}

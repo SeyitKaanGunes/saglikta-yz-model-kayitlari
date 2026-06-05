@@ -1,0 +1,17 @@
+{
+  "primary_threshold": 0.5,
+  "global_threshold": 0.585,
+  "mcc_threshold": 0.585,
+  "panel_thresholds": {
+    "MASTER": 0.585,
+    "KANSER": 0.595,
+    "PAH": 0.5,
+    "CFTR": 0.525
+  },
+  "threshold_sources": {
+    "global_threshold": "MASTER official_like_master f1_tuned median",
+    "mcc_threshold": "MASTER official_like_master mcc_tuned median",
+    "panel_thresholds": "same-panel official_like_panels f1_tuned median; panel_no_overlap oracle labels are not used for final thresholds"
+  },
+  "oracle_threshold_note": "Rows named panel_f1_oracle and panel_mcc_oracle are diagnostic ablations only."
+}

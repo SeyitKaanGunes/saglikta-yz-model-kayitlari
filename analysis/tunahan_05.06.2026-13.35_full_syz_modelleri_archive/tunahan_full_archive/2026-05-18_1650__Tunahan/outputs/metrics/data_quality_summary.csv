@@ -1,0 +1,5 @@
+dataset,source_file,rows,columns,feature_columns,label_0,label_1,missing_feature_cells,missing_feature_rate,duplicate_variant_id_rows,duplicate_variant_id_groups,duplicate_full_rows
+MASTER,/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_MASTER.csv,2931,353,351,782,2149,568464,0.5525607490807082,0,0,0
+KANSER,/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_KANSER.csv,388,353,351,120,268,78309,0.5750066085117631,0,0,0
+PAH,/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_PAH.csv,372,353,351,62,310,71301,0.5460665380020219,0,0,0
+CFTR,/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_CFTR.csv,111,353,351,21,90,11864,0.3045096378429712,0,0,0

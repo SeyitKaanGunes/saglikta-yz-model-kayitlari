@@ -1,0 +1,92 @@
+{
+  "base_dir": "..",
+  "selection_summary": {
+    "selected_candidate": "deployable_panel_router_hidden_stress_best",
+    "selected_model_type": "PanelRouterSingleMemberEnsembles",
+    "selection_reason": "best guardrail-passing deployable panel candidates from hidden-stress scoreboards",
+    "package_mode": "MASTER global fallback plus panel-specific one-member ensembles",
+    "member_count": 4,
+    "pah_blend_probe": "PAH rank/probability blend selected with F1-first MCC objective.",
+    "pah_blend_partner": "random_10_zero_plus_missing_flags_master_only_d5__seed19__final"
+  },
+  "global_ensemble": {
+    "mode": "average",
+    "members": [
+      {
+        "candidate": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10",
+        "seed": 404,
+        "model_id": "hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final",
+        "model_path": "models/GLOBAL_1_hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final.cbm",
+        "schema_path": "schemas/GLOBAL_1_hidden_random_29_panel_feature_plus_te_panel_weighted_all_labeled_d5_advprune_top10__seed404__final.json",
+        "weight": 1.0,
+        "selection_rank": 1
+      }
+    ]
+  },
+  "panel_ensembles": {
+    "KANSER": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "mcc_pah_recall_safe_friend_d5",
+          "seed": 13,
+          "model_id": "mcc_pah_recall_safe_friend_d5__seed13__specialist",
+          "model_path": "models/KANSER_1_mcc_pah_recall_safe_friend_d5__seed13__specialist.cbm",
+          "schema_path": "schemas/KANSER_1_mcc_pah_recall_safe_friend_d5__seed13__specialist.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    },
+    "PAH": {
+      "mode": "rank_average",
+      "members": [
+        {
+          "candidate": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4",
+          "seed": 42,
+          "model_id": "hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen",
+          "model_path": "models/PAH_1_hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen.cbm",
+          "schema_path": "schemas/PAH_1_hidden_random_31_panel_feature_plus_te_official_hardened_all_labeled_d4__seed42__screen.json",
+          "weight": 0.5,
+          "selection_rank": 1
+        },
+        {
+          "candidate": "random_10_zero_plus_missing_flags_master_only_d5",
+          "seed": 19,
+          "model_id": "random_10_zero_plus_missing_flags_master_only_d5__seed19__final",
+          "model_path": "models/PAH_2_random_10_zero_plus_missing_flags_master_only_d5__seed19__final.cbm",
+          "schema_path": "schemas/PAH_2_random_10_zero_plus_missing_flags_master_only_d5__seed19__final.json",
+          "weight": 0.5,
+          "selection_rank": 2,
+          "source_manifest": "/Users/ytuna/Desktop/SYZ/outputs/score_max/ensemble_manifest.json"
+        }
+      ]
+    },
+    "CFTR": {
+      "mode": "average",
+      "members": [
+        {
+          "candidate": "hidden_anchor_scoremax_balanced_d5_precision_guarded",
+          "seed": 13,
+          "model_id": "hidden_anchor_scoremax_balanced_d5_precision_guarded__seed13__final",
+          "model_path": "models/CFTR_1_hidden_anchor_scoremax_balanced_d5_precision_guarded__seed13__final.cbm",
+          "schema_path": "schemas/CFTR_1_hidden_anchor_scoremax_balanced_d5_precision_guarded__seed13__final.json",
+          "weight": 1.0,
+          "selection_rank": 1
+        }
+      ]
+    }
+  },
+  "threshold_policy": {
+    "primary_threshold": 0.775,
+    "global_threshold": 0.775,
+    "mcc_threshold": 0.775,
+    "panel_thresholds": {
+      "MASTER": 0.775,
+      "PAH": 0.31,
+      "KANSER": 0.84,
+      "CFTR": 0.68
+    },
+    "threshold_source": "PAH panel_no_overlap F1-first MCC blend probe"
+  }
+}

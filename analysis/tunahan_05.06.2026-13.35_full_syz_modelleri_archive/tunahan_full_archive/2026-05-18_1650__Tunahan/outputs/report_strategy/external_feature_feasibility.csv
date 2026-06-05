@@ -1,0 +1,7 @@
+external_feature_need,available,matched_columns,decision
+gene_symbol,False,,not_feasible_with_current_anonymized_csv
+genomic_coordinate,False,,not_feasible_with_current_anonymized_csv
+allele_change,False,,not_feasible_with_current_anonymized_csv
+protein_or_hgvs,False,,not_feasible_with_current_anonymized_csv
+known_external_scores,False,,not_feasible_with_current_anonymized_csv
+anonymous_feature_matrix,True,"Variant_ID, AL_1, AL_2, AL_3, AL_4, AL_5, AL_6, AL_7, AL_8, AL_9, AL_10, AL_11 ...",use_competition_matrix_only; no variant-coordinate join

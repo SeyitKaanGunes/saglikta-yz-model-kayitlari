@@ -1,0 +1,58 @@
+[
+  {
+    "dataset": "MASTER",
+    "source_file": "/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_MASTER.csv",
+    "rows": 2931,
+    "columns": 353,
+    "feature_columns": 351,
+    "label_0": 782,
+    "label_1": 2149,
+    "missing_feature_cells": 568464,
+    "missing_feature_rate": 0.5525607490807082,
+    "duplicate_variant_id_rows": 0,
+    "duplicate_variant_id_groups": 0,
+    "duplicate_full_rows": 0
+  },
+  {
+    "dataset": "KANSER",
+    "source_file": "/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_KANSER.csv",
+    "rows": 388,
+    "columns": 353,
+    "feature_columns": 351,
+    "label_0": 120,
+    "label_1": 268,
+    "missing_feature_cells": 78309,
+    "missing_feature_rate": 0.5750066085117631,
+    "duplicate_variant_id_rows": 0,
+    "duplicate_variant_id_groups": 0,
+    "duplicate_full_rows": 0
+  },
+  {
+    "dataset": "PAH",
+    "source_file": "/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_PAH.csv",
+    "rows": 372,
+    "columns": 353,
+    "feature_columns": 351,
+    "label_0": 62,
+    "label_1": 310,
+    "missing_feature_cells": 71301,
+    "missing_feature_rate": 0.5460665380020219,
+    "duplicate_variant_id_rows": 0,
+    "duplicate_variant_id_groups": 0,
+    "duplicate_full_rows": 0
+  },
+  {
+    "dataset": "CFTR",
+    "source_file": "/Users/ytuna/Desktop/SYZ/EĞİTİM (TRAIN) SETLERİ/YARISMA_TRAIN_CFTR.csv",
+    "rows": 111,
+    "columns": 353,
+    "feature_columns": 351,
+    "label_0": 21,
+    "label_1": 90,
+    "missing_feature_cells": 11864,
+    "missing_feature_rate": 0.3045096378429712,
+    "duplicate_variant_id_rows": 0,
+    "duplicate_variant_id_groups": 0,
+    "duplicate_full_rows": 0
+  }
+]

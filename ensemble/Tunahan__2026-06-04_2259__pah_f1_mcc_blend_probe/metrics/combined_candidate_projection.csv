@@ -1,0 +1,5 @@
+scenario,macro_f1,macro_mcc,master_f1,master_mcc,pah_f1,pah_mcc,note
+current_router,0.82753,0.730038,0.648352,0.587091,0.861111,0.647386,base deployable panel router
+master_guarded_router,0.83603,0.740367,0.682353,0.62841,0.861111,0.647386,MASTER ExtraTrees guard only
+pah_blend_router,0.828919,0.7322234999999999,0.648352,0.587091,0.866667,0.656128,PAH rank-average blend only
+master_guard_plus_pah_blend,0.837419,0.7425525,0.682353,0.62841,0.866667,0.656128,recommended challenger: MASTER guard call plus PAH blend manifest
