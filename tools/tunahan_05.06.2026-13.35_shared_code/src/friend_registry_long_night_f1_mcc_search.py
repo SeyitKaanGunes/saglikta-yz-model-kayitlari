@@ -630,6 +630,8 @@ def make_report(
         "- `metrics/hidden_stress_crosscheck.csv`",
         "- `metrics/final_decision_table.csv`",
         "- `manifests/final_friend_registry_router.json`",
+        "- `predictions/selected_candidate_all_oof_predictions.csv`",
+        "- `predictions/selected_candidate_dev_predictions.csv`",
         "- `predictions/selected_candidate_frozen_holdout_predictions.csv`",
         "",
         "## Inventory",
@@ -1015,6 +1017,12 @@ def main() -> None:
         selected_thresholds,
     )
     if selected_long is not None:
+        selected_long.to_csv(
+            output_dir / "predictions/selected_candidate_all_oof_predictions.csv", index=False
+        )
+        selected_long[selected_long["split"] == "dev"].to_csv(
+            output_dir / "predictions/selected_candidate_dev_predictions.csv", index=False
+        )
         selected_long[selected_long["split"] == "holdout"].to_csv(
             output_dir / "predictions/selected_candidate_frozen_holdout_predictions.csv", index=False
         )

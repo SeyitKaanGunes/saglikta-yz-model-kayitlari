@@ -1,6 +1,6 @@
 {
   "run_type": "friend_registry_long_night_f1_mcc_search",
-  "created_at_local": "2026-06-05T14:21:43",
+  "created_at_local": "2026-06-05T14:30:55",
   "baseline_context": {
     "baseline_candidate": "ensemble/alperen_05.06.2026-00.58_registry_stack_fn0",
     "baseline_macro_f1_prior_80": 0.9380201129385286,
