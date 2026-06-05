@@ -1,0 +1,34 @@
+{
+  "run_type": "registry_panel_mix_search",
+  "baseline_run": "ensemble\\alperen_04.06.2026-20.41_error_region_conditional_combo",
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "topn_per_panel": 35,
+  "min_pooled_f1_drop": 0.001,
+  "min_macro_f1_drop": 0.001,
+  "include_analysis": true,
+  "source_file_count": 58,
+  "usable_source_count": 58,
+  "candidate_score_count": 696,
+  "objectives": [
+    "score_first",
+    "balanced",
+    "mcc_first"
+  ],
+  "selected_objective": "score_first",
+  "selected_objective_metrics": {
+    "objective": "score_first",
+    "objective_score": 1.024590279330301,
+    "pooled_f1_prior_80_delta": 9.756155337903305e-05,
+    "pooled_mcc_prior_80_delta": -0.0006279584567698837,
+    "macro_f1_prior_80_delta": -0.0003012104223260037,
+    "macro_mcc_prior_80_delta": -0.0033653589730158195,
+    "fp_delta": 4,
+    "fn_delta": -3,
+    "selection_key": -0.0011638977782550961
+  }
+}

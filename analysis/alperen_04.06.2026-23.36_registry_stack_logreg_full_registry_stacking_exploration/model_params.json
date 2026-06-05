@@ -1,0 +1,19 @@
+{
+  "run_type": "registry_stacking_exploration",
+  "reference_run": "ensemble\\alperen_04.06.2026-22.25_second_order_kanser_overlay",
+  "source_file_count": 109,
+  "config_count_per_panel": 56,
+  "max_configs_per_panel": 0,
+  "models": [
+    "logreg"
+  ],
+  "include_analysis": true,
+  "include_profile_features": true,
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "random_state": 42
+}

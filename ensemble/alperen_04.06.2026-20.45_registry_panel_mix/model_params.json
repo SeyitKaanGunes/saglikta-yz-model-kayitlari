@@ -1,0 +1,19 @@
+{
+  "run_type": "registry_panel_mix_diagnostic",
+  "status": "diagnostic_only_not_promoted",
+  "primary_prior": 0.8,
+  "panels": [
+    "cftr",
+    "kanser",
+    "master",
+    "pah"
+  ],
+  "strategies": [
+    "best_f1_prior",
+    "best_mcc_prior",
+    "balanced_guarded"
+  ],
+  "input_artifact": "registry_candidate_scores.csv",
+  "decision": "superseded_by_later_error_region_and_registry_stacking_runs",
+  "notes": "Panel-wise registry source scoring run. Kept for audit only; not a promoted model."
+}

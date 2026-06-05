@@ -1,0 +1,20 @@
+{
+  "run_type": "error_region_plus_conditional_threshold_combo",
+  "reference_run": "ensemble\\alperen_04.06.2026-19.57_master_constrained",
+  "master_component": "ensemble\\alperen_04.06.2026-20.27_master_error_region_balanced",
+  "pah_component": "analysis\\alperen_04.06.2026-20.41_conditional_thresholds",
+  "locked_panels": [
+    "cftr",
+    "kanser"
+  ],
+  "changed_panels": [
+    "master",
+    "pah"
+  ],
+  "decision": "balanced exploratory combo; improves pooled and macro MCC/F1@80 with total FN reduction and modest FP increase",
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ]
+}

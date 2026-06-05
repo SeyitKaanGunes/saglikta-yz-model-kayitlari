@@ -1,0 +1,2 @@
+scope,status,primary_artifact,decision
+all_panels,diagnostic_only_not_promoted,registry_candidate_scores.csv,superseded_by_later_guarded_overlay_and_registry_stacking_runs

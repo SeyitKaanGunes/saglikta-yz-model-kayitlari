@@ -1,0 +1,241 @@
+{
+  "run_type": "error_region_exploration",
+  "reference_run": "ensemble\\alperen_04.06.2026-21.45_fine_overlay_mcc",
+  "panels": [
+    "kanser",
+    "master"
+  ],
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "seed": 42,
+  "top_k": 200,
+  "blend_weights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+  ],
+  "risk_weights": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "overlay_weights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "overlay_bands": [
+    [
+      0.4,
+      0.6
+    ],
+    [
+      0.41,
+      0.59
+    ],
+    [
+      0.42,
+      0.58
+    ],
+    [
+      0.43,
+      0.57
+    ],
+    [
+      0.44,
+      0.56
+    ],
+    [
+      0.45,
+      0.55
+    ],
+    [
+      0.46,
+      0.54
+    ],
+    [
+      0.47,
+      0.53
+    ]
+  ],
+  "model_specs": [
+    {
+      "name": "logistic_profile_label",
+      "model_type": "logistic",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "hgb_profile_label",
+      "model_type": "hgb",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "extra_profile_label",
+      "model_type": "extra_trees",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "rf_profile_label",
+      "model_type": "random_forest",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "logistic_label_top80",
+      "model_type": "logistic",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 200
+    },
+    {
+      "name": "hgb_label_top80",
+      "model_type": "hgb",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 200
+    },
+    {
+      "name": "extra_label_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 200
+    },
+    {
+      "name": "extra_error_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 200
+    },
+    {
+      "name": "hgb_error_top80",
+      "model_type": "hgb",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 200
+    },
+    {
+      "name": "extra_fp_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 200
+    },
+    {
+      "name": "extra_fn_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 200
+    },
+    {
+      "name": "hgb_fp_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 200
+    },
+    {
+      "name": "hgb_fn_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 200
+    }
+  ],
+  "decisions": [
+    {
+      "panel": "kanser",
+      "recommendation": "promote_score_jump_candidate",
+      "selected_candidate": "overlay_0.43_0.57_0.90__hgb_error_top80",
+      "selected_method": "uncertainty_overlay",
+      "selected_source": "hgb_error_top80",
+      "specificity_alternative": "blend_0.35__hgb_error_top80",
+      "baseline_f1_prior_80": 0.9535552815454171,
+      "baseline_mcc_prior_80": 0.751511128759006,
+      "baseline_f1": 0.9288256227758007,
+      "baseline_mcc": 0.7539167831661692,
+      "baseline_specificity": 0.725,
+      "baseline_recall": 0.9738805970149254,
+      "baseline_fp": 33,
+      "baseline_fn": 7,
+      "selected_f1_prior_80": 0.956481905634448,
+      "selected_mcc_prior_80": 0.7692313134569845,
+      "selected_f1": 0.9338103756708408,
+      "selected_mcc": 0.7726674092862558,
+      "selected_specificity": 0.75,
+      "selected_recall": 0.9738805970149254,
+      "selected_fp": 30,
+      "selected_fn": 7,
+      "f1_prior_80_delta": 0.0029266240890308826,
+      "mcc_prior_80_delta": 0.017720184697978425,
+      "f1_delta": 0.004984752895040079,
+      "mcc_delta": 0.0187506261200866,
+      "specificity_delta": 0.025000000000000022,
+      "recall_delta": 0.0,
+      "fp_delta": -3,
+      "fn_delta": 0
+    },
+    {
+      "panel": "master",
+      "recommendation": "keep_reference",
+      "selected_candidate": "reference_current",
+      "selected_method": "reference",
+      "selected_source": "reference_current",
+      "specificity_alternative": "single__extra_profile_label",
+      "baseline_f1_prior_80": 0.9218174575430667,
+      "baseline_mcc_prior_80": 0.5724309105926642,
+      "baseline_f1": 0.9008209451963612,
+      "baseline_mcc": 0.5857161818954302,
+      "baseline_specificity": 0.5805626598465473,
+      "baseline_recall": 0.9446254071661238,
+      "baseline_fp": 328,
+      "baseline_fn": 119,
+      "selected_f1_prior_80": 0.9218174575430667,
+      "selected_mcc_prior_80": 0.5724309105926642,
+      "selected_f1": 0.9008209451963612,
+      "selected_mcc": 0.5857161818954302,
+      "selected_specificity": 0.5805626598465473,
+      "selected_recall": 0.9446254071661238,
+      "selected_fp": 328,
+      "selected_fn": 119,
+      "f1_prior_80_delta": 0.0,
+      "mcc_prior_80_delta": 0.0,
+      "f1_delta": 0.0,
+      "mcc_delta": 0.0,
+      "specificity_delta": 0.0,
+      "recall_delta": 0.0,
+      "fp_delta": 0,
+      "fn_delta": 0
+    }
+  ]
+}

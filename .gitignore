@@ -16,6 +16,11 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Large generated exploration intermediates
+analysis/**/exploration_threshold_frontier.csv
+analysis/**/ablation_threshold_frontier.csv
+logs/
+
 # Local environment
 .env
 .venv/

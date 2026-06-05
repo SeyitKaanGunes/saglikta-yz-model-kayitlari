@@ -24,6 +24,7 @@ from sklearn.metrics import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_RUN = ROOT / "ensemble" / "alperen_03.06.2026-20.40"
+SOURCE_THRESHOLD_COLUMNS = ["selected_threshold", "prior_aware_threshold", "best_mcc_threshold", "best_f1_threshold"]
 
 
 def parse_args() -> argparse.Namespace:
@@ -82,6 +83,18 @@ def threshold_grid(y_prob: np.ndarray, extra_thresholds: list[float] | None = No
     fixed = np.array([0.0, 0.01, 0.02, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.0])
     extra = np.array(extra_thresholds or [], dtype=float)
     return np.unique(np.clip(np.concatenate([fixed, unique, midpoints, quantiles, extra]), 0.0, 1.0))
+
+
+def normalize_source_threshold(predictions: pd.DataFrame, predictions_path: Path) -> tuple[pd.DataFrame, str]:
+    for col in SOURCE_THRESHOLD_COLUMNS:
+        if col in predictions.columns:
+            out = predictions.copy()
+            out["selected_threshold"] = out[col].astype(float)
+            return out, col
+    raise ValueError(
+        f"Missing usable source threshold column in {predictions_path}: "
+        f"expected one of {SOURCE_THRESHOLD_COLUMNS}"
+    )
 
 
 def confusion_counts(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, int]:
@@ -520,7 +533,12 @@ def main() -> None:
         if not 0.0 < prior < 1.0:
             raise ValueError(f"Prior must be between 0 and 1: {prior}")
 
-    predictions = pd.read_csv(predictions_path)
+    predictions_raw = pd.read_csv(predictions_path)
+    required = {"dataset", "y_true", "blend_y_prob"}
+    missing = required.difference(predictions_raw.columns)
+    if missing:
+        raise ValueError(f"Missing required columns in {predictions_path}: {sorted(missing)}")
+    predictions, source_threshold_column = normalize_source_threshold(predictions_raw, predictions_path)
     required = {"dataset", "y_true", "blend_y_prob", "selected_threshold"}
     missing = required.difference(predictions.columns)
     if missing:
@@ -559,6 +577,7 @@ def main() -> None:
         "run_type": "prior_aware_threshold_selection",
         "source_run": str(source_run.relative_to(ROOT)),
         "source_predictions": str(predictions_path.relative_to(ROOT)),
+        "source_threshold_column": source_threshold_column,
         "primary_metric": "positive_class_f1",
         "primary_prior": args.primary_prior,
         "scenario_priors": priors,

@@ -1,0 +1,5 @@
+panel,recommendation,selected_candidate_id,selected_candidate,selected_method,threshold,f1_prior_80_delta,mcc_prior_80_delta,f1_delta,mcc_delta,specificity_delta,fp_delta,fn_delta,decision_score
+cftr,keep_reference,reference_current,reference_current,reference,0.5213686717373397,0.0,0.0,0.0,0.0,0.0,0,0,0.0
+kanser,promote_registry_stacking_candidate,logreg__raw__none__C-0.01_random_state-42__overlay_0.40_0.60_0.25,logreg__raw__none__C-0.01_random_state-42__overlay_0.40_0.60_0.25,uncertainty_overlay,0.3910466654611592,0.0009795375888831392,0.005868221508194438,0.0016734952969011951,0.006236655595008855,0.008333333333333304,-1,0,0.003279926299265079
+master,promote_registry_stacking_candidate,logreg__raw__none__C-0.03_random_state-42__overlay_0.35_0.65_1.00,logreg__raw__none__C-0.03_random_state-42__overlay_0.35_0.65_1.00,uncertainty_overlay,0.3334836030138377,0.00014381402601670867,0.0010242578766120891,0.0001999158777621357,0.0010389115349042077,0.0012787723785165905,-1,0,0.00052775573302139
+pah,keep_reference,reference_current,reference_current,reference,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0.0

@@ -28,15 +28,43 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 
 ## Güncel Ana Adaylar
 
-- Dengeli genel aday: `ensemble/alperen_04.06.2026-19.57_master_constrained`
+- Güncel ana aday: `ensemble/alperen_05.06.2026-00.58_registry_stack_fn0`
+- MCC/specificity dengeli registry-stacking alternatifi: `ensemble/alperen_05.06.2026-00.02_registry_stack_fn2`
+- MCC/specificity-heavy registry-stacking alternatifi: `analysis/alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
+- Önceki ana aday: `ensemble/alperen_04.06.2026-22.25_second_order_kanser_overlay`
+- Önceki fine overlay adayı: `ensemble/alperen_04.06.2026-21.45_fine_overlay_mcc`
+- MCC/specificity önceki ana aday: `ensemble/alperen_04.06.2026-21.26_error_region_mcc_specificity`
+- FN-safe score-balanced alternatif: `ensemble/alperen_04.06.2026-20.41_error_region_conditional_combo`
+- Specificity-first dengeli aday: `ensemble/alperen_04.06.2026-19.57_master_constrained`
+- MASTER score-balanced exploration adayı: `ensemble/alperen_04.06.2026-20.27_master_error_region_balanced`
+- PAH conditional-threshold exploration: `analysis/alperen_04.06.2026-20.41_conditional_thresholds`
 - Dengeli genel referans: `ensemble/seyitkaangunes_03.06.2026-22.00`
 - Score-first yedek: `ensemble/alperen_03.06.2026-20.40`
 - PAH recall-safe referans: `ensemble/alperen_03.06.2026-21.35`
 - PAH specificity-heavy alternatif: `ensemble/alperen_03.06.2026-22.45`
 - PAH FN-guarded karar koşusu: `ensemble/alperen_04.06.2026-16.01_pah_fn_guarded`
+- Error-region exploration suite: `analysis/alperen_04.06.2026-20.27_error_region_exploration`
 - Preprocessing ablation suite: `analysis/alperen_04.06.2026-16.50_preprocessing_ablation`
 
 `04.06.2026-19.57_master_constrained`, `22.00` üstünde yalnız MASTER panelini değiştirir. CFTR, KANSER ve PAH tahminleri kilitli kalır. Seçilen uncertain-band overlay adayı MASTER FP'yi `357 -> 334` indirir; MASTER MCC@80 `0.554198 -> 0.562104`, specificity `0.543478 -> 0.572890` olur. MASTER F1@80 `0.920351 -> 0.919976` ile pratikte sabit kalır; FN `108 -> 123` artar. Karar: dengeli genel aday olarak promote edilir.
+
+`05.06.2026-00.58_registry_stack_fn0`, `22.25_second_order_kanser_overlay` üstünde fold-safe logistic registry-stacking düzeltmeleri kullanır. Kaynak havuzu `109` registry prediction dosyasıdır; panel başına `56` logistic meta config denenmiştir. CFTR ve PAH kilitli kalır; KANSER ve MASTER için seçilen adaylarda panel bazlı `FN_delta <= 0` guardrail uygulanır. `22.25`e göre pooled F1@80 `+0.000803`, pooled MCC@80 `+0.005582`, specificity `+0.007107` artar; FP `-7`, FN `0` olur. Yanlış negatif artırmadan F1/MCC/specificity birlikte iyileştiği için güncel ana adaydır.
+
+`05.06.2026-00.02_registry_stack_fn2`, `22.25_second_order_kanser_overlay` üstünde daha esnek `FN_delta <= 2` guardrail ile KANSER, MASTER ve PAH düzeltmeleri seçer. `22.25`e göre pooled F1@80 `+0.000707`, pooled MCC@80 `+0.006263`, specificity `+0.011168` artar; FP `-11`, FN `+3` olur. Final skoru specificity/MCC tarafını daha fazla ödüllendirirse dengeli alternatif olarak saklanır.
+
+`04.06.2026-23.36_registry_stack_logreg_full` analizi daha agresif MCC/specificity-heavy alternatiftir. `22.25`e göre pooled MCC@80 `+0.008471`, specificity `+0.020305`, FP `-20` verir; ancak FN `+9` olduğu için default yapılmadı.
+
+`04.06.2026-22.25_second_order_kanser_overlay`, `21.45_fine_overlay_mcc` üstünde yalnız KANSER paneline ikinci-derece fold-safe uncertainty overlay uygular; CFTR, MASTER ve PAH değişmez. `21.45`e göre KANSER F1@80 `+0.002927`, MCC@80 `+0.017720`, specificity `+0.025000` artar; KANSER FP `-3`, FN `0` olur. Pooled F1@80 `+0.000344`, pooled MCC@80 `+0.002399`, specificity `+0.003046` artar; toplam FP `-3`, FN `0` olur. Bu aday `00.02` öncesi ana aday olarak korunur.
+
+`04.06.2026-21.45_fine_overlay_mcc`, `20.41_error_region_conditional_combo` üstünde KANSER ve MASTER için daha ince uncertainty-overlay grid'i kullanır; CFTR ve PAH değişmez. `21.26_error_region_mcc_specificity` ile kıyaslandığında pooled F1@80 `+0.000327`, pooled MCC@80 `+0.000910`, macro F1@80 `+0.000736`, macro MCC@80 `+0.003580` artar; toplam FN `-3` azalır, FP `+2` artar. `19.57_master_constrained` ile kıyaslandığında pooled F1@80 `+0.002070`, pooled MCC@80 `+0.012224`, specificity `+0.010152`, FP `-10`, FN `-5` olur. Bu aday `22.25` öncesi en güçlü dengeli aday olarak korunur.
+
+`04.06.2026-21.26_error_region_mcc_specificity`, `20.41_error_region_conditional_combo` üstünde KANSER ve MASTER için error-region uncertainty overlay kullanır; CFTR değişmez, PAH pratikte `20.41` ile aynı kalır. `20.41`e göre pooled F1@80 `+0.000251`, pooled MCC@80 `+0.006743`, specificity `+0.020305` artar; FP `-20` azalır, FN `+11` artar. `19.57_master_constrained` ile kıyaslandığında pooled F1@80 `+0.001744`, pooled MCC@80 `+0.011314`, specificity `+0.012183`, FP `-12`, FN `-2` olur. Bu aday `21.45` öncesi en güçlü MCC/specificity adayı olarak korunur; yalnız FN minimizasyonu öncelikse `20.41` daha güvenli alternatiftir.
+
+`04.06.2026-20.41_error_region_conditional_combo`, `19.57_master_constrained` üstünde MASTER ve PAH panelini değiştirir; CFTR ve KANSER kilitli kalır. MASTER bileşeni error-region meta blend, PAH bileşeni fold-safe categorical-missingness conditional threshold kullanır. Pooled F1@80 `+0.001492`, pooled MCC@80 `+0.004572`, macro MCC@80 `+0.004519` artar; toplam FN `-13` azalır, FP `+8` artar. MASTER specificity düşüşü `-0.010230`, pooled specificity düşüşü `-0.008122` olduğu için bu aday score-balanced ana alternatif olarak tutulur; specificity-first seçimde `19.57_master_constrained` hâlâ daha güvenlidir.
+
+`04.06.2026-20.27_master_error_region_balanced`, `19.57_master_constrained` üstünde yalnız MASTER panelini değiştirir. Fold-safe error-region exploration koşusundaki `blend_0.50__extra_profile_label` adayını materyalize eder. MASTER F1@80 `+0.001787`, MCC@80 `+0.004411`, raw F1 `+0.001331`, raw MCC `+0.002630` artar; FN `-12` azalır, FP `+8` artar ve specificity `-0.010230` düşer. Bu aday score-balanced yedektir; specificity-first default olarak değil, final metrik ağırlığı F1/FN tarafına daha yakınsa değerlendirilecek alternatif olarak tutulur. Test-time kullanım için aynı meta düzeltici ayrıca full-fit biçimde eğitilmelidir.
+
+`04.06.2026-20.41_conditional_thresholds`, model eğitmeden fold-safe conditional threshold araması yapar. PAH'ta `categorical_missing_rate__q50__score_first` adayı FN'yi `1 -> 0` indirir, FP'yi `39` seviyesinde tutar, specificity'i değiştirmez ve PAH F1@80 `+0.001607`, MCC@80 `+0.013666` artırır. MASTER için aynı conditional-threshold araması `19.57` referansını geçemedi.
 
 `22.00`, lokal meta refinement sonrası dengeli genel referanstır. Yeni MASTER-constrained adayın dayandığı base run olarak korunur.
 

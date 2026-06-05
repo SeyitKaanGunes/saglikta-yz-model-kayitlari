@@ -1,0 +1,175 @@
+{
+  "run_type": "error_region_exploration",
+  "reference_run": "ensemble\\alperen_04.06.2026-19.57_master_constrained",
+  "panels": [
+    "master"
+  ],
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "seed": 123,
+  "top_k": 120,
+  "blend_weights": [
+    0.15,
+    0.3,
+    0.5,
+    0.7,
+    1.0
+  ],
+  "risk_weights": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "overlay_weights": [
+    0.35,
+    0.6,
+    0.85,
+    1.0
+  ],
+  "overlay_bands": [
+    [
+      0.3,
+      0.7
+    ],
+    [
+      0.35,
+      0.65
+    ],
+    [
+      0.4,
+      0.6
+    ]
+  ],
+  "model_specs": [
+    {
+      "name": "logistic_profile_label",
+      "model_type": "logistic",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "hgb_profile_label",
+      "model_type": "hgb",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "extra_profile_label",
+      "model_type": "extra_trees",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "rf_profile_label",
+      "model_type": "random_forest",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "logistic_label_top80",
+      "model_type": "logistic",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 120
+    },
+    {
+      "name": "hgb_label_top80",
+      "model_type": "hgb",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 120
+    },
+    {
+      "name": "extra_label_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 120
+    },
+    {
+      "name": "extra_error_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 120
+    },
+    {
+      "name": "hgb_error_top80",
+      "model_type": "hgb",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 120
+    },
+    {
+      "name": "extra_fp_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 120
+    },
+    {
+      "name": "extra_fn_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 120
+    },
+    {
+      "name": "hgb_fp_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 120
+    },
+    {
+      "name": "hgb_fn_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 120
+    }
+  ],
+  "decisions": [
+    {
+      "panel": "master",
+      "recommendation": "promote_score_jump_candidate",
+      "selected_candidate": "overlay_0.35_0.65_0.60__extra_profile_label",
+      "selected_method": "uncertainty_overlay",
+      "selected_source": "extra_profile_label",
+      "specificity_alternative": "overlay_0.35_0.65_0.60__extra_profile_label",
+      "baseline_f1_prior_80": 0.9199755595599269,
+      "baseline_mcc_prior_80": 0.5621037678154157,
+      "baseline_f1": 0.8986471501441561,
+      "baseline_mcc": 0.5758455372756968,
+      "baseline_specificity": 0.5728900255754475,
+      "baseline_recall": 0.9427640763145649,
+      "baseline_fp": 334,
+      "baseline_fn": 123,
+      "selected_f1_prior_80": 0.9222944832251049,
+      "selected_mcc_prior_80": 0.5630653741309534,
+      "selected_f1": 0.8996706915477497,
+      "selected_mcc": 0.5731950579475739,
+      "selected_specificity": 0.5434782608695652,
+      "selected_recall": 0.9534667287110283,
+      "selected_fp": 357,
+      "selected_fn": 100,
+      "f1_prior_80_delta": 0.002318923665177941,
+      "mcc_prior_80_delta": 0.0009616063155376553,
+      "f1_delta": 0.0010235414035936197,
+      "mcc_delta": -0.002650479328122901,
+      "specificity_delta": -0.02941176470588236,
+      "recall_delta": 0.010702652396463397,
+      "fp_delta": 23,
+      "fn_delta": -23
+    }
+  ]
+}

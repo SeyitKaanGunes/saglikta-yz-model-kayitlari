@@ -1,0 +1,206 @@
+{
+  "run_type": "error_region_exploration",
+  "reference_run": "ensemble\\alperen_04.06.2026-22.25_second_order_kanser_overlay",
+  "panels": [
+    "kanser"
+  ],
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "seed": 42,
+  "top_k": 240,
+  "blend_weights": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5
+  ],
+  "risk_weights": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "overlay_weights": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "overlay_bands": [
+    [
+      0.41,
+      0.59
+    ],
+    [
+      0.415,
+      0.585
+    ],
+    [
+      0.42,
+      0.58
+    ],
+    [
+      0.425,
+      0.575
+    ],
+    [
+      0.43,
+      0.57
+    ],
+    [
+      0.435,
+      0.565
+    ],
+    [
+      0.44,
+      0.56
+    ],
+    [
+      0.445,
+      0.555
+    ],
+    [
+      0.45,
+      0.55
+    ]
+  ],
+  "model_specs": [
+    {
+      "name": "logistic_profile_label",
+      "model_type": "logistic",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "hgb_profile_label",
+      "model_type": "hgb",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "extra_profile_label",
+      "model_type": "extra_trees",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "rf_profile_label",
+      "model_type": "random_forest",
+      "feature_mode": "profile",
+      "target_mode": "label",
+      "top_k": 0
+    },
+    {
+      "name": "logistic_label_top80",
+      "model_type": "logistic",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 240
+    },
+    {
+      "name": "hgb_label_top80",
+      "model_type": "hgb",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 240
+    },
+    {
+      "name": "extra_label_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "label_topk",
+      "target_mode": "label",
+      "top_k": 240
+    },
+    {
+      "name": "extra_error_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 240
+    },
+    {
+      "name": "hgb_error_top80",
+      "model_type": "hgb",
+      "feature_mode": "error_topk",
+      "target_mode": "label",
+      "top_k": 240
+    },
+    {
+      "name": "extra_fp_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 240
+    },
+    {
+      "name": "extra_fn_risk_top80",
+      "model_type": "extra_trees",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 240
+    },
+    {
+      "name": "hgb_fp_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fp_topk",
+      "target_mode": "fp_risk",
+      "top_k": 240
+    },
+    {
+      "name": "hgb_fn_risk_top80",
+      "model_type": "hgb",
+      "feature_mode": "fn_topk",
+      "target_mode": "fn_risk",
+      "top_k": 240
+    }
+  ],
+  "decisions": [
+    {
+      "panel": "kanser",
+      "recommendation": "keep_reference",
+      "selected_candidate": "reference_current",
+      "selected_method": "reference",
+      "selected_source": "reference_current",
+      "specificity_alternative": "overlay_0.41_0.59_0.70__hgb_label_top80",
+      "baseline_f1_prior_80": 0.956481905634448,
+      "baseline_mcc_prior_80": 0.7692313134569845,
+      "baseline_f1": 0.9338103756708408,
+      "baseline_mcc": 0.7726674092862558,
+      "baseline_specificity": 0.75,
+      "baseline_recall": 0.9738805970149254,
+      "baseline_fp": 30,
+      "baseline_fn": 7,
+      "selected_f1_prior_80": 0.956481905634448,
+      "selected_mcc_prior_80": 0.7692313134569845,
+      "selected_f1": 0.9338103756708408,
+      "selected_mcc": 0.7726674092862558,
+      "selected_specificity": 0.75,
+      "selected_recall": 0.9738805970149254,
+      "selected_fp": 30,
+      "selected_fn": 7,
+      "f1_prior_80_delta": 0.0,
+      "mcc_prior_80_delta": 0.0,
+      "f1_delta": 0.0,
+      "mcc_delta": 0.0,
+      "specificity_delta": 0.0,
+      "recall_delta": 0.0,
+      "fp_delta": 0,
+      "fn_delta": 0
+    }
+  ]
+}

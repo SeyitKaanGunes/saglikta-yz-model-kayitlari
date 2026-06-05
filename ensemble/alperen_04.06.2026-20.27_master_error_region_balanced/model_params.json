@@ -1,0 +1,15 @@
+{
+  "run_type": "materialized_error_region_balanced_candidate",
+  "reference_run": "ensemble\\alperen_04.06.2026-19.57_master_constrained",
+  "source_exploration_run": "analysis\\alperen_04.06.2026-20.27_error_region_exploration",
+  "panel": "master",
+  "candidate": "blend_0.50__extra_profile_label",
+  "candidate_formula": "0.50 * reference blend_y_prob + 0.50 * extra_profile_label OOF meta probability",
+  "threshold": 0.3334836030138378,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "decision": "score/balanced milestone; not replacing stricter specificity-first default without team decision"
+}
