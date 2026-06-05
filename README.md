@@ -31,6 +31,10 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 - Güncel ana aday: `ensemble/alperen_05.06.2026-00.58_registry_stack_fn0`
 - MCC/specificity dengeli registry-stacking alternatifi: `ensemble/alperen_05.06.2026-00.02_registry_stack_fn2`
 - MCC/specificity-heavy registry-stacking alternatifi: `analysis/alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
+- Current default pseudo-hidden fold audit: `analysis/alperen_05.06.2026-09.30_pseudo_hidden_candidate_audit`
+- Current-reference preprocessing ablation: `analysis/alperen_05.06.2026-09.45_targeted_current_ref_preprocessing_ablation`
+- Current model-diversity rescore: `analysis/alperen_05.06.2026-10.05_model_diversity_rescore`
+- Current-reference benign resampling ablation: `analysis/alperen_05.06.2026-10.25_benign_resampling_current_ref_preprocessing_ablation`
 - Önceki ana aday: `ensemble/alperen_04.06.2026-22.25_second_order_kanser_overlay`
 - Önceki fine overlay adayı: `ensemble/alperen_04.06.2026-21.45_fine_overlay_mcc`
 - MCC/specificity önceki ana aday: `ensemble/alperen_04.06.2026-21.26_error_region_mcc_specificity`
@@ -49,6 +53,14 @@ Detaylı karar kuralı: `ensemble/balanced_metric_optimization_objective.md`
 `04.06.2026-19.57_master_constrained`, `22.00` üstünde yalnız MASTER panelini değiştirir. CFTR, KANSER ve PAH tahminleri kilitli kalır. Seçilen uncertain-band overlay adayı MASTER FP'yi `357 -> 334` indirir; MASTER MCC@80 `0.554198 -> 0.562104`, specificity `0.543478 -> 0.572890` olur. MASTER F1@80 `0.920351 -> 0.919976` ile pratikte sabit kalır; FN `108 -> 123` artar. Karar: dengeli genel aday olarak promote edilir.
 
 `05.06.2026-00.58_registry_stack_fn0`, `22.25_second_order_kanser_overlay` üstünde fold-safe logistic registry-stacking düzeltmeleri kullanır. Kaynak havuzu `109` registry prediction dosyasıdır; panel başına `56` logistic meta config denenmiştir. CFTR ve PAH kilitli kalır; KANSER ve MASTER için seçilen adaylarda panel bazlı `FN_delta <= 0` guardrail uygulanır. `22.25`e göre pooled F1@80 `+0.000803`, pooled MCC@80 `+0.005582`, specificity `+0.007107` artar; FP `-7`, FN `0` olur. Yanlış negatif artırmadan F1/MCC/specificity birlikte iyileştiği için güncel ana adaydır.
+
+`05.06.2026-09.30_pseudo_hidden_candidate_audit`, `00.58_fn0`, `00.02_fn2` ve agresif registry-stack adaylarını mevcut OOF fold'ları üstünde stres testine soktu. `00.58_fn0` için `20` panel-fold içinde negatif F1@80 veya MCC@80 deltası oluşmadı; yalnız `7` tahmin değişti, bunların `7`si de hata düzeltmesiydi ve yeni hata üretilmedi. Bu nedenle current default kararı `low_fragility` olarak desteklenir. `00.02_fn2` ve agresif stacking ise daha fazla FP azaltmasına rağmen yeni hata/FN ürettiği için alternatif çizgide kalır.
+
+`05.06.2026-09.45_targeted_current_ref_preprocessing_ablation`, current `00.58_fn0` referansına karşı MASTER ve PAH için missingness feature'ları, rank-normalized numeric feature'lar, top-k feature selection ve benign-detector overlay adaylarını test etti. Üretilen bazı tablolardaki `baseline_21_35` etiketi bu koşuda legacy isimdir; referans current `00.58_fn0`dır. PAH'ta specificity artışı veren adaylar FN'yi `0 -> 9-15` bandına taşıdı; MASTER adayları da F1@80/MCC@80/specificity dengesini current referansın üstüne çıkaramadı. Karar: `keep_current_00_58_as_default`.
+
+`05.06.2026-10.05_model_diversity_rescore`, mevcut CatBoost, XGBoost, ExtraTrees ve RandomForest OOF/CV kayıtlarını aynı prior-aware metriklerle yeniden skorladı. En iyi tekil aday CatBoost `seyitkaangunes_03.06.2026-20.32` oldu (`macro F1@80=0.934726`, `MCC@80=0.637423`), ancak current ensemble çizgisi (`macro F1@80=0.940288`, `MCC@80=0.674792`) daha güçlü kaldı. Yeni tekil model ailesi default yapılmadı; model çeşitliliği yalnız kontrollü blend/meta-source olarak anlamlıdır.
+
+`05.06.2026-10.25_benign_resampling_current_ref_preprocessing_ablation`, sentetik veri hattına daha güvenli bir ön kontrol olarak fold-local benign oversampling denedi. PAH specificity `0.370968 -> 0.419355` olsa da FN `0 -> 13` çıktı; MASTER tarafında FN `119 -> 88` düşerken FP `322 -> 399` oldu ve MCC@80 geriledi. Karar: resampling/synthetic-adjacent hat default yapılmaz; PDR'da ancak reddedilmiş ablation olarak raporlanabilir.
 
 `05.06.2026-00.02_registry_stack_fn2`, `22.25_second_order_kanser_overlay` üstünde daha esnek `FN_delta <= 2` guardrail ile KANSER, MASTER ve PAH düzeltmeleri seçer. `22.25`e göre pooled F1@80 `+0.000707`, pooled MCC@80 `+0.006263`, specificity `+0.011168` artar; FP `-11`, FN `+3` olur. Final skoru specificity/MCC tarafını daha fazla ödüllendirirse dengeli alternatif olarak saklanır.
 

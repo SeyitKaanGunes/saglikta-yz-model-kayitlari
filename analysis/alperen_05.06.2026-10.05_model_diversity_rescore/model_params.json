@@ -1,0 +1,30 @@
+{
+  "run_type": "prior_aware_cv_run_screening",
+  "families": [
+    "catboost",
+    "xgboost",
+    "extratrees",
+    "randomforest"
+  ],
+  "primary_prior": 0.8,
+  "scenario_priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "selection_rule": {
+    "primary": "positive_class_f1",
+    "guardrails": [
+      "mcc",
+      "specificity",
+      "precision",
+      "recall",
+      "fp",
+      "fn"
+    ],
+    "max_expected_f1_drop": 0.005,
+    "max_observed_f1_drop": 0.005,
+    "max_recall_drop": 0.03,
+    "min_recall": 0.9
+  }
+}

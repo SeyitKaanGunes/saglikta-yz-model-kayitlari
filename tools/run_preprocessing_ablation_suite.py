@@ -32,6 +32,7 @@ DEFAULT_VARIANTS = [
     "rank_numeric",
     "topk_feature_selection",
     "benign_detector_overlay",
+    "benign_oversample",
 ]
 PANEL_CONFIG: dict[str, dict[str, Any]] = {
     "cftr": {
@@ -83,6 +84,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--missing-feature-limit", type=int, default=160)
     parser.add_argument("--top-k", type=int, default=160)
     parser.add_argument("--benign-overlay-weight", type=float, default=0.15)
+    parser.add_argument(
+        "--benign-oversample-factor",
+        type=float,
+        default=2.0,
+        help="Fold-local benign row multiplier for the benign_oversample variant. 2.0 adds one sampled copy per benign row.",
+    )
     return parser.parse_args()
 
 
@@ -276,6 +283,28 @@ def benign_overlay_prob(
     return np.clip(adjusted_prob, 0.0, 1.0), benign_prob
 
 
+def benign_oversample_training(
+    X_train: pd.DataFrame,
+    y_train: np.ndarray,
+    factor: float,
+    seed: int,
+) -> tuple[pd.DataFrame, np.ndarray]:
+    if factor <= 1.0:
+        return X_train.copy(), y_train.copy()
+    benign_positions = np.flatnonzero(y_train.astype(int) == 0)
+    if len(benign_positions) == 0:
+        return X_train.copy(), y_train.copy()
+
+    extra_count = int(round(len(benign_positions) * (factor - 1.0)))
+    if extra_count <= 0:
+        return X_train.copy(), y_train.copy()
+
+    rng = np.random.default_rng(seed)
+    extra_positions = rng.choice(benign_positions, size=extra_count, replace=True)
+    take_positions = np.concatenate([np.arange(len(y_train)), extra_positions])
+    return X_train.iloc[take_positions].reset_index(drop=True), y_train[take_positions]
+
+
 def catboost_params(iterations: int, seed: int) -> dict[str, Any]:
     params = dict(BASE_PARAMS)
     params["iterations"] = iterations
@@ -318,27 +347,36 @@ def train_panel_variant(
         X_train, cat_cols = preprocessor.transform(X_train_raw)
         X_valid, _ = preprocessor.transform(X_valid_raw)
         selected_cols: list[str] | None = None
+        y_train_fold = y[train_idx].copy()
 
         if variant == "topk_feature_selection":
             X_train, X_valid, cat_cols, selected_cols = select_topk_features(
                 X_train,
-                y[train_idx],
+                y_train_fold,
                 X_valid,
                 cat_cols,
                 args.top_k,
             )
 
+        if variant == "benign_oversample":
+            X_train, y_train_fold = benign_oversample_training(
+                X_train,
+                y_train_fold,
+                factor=args.benign_oversample_factor,
+                seed=args.seed + fold,
+            )
+
         cat_idx = [X_train.columns.get_loc(col) for col in cat_cols]
         params = catboost_params(args.iterations, args.seed + fold)
         model = CatBoostClassifier(**params)
-        model.fit(X_train, y[train_idx], cat_features=cat_idx)
+        model.fit(X_train, y_train_fold, cat_features=cat_idx)
         y_prob = model.predict_proba(X_valid)[:, 1]
         benign_prob = np.full_like(y_prob, np.nan, dtype=float)
 
         if variant == "benign_detector_overlay":
             y_prob, benign_prob = benign_overlay_prob(
                 X_train,
-                y[train_idx],
+                y_train_fold,
                 X_valid,
                 cat_cols,
                 y_prob,
@@ -364,11 +402,14 @@ def train_panel_variant(
                 "panel": panel,
                 "fold": fold,
                 "n_train": int(len(train_idx)),
+                "n_effective_train": int(len(y_train_fold)),
                 "n_valid": int(len(valid_idx)),
                 "raw_feature_count": int(X_raw.shape[1]),
                 "feature_count": int(X_train.shape[1]),
                 "categorical_feature_count": int(len(cat_cols)),
                 "topk_selected_count": int(len(selected_cols)) if selected_cols is not None else 0,
+                "train_benign_count": int((y[train_idx] == 0).sum()),
+                "train_pathogenic_count": int((y[train_idx] == 1).sum()),
             }
         )
 
@@ -666,6 +707,7 @@ def main() -> None:
         "missing_feature_limit": args.missing_feature_limit,
         "top_k": args.top_k,
         "benign_overlay_weight": args.benign_overlay_weight,
+        "benign_oversample_factor": args.benign_oversample_factor,
         "decision": decision,
     }
     params_json = json.dumps(params, indent=2)

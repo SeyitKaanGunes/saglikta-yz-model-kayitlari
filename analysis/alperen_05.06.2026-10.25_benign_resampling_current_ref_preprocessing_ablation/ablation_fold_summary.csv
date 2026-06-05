@@ -1,0 +1,11 @@
+variant,panel,fold,n_train,n_effective_train,n_valid,raw_feature_count,feature_count,categorical_feature_count,topk_selected_count,train_benign_count,train_pathogenic_count
+benign_oversample,master,1,2344,2969,587,351,354,8,0,625,1719
+benign_oversample,master,2,2345,2971,586,351,354,8,0,626,1719
+benign_oversample,master,3,2345,2971,586,351,348,8,0,626,1719
+benign_oversample,master,4,2345,2971,586,351,348,8,0,626,1719
+benign_oversample,master,5,2345,2970,586,351,354,8,0,625,1720
+benign_oversample,pah,1,297,346,75,351,348,8,0,49,248
+benign_oversample,pah,2,297,346,75,351,348,8,0,49,248
+benign_oversample,pah,3,298,348,74,351,348,8,0,50,248
+benign_oversample,pah,4,298,348,74,351,348,8,0,50,248
+benign_oversample,pah,5,298,348,74,351,348,8,0,50,248

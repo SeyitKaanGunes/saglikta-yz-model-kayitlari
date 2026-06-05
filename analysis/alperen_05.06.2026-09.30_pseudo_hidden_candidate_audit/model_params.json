@@ -1,0 +1,16 @@
+{
+  "run_type": "pseudo_hidden_fold_audit",
+  "reference_run": "ensemble\\alperen_04.06.2026-22.25_second_order_kanser_overlay",
+  "candidate_runs": [
+    "ensemble\\alperen_05.06.2026-00.58_registry_stack_fn0",
+    "ensemble\\alperen_05.06.2026-00.02_registry_stack_fn2",
+    "analysis\\alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration"
+  ],
+  "primary_prior": 0.8,
+  "priors": [
+    0.7,
+    0.8,
+    0.9
+  ],
+  "note": "Fold-level stress audit over existing OOF predictions; not hidden-test evidence."
+}
