@@ -1,0 +1,5 @@
+panel,candidate,variant_id_in_features,label_in_features,feature_count,status
+MASTER,extratrees_neg_weight_3,False,False,706,clean
+KANSER,extratrees_neg_weight_3,False,False,706,clean
+PAH,extratrees_neg_weight_3,False,False,706,clean
+CFTR,extratrees_neg_weight_3,False,False,706,clean

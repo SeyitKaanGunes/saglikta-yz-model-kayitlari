@@ -1,0 +1,51 @@
+{
+  "manifest_type": "aggressive_untried_f1_mcc_sprint_router",
+  "created_at": "2026-06-05T13:55:48",
+  "repo_root": "/Users/ytuna/Desktop/SYZ/external/saglikta-yz-model-kayitlari",
+  "selected_candidate": {
+    "candidate": "catboost_zero_flags",
+    "score_mode": "raw",
+    "guard_mode": "specificity_guard",
+    "macro_f1": 0.6501707400528773,
+    "macro_mcc": 0.5721587302542541,
+    "macro_precision": 0.5587864093005623,
+    "objective": 0.5980418959184627,
+    "master_f1": 0.5493083444890674,
+    "master_mcc": 0.47241393582403757,
+    "pah_f1": 0.606060606060606,
+    "pah_mcc": 0.4683156435788836,
+    "kanser_f1": 0.5008695652173913,
+    "cftr_f1": 0.9444444444444444,
+    "status": "diagnostic_below_baseline"
+  },
+  "best_seed": 7,
+  "members": [
+    {
+      "panel": "MASTER",
+      "model_path": "models/MASTER_catboost_zero_flags__seed7.cbm",
+      "schema_path": "schemas/MASTER_catboost_zero_flags__seed7.json"
+    },
+    {
+      "panel": "KANSER",
+      "model_path": "models/KANSER_catboost_zero_flags__seed7.cbm",
+      "schema_path": "schemas/KANSER_catboost_zero_flags__seed7.json"
+    },
+    {
+      "panel": "PAH",
+      "model_path": "models/PAH_catboost_zero_flags__seed7.cbm",
+      "schema_path": "schemas/PAH_catboost_zero_flags__seed7.json"
+    },
+    {
+      "panel": "CFTR",
+      "model_path": "models/CFTR_catboost_zero_flags__seed7.cbm",
+      "schema_path": "schemas/CFTR_catboost_zero_flags__seed7.json"
+    }
+  ],
+  "baseline": {
+    "candidate": "master_guard_plus_pah_blend",
+    "macro_f1": 0.837419,
+    "macro_mcc": 0.7425525,
+    "path": "ensemble/Tunahan__2026-06-04_2315__master_guard_pah_blend_final_candidate"
+  },
+  "selection_note": "Promote only if status is main_candidate; otherwise keep packaged baseline and treat this sprint as diagnostic."
+}

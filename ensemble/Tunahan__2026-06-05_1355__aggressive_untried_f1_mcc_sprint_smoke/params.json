@@ -1,0 +1,70 @@
+{
+  "seeds": [
+    7
+  ],
+  "smoke": true,
+  "catboost_iterations": 120,
+  "candidates": [
+    {
+      "name": "catboost_zero_flags",
+      "family": "catboost",
+      "recipe": "zero_flags",
+      "neg_weight": 1.0,
+      "cleanlab_strategy": "none",
+      "iterations": 120
+    },
+    {
+      "name": "catboost_neg_weight_3",
+      "family": "catboost",
+      "recipe": "zero_flags",
+      "neg_weight": 3.0,
+      "cleanlab_strategy": "none",
+      "iterations": 120
+    },
+    {
+      "name": "extratrees_neg_weight_3",
+      "family": "extratrees",
+      "recipe": "zero_flags",
+      "neg_weight": 3.0,
+      "cleanlab_strategy": "none",
+      "iterations": 120
+    },
+    {
+      "name": "logistic_neg_weight_4",
+      "family": "logistic",
+      "recipe": "zero_flags",
+      "neg_weight": 4.0,
+      "cleanlab_strategy": "none",
+      "iterations": 120
+    }
+  ],
+  "guard_modes": [
+    "base_f1_mcc",
+    "precision_guard",
+    "specificity_guard"
+  ],
+  "score_modes": [
+    "raw",
+    "prior_corrected"
+  ],
+  "official_priors": {
+    "MASTER": {
+      "pos": 500,
+      "neg": 3000
+    },
+    "KANSER": {
+      "pos": 100,
+      "neg": 500
+    },
+    "PAH": {
+      "pos": 100,
+      "neg": 250
+    },
+    "CFTR": {
+      "pos": 20,
+      "neg": 100
+    }
+  },
+  "baseline_macro_f1": 0.837419,
+  "baseline_macro_mcc": 0.7425525
+}

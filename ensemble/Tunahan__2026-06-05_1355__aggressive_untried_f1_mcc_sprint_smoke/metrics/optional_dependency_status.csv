@@ -1,0 +1,14 @@
+package,available,error
+lightgbm,False,"OSError: dlopen(/Users/ytuna/Desktop/SYZ/.venv/lib/python3.12/site-packages/lightgbm/lib/lib_lightgbm.dylib, 0x0006): Library not loaded: @rpath/libomp.dylib
+  Referenced from: <D44045CD-B874-3A27-9A61-F131D99AACE4> /Users/ytuna/Desktop/SYZ/.venv/li"
+xgboost,False,"XGBoostError: 
+XGBoost Library (libxgboost.dylib) could not be loaded.
+Likely causes:
+  * OpenMP runtime is not installed
+    - vcomp140.dll or libgomp-1.dll for Windows
+    - libomp.dylib for Mac OSX
+    - libgomp.so for Linux and other UNIX-like OSes
+ "
+optuna,True,
+cleanlab,True,
+tabpfn,True,

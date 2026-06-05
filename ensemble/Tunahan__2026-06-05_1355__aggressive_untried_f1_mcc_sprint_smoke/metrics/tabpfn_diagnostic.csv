@@ -1,0 +1,5 @@
+panel,available,rows,numeric_features,categorical_features,reduced_feature_plan,fit_attempted,status,note
+MASTER,True,2931,343,8,top_numeric_100_plus_minimal_onehot,False,feasibility_only_runtime_guard,TabPFN kept diagnostic because full anonymized categorical table is large and deployability must be proven before promotion.
+CFTR,True,111,343,8,top_numeric_100_plus_minimal_onehot,False,feasibility_only_runtime_guard,TabPFN kept diagnostic because full anonymized categorical table is large and deployability must be proven before promotion.
+PAH,True,372,343,8,top_numeric_100_plus_minimal_onehot,False,feasibility_only_runtime_guard,TabPFN kept diagnostic because full anonymized categorical table is large and deployability must be proven before promotion.
+KANSER,True,388,343,8,top_numeric_100_plus_minimal_onehot,False,feasibility_only_runtime_guard,TabPFN kept diagnostic because full anonymized categorical table is large and deployability must be proven before promotion.

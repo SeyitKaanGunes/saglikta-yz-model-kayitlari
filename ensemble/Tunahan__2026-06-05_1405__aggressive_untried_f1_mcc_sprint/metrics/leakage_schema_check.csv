@@ -1,0 +1,5 @@
+panel,candidate,variant_id_in_features,label_in_features,feature_count,status
+MASTER,catboost_zero_flags,False,False,706,clean
+KANSER,catboost_zero_flags,False,False,706,clean
+PAH,catboost_zero_flags,False,False,706,clean
+CFTR,catboost_zero_flags,False,False,706,clean

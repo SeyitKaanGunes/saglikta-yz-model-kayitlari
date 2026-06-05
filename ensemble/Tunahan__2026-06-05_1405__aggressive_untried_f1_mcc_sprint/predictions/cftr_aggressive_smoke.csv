@@ -1,0 +1,10 @@
+Variant_ID,Label,panel,probability_pathogenic,threshold_used,prediction,model_mode
+VAR_001961,0,CFTR,0.8751846659613507,0.935,0,aggressive_catboost_zero_flags
+VAR_001816,1,CFTR,0.9814946110333674,0.935,1,aggressive_catboost_zero_flags
+VAR_001951,1,CFTR,0.93703760749707,0.935,1,aggressive_catboost_zero_flags
+VAR_001862,1,CFTR,0.9784246525056763,0.935,1,aggressive_catboost_zero_flags
+VAR_001888,1,CFTR,0.9767035847963526,0.935,1,aggressive_catboost_zero_flags
+VAR_001785,0,CFTR,0.4580329487139521,0.935,0,aggressive_catboost_zero_flags
+VAR_001806,0,CFTR,0.8709211136087426,0.935,0,aggressive_catboost_zero_flags
+VAR_001977,0,CFTR,0.9090780184293787,0.935,0,aggressive_catboost_zero_flags
+VAR_001912,0,CFTR,0.8947365971920778,0.935,0,aggressive_catboost_zero_flags
