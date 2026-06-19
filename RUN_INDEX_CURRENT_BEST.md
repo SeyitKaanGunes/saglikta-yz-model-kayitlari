@@ -25,7 +25,8 @@ Frozen split kaydı:
 
 | Amaç | Klasör | Ne zaman bakılır |
 |---|---|---|
-| Güncel gerçek aday | `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/` | Son seçilen full OOF + frozen guard adayı için |
+| Güncel gerçek aday | `ensemble/Tunahan__2026-06-19_1540__fp_specialist_refinement_sprint/` | Son seçilen full OOF + frozen guard adayı için |
+| Önceki MASTER guard lideri | `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/` | Güncel FP specialist adayının baseline'ı için |
 | Denenmemiş taktiklerden gelen önceki lider | `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint/` | Güncel adayın baseline router'ı için |
 | Meta-stack diagnostic | `ensemble/Tunahan__2026-06-19_1522__meta_stack_refinement_sprint/` | Full OOF'ta yükselip holdout'ta bozulan meta-stack adaylarını incelemek için |
 | Nested meta-stack diagnostic | `ensemble/Tunahan__2026-06-19_1529__nested_meta_stack_refinement_sprint/` | Meta-stack overfit kontrolü; fold-out meta-stack baseline'ı geçemedi |
@@ -41,35 +42,45 @@ Frozen split kaydı:
 
 Ana gerçek aday koşusu:
 
-- Klasör: `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/`
-- Manifest: `manifests/final_master_guard_refinement_router.json`
+- Klasör: `ensemble/Tunahan__2026-06-19_1540__fp_specialist_refinement_sprint/`
+- Manifest: `manifests/final_fp_specialist_refinement_router.json`
 - Karar tablosu: `metrics/final_decision_table.csv`
 - Full prediction: `predictions/selected_candidate_all_oof_predictions.csv`
 - Holdout prediction: `predictions/selected_candidate_holdout_predictions.csv`
 
 Seçilen aday:
 
-- ID: `master_disagreement_guard_m0.015__analysis_alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
-- Baseline: `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint`
-- Guard kaynağı: `analysis/alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
-- Yöntem: mevcut panel router üstüne MASTER-only low-margin disagreement guard
+- ID: `fp_specialist__et_with_missing_master_kanser_d3_l8`
+- Baseline: `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint`
+- Specialist: ExtraTrees false-positive specialist
+- Paneller: `MASTER`, `KANSER`
+- Guard threshold: `MASTER=0.79`, `KANSER=0.70`
+- Yöntem: mevcut router pozitiflerinin bir kısmını raw-feature FP specialist ile negatif'e çevirme
 - Ham veri: pushlanmadı; yalnız prediction/metric/manifest artefaktları tutuldu
 
 Full OOF ve frozen holdout karşılaştırması:
 
-| Metrik | Önceki router | Yeni gerçek aday | Fark |
+| Metrik | Önceki MASTER guard | Yeni gerçek aday | Fark |
 |---|---:|---:|---:|
-| Full OOF Macro F1 | 0.934307 | 0.934357 | +0.000050 |
-| Full OOF Macro MCC | 0.687641 | 0.687899 | +0.000258 |
-| Full OOF Macro F1@80 | 0.941421 | 0.941457 | +0.000036 |
-| Full OOF Macro MCC@80 | 0.684093 | 0.684348 | +0.000254 |
-| Frozen Macro F1@80 | 0.940787 | 0.940787 | +0.000000 |
-| Frozen Macro MCC@80 | 0.685579 | 0.685579 | +0.000000 |
-| Full MASTER F1 | 0.902423 | 0.902623 | +0.000201 |
-| Full MASTER MCC | 0.594009 | 0.595042 | +0.001034 |
-| Full MASTER Specificity | 0.590793 | 0.592072 | +0.001279 |
+| Full OOF Macro F1 | 0.934357 | 0.934780 | +0.000423 |
+| Full OOF Macro MCC | 0.687899 | 0.689463 | +0.001564 |
+| Full OOF Macro F1@80 | 0.941457 | 0.941704 | +0.000246 |
+| Full OOF Macro MCC@80 | 0.684348 | 0.685811 | +0.001464 |
+| Frozen Macro F1@80 | 0.940787 | 0.942042 | +0.001255 |
+| Frozen Macro MCC@80 | 0.685579 | 0.692571 | +0.006993 |
+| Full MASTER F1 | 0.902623 | 0.902623 | +0.000000 |
+| Full MASTER MCC | 0.595042 | 0.595042 | +0.000000 |
+| Full KANSER F1 | 0.936937 | 0.938628 | +0.001691 |
+| Full KANSER MCC | 0.784873 | 0.791131 | +0.006258 |
 
-Bu aday, önceki router'ın üstüne yalnız MASTER pozitiflerinden düşük güvenli ve partner-disagreement görülenleri negatife çeviren daha konservatif bir guard ekler. Kazanç küçük ama holdout'u bozmadığı için güncel ana adaydır.
+Bu aday, önceki MASTER guard çizgisini koruyup KANSER tarafında raw-feature false-positive specialist ile ek kazanım sağlar. Holdout tarafında da F1@80 ve MCC@80 yükseldiği için güncel ana adaydır.
+
+Önceki MASTER guard lideri:
+
+- Klasör: `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint`
+- Seçilen: `master_disagreement_guard_m0.015__analysis_alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
+- Full OOF Macro F1/MCC: `0.934357 / 0.687899`
+- Frozen Macro F1@80/MCC@80: `0.940787 / 0.685579`
 
 Önceki önemli baseline:
 
