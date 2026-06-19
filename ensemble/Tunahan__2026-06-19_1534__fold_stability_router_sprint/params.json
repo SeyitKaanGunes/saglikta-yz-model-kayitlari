@@ -1,0 +1,8 @@
+{
+  "script": "tools/tunahan_05.06.2026-13.35_shared_code/src/fold_stability_router_sprint.py",
+  "smoke": false,
+  "max_sources": 140,
+  "top_per_panel": 5,
+  "baseline_run": "/Users/ytuna/Desktop/SYZ/external/saglikta-yz-model-kayitlari/ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint",
+  "selection_rule": "nested dev-fold stable source routing; holdout locked"
+}
