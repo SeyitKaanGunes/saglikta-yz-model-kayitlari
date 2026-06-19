@@ -38,6 +38,10 @@ try:
 except ImportError:  # pragma: no cover - availability is checked at runtime.
     XGBClassifier = None
 
+try:
+    from lightgbm import LGBMClassifier
+except ImportError:  # pragma: no cover - availability is checked at runtime.
+    LGBMClassifier = None
 
 PANEL_CONFIG: dict[str, dict[str, Any]] = {
     "cftr": {"drop_missing_threshold": 0.85, "single_model_run": "seyitkaangunes_27.05.2026-23.53"},
@@ -46,7 +50,7 @@ PANEL_CONFIG: dict[str, dict[str, Any]] = {
     "pah": {"drop_missing_threshold": 0.90, "single_model_run": "seyitkaangunes_27.05.2026-23.14"},
 }
 
-MODEL_CHOICES = ["xgboost", "extratrees", "randomforest"]
+MODEL_CHOICES = ["xgboost", "extratrees", "randomforest", "lightgbm"]
 
 
 def parse_args() -> argparse.Namespace:
@@ -237,6 +241,26 @@ def model_params(model_name: str, y_train: np.ndarray, seed: int) -> dict[str, A
             "random_state": seed,
             "n_jobs": -1,
         }
+    if model_name == "lightgbm":
+        if LGBMClassifier is None:
+            raise RuntimeError("lightgbm is not installed.")
+        return {
+            "n_estimators": 650,
+            "learning_rate": 0.025,
+            "num_leaves": 15,
+            "max_depth": -1,
+            "min_child_samples": 5,
+            "subsample": 0.85,
+            "subsample_freq": 1,
+            "colsample_bytree": 0.85,
+            "reg_alpha": 0.1,
+            "reg_lambda": 5.0,
+            "class_weight": "balanced",
+            "random_state": seed,
+            "n_jobs": -1,
+            "objective": "binary",
+            "verbosity": -1,
+        }
     raise ValueError(f"Unsupported model: {model_name}")
 
 
@@ -247,6 +271,8 @@ def build_model(model_name: str, params: dict[str, Any]):
         return ExtraTreesClassifier(**params)
     if model_name == "randomforest":
         return RandomForestClassifier(**params)
+    if model_name == "lightgbm":
+        return LGBMClassifier(**params)
     raise ValueError(f"Unsupported model: {model_name}")
 
 
@@ -521,6 +547,8 @@ def main() -> None:
         raise ValueError("At least one seed is required.")
     if args.model == "xgboost" and XGBClassifier is None:
         raise RuntimeError("xgboost is not installed.")
+    if args.model == "lightgbm" and LGBMClassifier is None:
+        raise RuntimeError("lightgbm is not installed.")
 
     timestamp = args.timestamp or datetime.now().strftime("%d.%m.%Y-%H.%M")
     run_id = f"{safe_slug(args.github_login)}_{timestamp}"

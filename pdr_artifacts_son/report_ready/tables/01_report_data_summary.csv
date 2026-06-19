@@ -1,0 +1,5 @@
+panel,rows,benign_0,pathogenic_1,pathogenic_rate,overall_missing_rate,duplicate_variant_id
+MASTER,2931,782,2149,0.7332,0.5526,0
+KANSER,388,120,268,0.6907,0.575,0
+PAH,372,62,310,0.8333,0.5461,0
+CFTR,111,21,90,0.8108,0.3045,0

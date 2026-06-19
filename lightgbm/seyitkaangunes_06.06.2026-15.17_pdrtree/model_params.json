@@ -1,0 +1,198 @@
+{
+  "model_name": "lightgbm",
+  "run_id": "seyitkaangunes_06.06.2026-15.17_pdrtree",
+  "created_at_local": "2026-06-06T15:19:20",
+  "created_by_github_login": "seyitkaangunes",
+  "source_zip": "EĞİTİM (TRAIN) SETLERİ.zip",
+  "experiment_type": "alternative_panel_seed_ensemble",
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "validation_missing_policy": "mean_mode",
+  "panel_config": {
+    "cftr": {
+      "drop_missing_threshold": 0.85,
+      "single_model_run": "seyitkaangunes_27.05.2026-23.53"
+    },
+    "kanser": {
+      "drop_missing_threshold": 0.95,
+      "single_model_run": "seyitkaangunes_27.05.2026-23.40"
+    },
+    "master": {
+      "drop_missing_threshold": 0.9,
+      "single_model_run": "seyitkaangunes_27.05.2026-23.48"
+    },
+    "pah": {
+      "drop_missing_threshold": 0.9,
+      "single_model_run": "seyitkaangunes_27.05.2026-23.14"
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "master",
+      "rows": 2931,
+      "columns": 353,
+      "label_counts": {
+        "0": 782,
+        "1": 2149
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 338,
+      "missing_cells": 568464,
+      "missing_rate": 0.5494300932785512,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/master/",
+      "preprocessor_file": "preprocessors/master_preprocessor.pkl",
+      "panel_config": {
+        "drop_missing_threshold": 0.9,
+        "single_model_run": "seyitkaangunes_27.05.2026-23.48"
+      },
+      "example_model_params": {
+        "n_estimators": 650,
+        "learning_rate": 0.025,
+        "num_leaves": 15,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 5.0,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+        "objective": "binary",
+        "verbosity": -1
+      }
+    },
+    {
+      "dataset": "cftr",
+      "rows": 111,
+      "columns": 353,
+      "label_counts": {
+        "0": 21,
+        "1": 90
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 332,
+      "missing_cells": 11864,
+      "missing_rate": 0.3027843707730393,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/cftr/",
+      "preprocessor_file": "preprocessors/cftr_preprocessor.pkl",
+      "panel_config": {
+        "drop_missing_threshold": 0.85,
+        "single_model_run": "seyitkaangunes_27.05.2026-23.53"
+      },
+      "example_model_params": {
+        "n_estimators": 650,
+        "learning_rate": 0.025,
+        "num_leaves": 15,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 5.0,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+        "objective": "binary",
+        "verbosity": -1
+      }
+    },
+    {
+      "dataset": "pah",
+      "rows": 372,
+      "columns": 353,
+      "label_counts": {
+        "0": 62,
+        "1": 310
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 332,
+      "missing_cells": 71301,
+      "missing_rate": 0.5429726765969113,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/pah/",
+      "preprocessor_file": "preprocessors/pah_preprocessor.pkl",
+      "panel_config": {
+        "drop_missing_threshold": 0.9,
+        "single_model_run": "seyitkaangunes_27.05.2026-23.14"
+      },
+      "example_model_params": {
+        "n_estimators": 650,
+        "learning_rate": 0.025,
+        "num_leaves": 15,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 5.0,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+        "objective": "binary",
+        "verbosity": -1
+      }
+    },
+    {
+      "dataset": "kanser",
+      "rows": 388,
+      "columns": 353,
+      "label_counts": {
+        "0": 120,
+        "1": 268
+      },
+      "raw_feature_count": 351,
+      "final_feature_count": 350,
+      "missing_cells": 78309,
+      "missing_rate": 0.5717487807014981,
+      "duplicate_rows": 0,
+      "duplicate_variant_ids": 0,
+      "model_dir": "models/kanser/",
+      "preprocessor_file": "preprocessors/kanser_preprocessor.pkl",
+      "panel_config": {
+        "drop_missing_threshold": 0.95,
+        "single_model_run": "seyitkaangunes_27.05.2026-23.40"
+      },
+      "example_model_params": {
+        "n_estimators": 650,
+        "learning_rate": 0.025,
+        "num_leaves": 15,
+        "max_depth": -1,
+        "min_child_samples": 5,
+        "subsample": 0.85,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 5.0,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+        "objective": "binary",
+        "verbosity": -1
+      }
+    }
+  ],
+  "validation": {
+    "type": "StratifiedKFold",
+    "n_splits": "min(5, minority_class_count)",
+    "shuffle": true,
+    "random_state": 42,
+    "threshold_policy": "Report default 0.5, per-fold F1-max threshold, and global OOF F1-max threshold."
+  },
+  "excluded_columns": [
+    "Variant_ID",
+    "Label"
+  ],
+  "raw_data_policy": "Raw competition CSV/ZIP files are intentionally not copied into the git-tracked experiment folder."
+}

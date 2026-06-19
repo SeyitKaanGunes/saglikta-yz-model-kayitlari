@@ -1,0 +1,7 @@
+model_id,role,f1,mcc,specificity,f1_prior_80,mcc_prior_80,fp,fn
+majority_all_pathogenic_baseline,baseline,0.8669,0.0,0.0,0.8889,0.0,985,0
+catboost_panel_native_missing_baseline,baseline,0.9271,0.6288,0.5444,0.9352,0.6271,453,100
+catboost_strong_single_reference,single_reference,0.9257,0.6395,0.6229,0.9347,0.6374,437,129
+selected_00_58_fn0,selected_main,0.9333,0.6799,0.6437,0.9403,0.6748,393,131
+alternative_00_02_fn2,alternative,0.9339,0.6834,0.6596,0.9408,0.6786,389,134
+alternative_23_36_specificity_heavy,alternative,0.9339,0.6848,0.6773,0.941,0.6815,380,140

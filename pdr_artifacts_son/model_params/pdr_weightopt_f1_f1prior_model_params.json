@@ -1,0 +1,27 @@
+{
+  "run_id": "seyitkaangunes_18.06.2026-20.41_pdr_weightopt",
+  "aligned_predictions": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\pdr_artifacts_son\\tables\\pdr_son_tree_aligned_probabilities.csv",
+  "objectives": [
+    "f1",
+    "f1_prior_80"
+  ],
+  "sources": [
+    "alternative_00_02_fn2",
+    "alternative_23_36_specificity_heavy",
+    "catboost_panel_native_missing_baseline",
+    "catboost_strong_single_reference",
+    "selected_00_58_fn0",
+    "xgboost_28_05",
+    "extratrees_28_05",
+    "randomforest_28_05",
+    "lightgbm_pdr"
+  ],
+  "optimizer": {
+    "name": "numpy Dirichlet random/local search",
+    "maxiter": 80,
+    "popsize": 10,
+    "samples": 12000,
+    "seed": 20260618,
+    "threshold_parameterization": "exact sweep over unique probabilities for every sampled blend"
+  }
+}

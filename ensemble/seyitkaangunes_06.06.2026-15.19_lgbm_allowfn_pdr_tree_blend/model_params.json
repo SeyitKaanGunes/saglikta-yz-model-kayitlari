@@ -1,0 +1,35 @@
+{
+  "run_id": "seyitkaangunes_06.06.2026-15.19_lgbm_allowfn_pdr_tree_blend",
+  "created_at_local": "2026-06-06T15:21:12",
+  "created_by_github_login": "seyitkaangunes",
+  "experiment_type": "pdr_oof_tree_blend_search",
+  "pdr_root": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\pdr_artifacts",
+  "tree_runs": {
+    "xgboost_28_05": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\xgboost\\seyitkaangunes_28.05.2026-00.35\\cv_predictions.csv",
+    "extratrees_28_05": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\extratrees\\seyitkaangunes_28.05.2026-00.40\\cv_predictions.csv",
+    "randomforest_28_05": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\randomforest\\seyitkaangunes_28.05.2026-00.45\\cv_predictions.csv",
+    "lightgbm_pdr": "C:\\Users\\Seyit Kaan\\Desktop\\saglıkta_yz\\lightgbm\\seyitkaangunes_06.06.2026-15.17_pdrtree\\cv_predictions.csv"
+  },
+  "source_columns": [
+    "alternative_00_02_fn2",
+    "alternative_23_36_specificity_heavy",
+    "catboost_panel_native_missing_baseline",
+    "catboost_strong_single_reference",
+    "selected_00_58_fn0",
+    "xgboost_28_05",
+    "extratrees_28_05",
+    "randomforest_28_05",
+    "lightgbm_pdr"
+  ],
+  "excluded_pdr_models": [
+    "majority_all_pathogenic_baseline"
+  ],
+  "search_config": {
+    "pair_step": 0.05,
+    "triple_step": 0.1,
+    "max_sources": 3,
+    "threshold_grid_size": 401,
+    "objective": "f1_prior_80",
+    "keep_fn_cap": false
+  }
+}

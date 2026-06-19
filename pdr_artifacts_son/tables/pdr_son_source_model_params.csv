@@ -1,0 +1,6 @@
+source,source_path,artifact_copy,available
+tree_blend_search,C:\Users\Seyit Kaan\Desktop\saglıkta_yz\ensemble\seyitkaangunes_06.06.2026-15.19_lgbm_allowfn_pdr_tree_blend\model_params.json,model_params/tree_blend_search_model_params.json,True
+lightgbm_pdr,C:\Users\Seyit Kaan\Desktop\saglıkta_yz\lightgbm\seyitkaangunes_06.06.2026-15.17_pdrtree\model_params.json,model_params/lightgbm_pdr_model_params.json,True
+xgboost_28_05,C:\Users\Seyit Kaan\Desktop\saglıkta_yz\xgboost\seyitkaangunes_28.05.2026-00.35\model_params.json,model_params/xgboost_28_05_model_params.json,True
+extratrees_28_05,C:\Users\Seyit Kaan\Desktop\saglıkta_yz\extratrees\seyitkaangunes_28.05.2026-00.40\model_params.json,model_params/extratrees_28_05_model_params.json,True
+randomforest_28_05,C:\Users\Seyit Kaan\Desktop\saglıkta_yz\randomforest\seyitkaangunes_28.05.2026-00.45\model_params.json,model_params/randomforest_28_05_model_params.json,True
