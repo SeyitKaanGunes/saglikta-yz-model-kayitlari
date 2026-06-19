@@ -28,6 +28,7 @@ Frozen split kaydı:
 | Güncel gerçek aday | `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/` | Son seçilen full OOF + frozen guard adayı için |
 | Denenmemiş taktiklerden gelen önceki lider | `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint/` | Güncel adayın baseline router'ı için |
 | Meta-stack diagnostic | `ensemble/Tunahan__2026-06-19_1522__meta_stack_refinement_sprint/` | Full OOF'ta yükselip holdout'ta bozulan meta-stack adaylarını incelemek için |
+| Nested meta-stack diagnostic | `ensemble/Tunahan__2026-06-19_1529__nested_meta_stack_refinement_sprint/` | Meta-stack overfit kontrolü; fold-out meta-stack baseline'ı geçemedi |
 | Güncel gerçek aday araması | `ensemble/Tunahan__2026-06-05_1418__friend_registry_long_night_f1_mcc_search/` | Arkadaş modelleri üstünden gerçek blend/router araması için |
 | Panel bazlı en iyi değer arşivi | `ensemble/Tunahan__2026-06-05_1432__panel_best_full_run_values/` | CFTR/KANSER/MASTER/PAH için ayrı ayrı en iyi panel değerlerine bakmak için |
 | Arkadaşların önceki current-best özeti | `ensemble/current_best_experiment_summary.md` | Alperen/Seyit çizgisinin geçmiş karar notu için |
@@ -81,6 +82,13 @@ Meta-stack diagnostic:
 - Klasör: `ensemble/Tunahan__2026-06-19_1522__meta_stack_refinement_sprint/`
 - En iyi diagnostic adaylar full OOF'ta `0.9377 / 0.6981` seviyesine çıktı.
 - Ancak frozen holdout guard'ı bozduğu için ana aday yapılmadı.
+
+Nested meta-stack diagnostic:
+
+- Klasör: `ensemble/Tunahan__2026-06-19_1529__nested_meta_stack_refinement_sprint/`
+- Dev tarafında fold-out meta tahmin üretilince meta-stack kazancı kayboldu.
+- Sonuç: ana aday yine `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint`.
+- Yorum: düz meta-stack full OOF skorunu şişiriyor; bundan sonraki stack denemeleri mutlaka nested/fold-stable seçilmeli.
 
 ## Panel Bazlı En İyi Değer Arşivi
 
