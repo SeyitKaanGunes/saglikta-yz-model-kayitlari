@@ -1,6 +1,6 @@
 # Run Index and Current Best Models
 
-Bu dosya 05.06.2026 itibarıyla repo içindeki ana koşuları, veri konumlarını ve güncel en iyi model/sonuç kayıtlarını tek yerden gösterir.
+Bu dosya 19.06.2026 itibarıyla repo içindeki ana koşuları, veri konumlarını ve güncel en iyi model/sonuç kayıtlarını tek yerden gösterir.
 
 ## Veri
 
@@ -25,6 +25,9 @@ Frozen split kaydı:
 
 | Amaç | Klasör | Ne zaman bakılır |
 |---|---|---|
+| Güncel gerçek aday | `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/` | Son seçilen full OOF + frozen guard adayı için |
+| Denenmemiş taktiklerden gelen önceki lider | `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint/` | Güncel adayın baseline router'ı için |
+| Meta-stack diagnostic | `ensemble/Tunahan__2026-06-19_1522__meta_stack_refinement_sprint/` | Full OOF'ta yükselip holdout'ta bozulan meta-stack adaylarını incelemek için |
 | Güncel gerçek aday araması | `ensemble/Tunahan__2026-06-05_1418__friend_registry_long_night_f1_mcc_search/` | Arkadaş modelleri üstünden gerçek blend/router araması için |
 | Panel bazlı en iyi değer arşivi | `ensemble/Tunahan__2026-06-05_1432__panel_best_full_run_values/` | CFTR/KANSER/MASTER/PAH için ayrı ayrı en iyi panel değerlerine bakmak için |
 | Arkadaşların önceki current-best özeti | `ensemble/current_best_experiment_summary.md` | Alperen/Seyit çizgisinin geçmiş karar notu için |
@@ -36,31 +39,48 @@ Frozen split kaydı:
 
 Ana gerçek aday koşusu:
 
-- Klasör: `ensemble/Tunahan__2026-06-05_1418__friend_registry_long_night_f1_mcc_search/`
-- Manifest: `manifests/final_friend_registry_router.json`
+- Klasör: `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/`
+- Manifest: `manifests/final_master_guard_refinement_router.json`
 - Karar tablosu: `metrics/final_decision_table.csv`
 - Full prediction: `predictions/selected_candidate_all_oof_predictions.csv`
-- Dev prediction: `predictions/selected_candidate_dev_predictions.csv`
-- Holdout prediction: `predictions/selected_candidate_frozen_holdout_predictions.csv`
+- Holdout prediction: `predictions/selected_candidate_holdout_predictions.csv`
 
 Seçilen aday:
 
-- ID: `blend__base_4b98a17b78__partner_5c87429002__w0.65__rank_average`
-- Kaynak 1: `ensemble/alperen_05.06.2026-00.58_registry_stack_fn0`
-- Kaynak 2: `analysis/alperen_05.06.2026-00.02_registry_stack_logreg_fn2_registry_stacking_exploration`
-- Yöntem: rank-average blend
-- Ağırlık: `0.35 / 0.65`
+- ID: `master_disagreement_guard_m0.015__analysis_alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
+- Baseline: `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint`
+- Guard kaynağı: `analysis/alperen_04.06.2026-23.36_registry_stack_logreg_full_registry_stacking_exploration`
+- Yöntem: mevcut panel router üstüne MASTER-only low-margin disagreement guard
+- Ham veri: pushlanmadı; yalnız prediction/metric/manifest artefaktları tutuldu
 
-Frozen holdout @80:
+Full OOF ve frozen holdout karşılaştırması:
 
-| Metrik | Eski arkadaş baseline | Yeni gerçek aday | Fark |
+| Metrik | Önceki router | Yeni gerçek aday | Fark |
 |---|---:|---:|---:|
-| Macro F1 | 0.938020 | 0.940654 | +0.002633 |
-| Macro MCC | 0.666123 | 0.685744 | +0.019621 |
-| Pooled F1 | 0.919559 | 0.919983 | +0.000424 |
-| Pooled MCC | 0.566795 | 0.575552 | +0.008757 |
+| Full OOF Macro F1 | 0.934307 | 0.934357 | +0.000050 |
+| Full OOF Macro MCC | 0.687641 | 0.687899 | +0.000258 |
+| Full OOF Macro F1@80 | 0.941421 | 0.941457 | +0.000036 |
+| Full OOF Macro MCC@80 | 0.684093 | 0.684348 | +0.000254 |
+| Frozen Macro F1@80 | 0.940787 | 0.940787 | +0.000000 |
+| Frozen Macro MCC@80 | 0.685579 | 0.685579 | +0.000000 |
+| Full MASTER F1 | 0.902423 | 0.902623 | +0.000201 |
+| Full MASTER MCC | 0.594009 | 0.595042 | +0.001034 |
+| Full MASTER Specificity | 0.590793 | 0.592072 | +0.001279 |
 
-Bu aday, tek bir prediction-level blend olarak değerlendirilen ana güncel adaydır.
+Bu aday, önceki router'ın üstüne yalnız MASTER pozitiflerinden düşük güvenli ve partner-disagreement görülenleri negatife çeviren daha konservatif bir guard ekler. Kazanç küçük ama holdout'u bozmadığı için güncel ana adaydır.
+
+Önceki önemli baseline:
+
+- Klasör: `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint/`
+- Seçilen: `router__best_dev_panel_objective`
+- Full OOF Macro F1/MCC: `0.934307 / 0.687641`
+- Frozen Macro F1@80/MCC@80: `0.940787 / 0.685579`
+
+Meta-stack diagnostic:
+
+- Klasör: `ensemble/Tunahan__2026-06-19_1522__meta_stack_refinement_sprint/`
+- En iyi diagnostic adaylar full OOF'ta `0.9377 / 0.6981` seviyesine çıktı.
+- Ancak frozen holdout guard'ı bozduğu için ana aday yapılmadı.
 
 ## Panel Bazlı En İyi Değer Arşivi
 

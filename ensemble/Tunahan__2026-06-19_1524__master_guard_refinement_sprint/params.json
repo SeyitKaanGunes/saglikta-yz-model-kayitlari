@@ -1,0 +1,7 @@
+{
+  "script": "tools/tunahan_05.06.2026-13.35_shared_code/src/master_guard_refinement_sprint.py",
+  "smoke": false,
+  "max_partners": 28,
+  "selection_rule": "MASTER positive-to-negative guards selected on dev; holdout locked",
+  "baseline_run": "/Users/ytuna/Desktop/SYZ/external/saglikta-yz-model-kayitlari/ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint"
+}

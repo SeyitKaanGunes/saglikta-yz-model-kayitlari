@@ -1,0 +1,7 @@
+{
+  "script": "tools/tunahan_05.06.2026-13.35_shared_code/src/meta_stack_refinement_sprint.py",
+  "smoke": false,
+  "max_sources": 90,
+  "baseline_run": "/Users/ytuna/Desktop/SYZ/external/saglikta-yz-model-kayitlari/ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint",
+  "selection_rule": "panel-specific logreg meta-stack fit on dev; holdout locked"
+}
