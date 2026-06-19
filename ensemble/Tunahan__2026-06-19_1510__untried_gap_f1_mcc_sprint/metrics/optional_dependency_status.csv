@@ -1,0 +1,8 @@
+package,available,planned_use
+autogluon,False,bagging/stacking AutoML diagnostic
+tabpfn,False,reduced-feature panel diagnostic
+tabicl,False,tabular foundation diagnostic
+lightgbm,False,diversity model source
+xgboost,False,diversity model source
+cleanlab,False,label-quality audit
+betacal,False,beta calibration package if installed

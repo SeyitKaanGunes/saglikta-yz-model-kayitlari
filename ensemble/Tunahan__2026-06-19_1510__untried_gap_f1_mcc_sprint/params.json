@@ -1,0 +1,14 @@
+{
+  "script": "tools/tunahan_05.06.2026-13.35_shared_code/src/untried_gap_f1_mcc_sprint.py",
+  "smoke": false,
+  "max_source_candidates": 160,
+  "top_for_blends": 12,
+  "top_for_calibration": 8,
+  "threshold_grid": [
+    0.05,
+    0.95,
+    0.005
+  ],
+  "primary_prior": 0.8,
+  "selection_rule": "dev objective first with frozen-holdout acceptance; fallback to current baseline"
+}

@@ -1,0 +1,8 @@
+priority,experiment,status
+1,prediction-level constrained blends,completed
+2,temperature/beta calibration,completed
+3,prior-shift odds correction,completed
+4,low-confidence guard,completed
+5,AutoGluon/TabPFN model-level sprint,queued_dependency_or_runtime
+6,null-importance/stability feature masks,queued_needs_raw_training_run
+7,conformal uncertainty guard,queued_needs_calibrated_oof_sets

@@ -1,0 +1,8 @@
+package,available,planned_use,model_level_action
+autogluon,False,bagging/stacking AutoML diagnostic,not_run_in_this_prediction_level_sprint
+tabpfn,False,reduced-feature panel diagnostic,not_run_in_this_prediction_level_sprint
+tabicl,False,tabular foundation diagnostic,not_run_in_this_prediction_level_sprint
+lightgbm,False,diversity model source,not_run_in_this_prediction_level_sprint
+xgboost,False,diversity model source,not_run_in_this_prediction_level_sprint
+cleanlab,False,label-quality audit,not_run_in_this_prediction_level_sprint
+betacal,False,beta calibration package if installed,not_run_in_this_prediction_level_sprint
