@@ -1,0 +1,7 @@
+{
+  "script": "tools/tunahan_05.06.2026-13.35_shared_code/src/fp_consensus_specialist_sprint.py",
+  "smoke": false,
+  "data_root": "/Users/ytuna/Desktop/SYZ",
+  "baseline_run": "/Users/ytuna/Desktop/SYZ/external/saglikta-yz-model-kayitlari/ensemble/Tunahan__2026-06-19_1540__fp_specialist_refinement_sprint",
+  "selection_rule": "dev-first consensus FP specialist; holdout locked guardrail"
+}
