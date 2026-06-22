@@ -26,6 +26,7 @@ Frozen split kaydı:
 | Amaç | Klasör | Ne zaman bakılır |
 |---|---|---|
 | Güncel gerçek aday | `ensemble/Tunahan__2026-06-22_1944__fp_consensus_specialist_sprint/` | Son seçilen full OOF + frozen guard adayı için |
+| FN restore diagnostic | `ensemble/Tunahan__2026-06-22_2021__fn_restore_specialist_sprint/` | Negatif tahminleri geri pozitif yapma denemesi; güvenli kazanım bulamadı |
 | Önceki FP specialist lideri | `ensemble/Tunahan__2026-06-19_1540__fp_specialist_refinement_sprint/` | Güncel consensus adayının baseline'ı için |
 | Önceki MASTER guard lideri | `ensemble/Tunahan__2026-06-19_1524__master_guard_refinement_sprint/` | Güncel FP specialist adayının baseline'ı için |
 | Denenmemiş taktiklerden gelen önceki lider | `ensemble/Tunahan__2026-06-19_1510__untried_gap_f1_mcc_sprint/` | Güncel adayın baseline router'ı için |
@@ -77,6 +78,14 @@ Full OOF ve frozen holdout karşılaştırması:
 | Full KANSER MCC | 0.791131 | 0.797383 | +0.006253 |
 
 Bu aday, önceki FP specialist çizgisini ve frozen holdout skorunu koruyup KANSER tarafında consensus raw-feature false-positive specialist ile ek kazanım sağlar. Dev fold-out kontrolü de düşmediği için güncel ana adaydır.
+
+FN restore diagnostic:
+
+- Klasör: `ensemble/Tunahan__2026-06-22_2021__fn_restore_specialist_sprint`
+- Denenen: baseline negatiflerini raw-feature specialist ile pozitif'e geri çevirme
+- Değerlendirilen aday: `193`
+- Sonuç: hiçbir aday acceptance guard'ı geçmedi; güncel FP consensus lideri korundu.
+- En iyi restore adayları Full Macro F1'i çok küçük artırsa da Macro MCC'yi düşürdüğü için ana aday yapılmadı.
 
 Önceki FP specialist lideri:
 
